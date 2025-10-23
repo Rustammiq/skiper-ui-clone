@@ -1,0 +1,187 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic:
+        - heading "QuoteFast" [level=2]
+      - generic:
+        - generic:
+          - heading "Hoofdmenu" [level=3]
+          - list:
+            - listitem:
+              - link "Dashboard" [ref=e4] [cursor=pointer]:
+                - /url: /dashboard
+                - img [ref=e6]
+                - generic [ref=e9]: Dashboard
+            - listitem:
+              - link "Offertes" [ref=e10] [cursor=pointer]:
+                - /url: /dashboard/offertes
+                - img [ref=e12]
+                - generic [ref=e15]: Offertes
+            - listitem:
+              - link "Klanten" [ref=e16] [cursor=pointer]:
+                - /url: /dashboard/contactpersoon
+                - img [ref=e18]
+                - generic [ref=e23]: Klanten
+            - listitem:
+              - link "Facturen" [ref=e24] [cursor=pointer]:
+                - /url: /dashboard/facturatie
+                - img [ref=e26]
+                - generic [ref=e29]: Facturen
+            - listitem:
+              - link "Projecten" [ref=e30] [cursor=pointer]:
+                - /url: /dashboard/projects
+                - img [ref=e32]
+                - generic [ref=e35]: Projecten
+        - generic:
+          - heading "Communicatie" [level=3]
+          - list:
+            - listitem:
+              - link "Email" [ref=e36] [cursor=pointer]:
+                - /url: /dashboard/email
+                - img [ref=e38]
+                - generic [ref=e41]: Email
+            - listitem:
+              - link "WhatsApp" [ref=e42] [cursor=pointer]:
+                - /url: /dashboard/whatsapp
+                - img [ref=e44]
+                - generic [ref=e46]: WhatsApp
+            - listitem:
+              - link "Search" [ref=e47] [cursor=pointer]:
+                - /url: /dashboard/search
+                - img [ref=e49]
+                - generic [ref=e52]: Search
+        - generic:
+          - heading "AI & Ontwikkeling" [level=3]
+          - list:
+            - listitem:
+              - link "AI Coding" [ref=e53] [cursor=pointer]:
+                - /url: /dashboard/ai-coding
+                - img [ref=e55]
+                - generic [ref=e58]: AI Coding
+            - listitem:
+              - link "Library" [ref=e59] [cursor=pointer]:
+                - /url: /dashboard/library
+                - img [ref=e61]
+                - generic [ref=e63]: Library
+            - listitem:
+              - link "Models" [ref=e64] [cursor=pointer]:
+                - /url: /dashboard/models
+                - img [ref=e66]
+                - generic [ref=e69]: Models
+            - listitem:
+              - link "Examples" [ref=e70] [cursor=pointer]:
+                - /url: /dashboard/examples
+                - img [ref=e72]
+                - generic [ref=e75]: Examples
+        - generic:
+          - heading "Beheer" [level=3]
+          - list:
+            - listitem:
+              - link "Billing" [ref=e76] [cursor=pointer]:
+                - /url: /dashboard/billing
+                - img [ref=e78]
+                - generic [ref=e80]: Billing
+            - listitem:
+              - link "History" [ref=e81] [cursor=pointer]:
+                - /url: /dashboard/history
+                - img [ref=e83]
+                - generic [ref=e87]: History
+            - listitem:
+              - link "Updates" [ref=e88] [cursor=pointer]:
+                - /url: /dashboard/updates
+                - img [ref=e90]
+                - generic [ref=e93]: Updates
+            - listitem:
+              - link "Team" [ref=e94] [cursor=pointer]:
+                - /url: /dashboard/team
+                - img [ref=e96]
+                - generic [ref=e99]: Team
+            - listitem:
+              - link "Advanced" [ref=e100] [cursor=pointer]:
+                - /url: /dashboard/advanced
+                - img [ref=e102]
+                - generic [ref=e104]: Advanced
+            - listitem:
+              - link "Omgeving" [ref=e105] [cursor=pointer]:
+                - /url: /dashboard/omgeving
+                - img [ref=e107]
+                - generic [ref=e110]: Omgeving
+        - generic:
+          - heading "Account" [level=3]
+          - list:
+            - listitem:
+              - link "Profile" [ref=e111] [cursor=pointer]:
+                - /url: /dashboard/profile
+                - img [ref=e113]
+                - generic [ref=e116]: Profile
+            - listitem:
+              - link "Instellingen" [ref=e117] [cursor=pointer]:
+                - /url: /dashboard/settings
+                - img [ref=e119]
+                - generic [ref=e122]: Instellingen
+    - generic [ref=e123]:
+      - banner [ref=e124]:
+        - heading "Dashboard" [level=1] [ref=e126]
+        - generic [ref=e127]:
+          - button [ref=e128]:
+            - img [ref=e129]
+          - button [ref=e132]:
+            - img [ref=e133]
+      - main [ref=e137]:
+        - generic [ref=e138]:
+          - generic [ref=e139]:
+            - heading "Dashboard" [level=2] [ref=e140]
+            - paragraph [ref=e141]: Welkom terug! Hier is een overzicht van je activiteiten.
+          - generic [ref=e142]:
+            - generic [ref=e145]:
+              - generic [ref=e146]:
+                - heading "Totale Omzet" [level=3] [ref=e147]
+                - generic [ref=e149]: €
+              - paragraph [ref=e150]: €45,231
+              - paragraph [ref=e151]: +20.1% van vorige maand
+            - generic [ref=e155]:
+              - generic [ref=e156]:
+                - heading "Nieuwe Klanten" [level=3] [ref=e157]
+                - img [ref=e159]
+              - paragraph [ref=e164]: +2,350
+              - paragraph [ref=e165]: +180.1% van vorige maand
+            - generic [ref=e169]:
+              - generic [ref=e170]:
+                - heading "Verzonden Offertes" [level=3] [ref=e171]
+                - img [ref=e173]
+              - paragraph [ref=e176]: 1,234
+              - paragraph [ref=e177]: +19% van vorige maand
+            - generic [ref=e181]:
+              - generic [ref=e182]:
+                - heading "Conversie Ratio" [level=3] [ref=e183]
+                - generic [ref=e185]: "%"
+              - paragraph [ref=e186]: 57.3%
+              - paragraph [ref=e187]: +2.1% van vorige maand
+          - generic [ref=e189]:
+            - heading "Recente Activiteit" [level=3] [ref=e190]: Recente Activiteit
+            - generic [ref=e192]:
+              - generic [ref=e193]:
+                - img [ref=e195]
+                - generic [ref=e198]:
+                  - paragraph [ref=e199]: Nieuwe offerte aangemaakt
+                  - paragraph [ref=e200]: Voor Acme Corp - €5,400
+                - generic [ref=e201]: 2 min geleden
+              - generic [ref=e202]:
+                - img [ref=e204]
+                - generic [ref=e209]:
+                  - paragraph [ref=e210]: Nieuwe klant toegevoegd
+                  - paragraph [ref=e211]: TechStart B.V.
+                - generic [ref=e212]: 15 min geleden
+              - generic [ref=e213]:
+                - img [ref=e215]
+                - generic [ref=e218]:
+                  - paragraph [ref=e219]: Offerte geaccepteerd
+                  - paragraph [ref=e220]: Door InnovateTech - €12,500
+                - generic [ref=e221]: 1 uur geleden
+  - button "Open Next.js Dev Tools" [ref=e227] [cursor=pointer]:
+    - img [ref=e228]
+  - alert [ref=e231]
+```

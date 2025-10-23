@@ -1,0 +1,50 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Back to Home" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - img [ref=e4]
+      - generic [ref=e6]: Back to Home
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - link [ref=e12] [cursor=pointer]:
+          - /url: /
+          - img [ref=e14]
+        - heading "Welcome back" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Sign in to your account to continue
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - generic [ref=e22]: Email
+            - textbox "Email" [ref=e23]:
+              - /placeholder: Enter your email
+          - generic [ref=e24]:
+            - generic [ref=e25]: Password
+            - textbox "Password" [ref=e26]:
+              - /placeholder: Enter your password
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - checkbox "Remember me" [ref=e29]
+              - generic [ref=e30]: Remember me
+            - link "Forgot password?" [ref=e31] [cursor=pointer]:
+              - /url: "#"
+          - button "Sign in" [ref=e32]
+        - paragraph [ref=e34]:
+          - text: Don't have an account?
+          - link "Sign up" [ref=e35] [cursor=pointer]:
+            - /url: /signup
+      - generic [ref=e36]:
+        - generic [ref=e41]: Or continue with
+        - generic [ref=e42]:
+          - button "Google" [ref=e43]:
+            - img
+            - text: Google
+          - button "GitHub" [ref=e44]:
+            - img
+            - text: GitHub
+  - button "Open Next.js Dev Tools" [ref=e50] [cursor=pointer]:
+    - img [ref=e51]
+  - alert [ref=e54]
+```

@@ -1,0 +1,531 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e4]:
+      - link [ref=e5] [cursor=pointer]:
+        - /url: https://v0.app
+        - img [ref=e6]
+      - generic [ref=e9]:
+        - generic [ref=e10] [cursor=pointer]: Features
+        - generic [ref=e11] [cursor=pointer]: Pricing
+        - generic [ref=e12] [cursor=pointer]: Testimonials
+        - generic [ref=e13] [cursor=pointer]: FAQ
+      - generic [ref=e14]:
+        - link "Log In" [ref=e15] [cursor=pointer]:
+          - /url: /login
+        - link "Sign Up" [ref=e16] [cursor=pointer]:
+          - /url: /signup
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e21]:
+          - img [ref=e22]
+          - text: Latest component
+        - heading "Reach developers & creators effortlessly" [level=1] [ref=e25]:
+          - text: Reach
+          - strong [ref=e26]: developers
+          - text: "&"
+          - strong [ref=e27]: creators
+          - emphasis [ref=e28]: effortlessly
+        - paragraph [ref=e29]: Beautiful, accessible components built with Tailwind CSS and Framer Motion. Copy, paste, and customize to build your next project faster.
+        - generic [ref=e30]:
+          - img [ref=e31]
+          - link "Get started" [ref=e38] [cursor=pointer]:
+            - /url: /signup
+            - generic [ref=e39]:
+              - paragraph [ref=e41]:
+                - img [ref=e42]
+                - text: Get started
+              - img [ref=e47]
+      - generic [ref=e50]:
+        - paragraph [ref=e51]: Trusted by developers at
+        - generic [ref=e52]:
+          - img [ref=e54]
+          - img "Tailwind CSS" [ref=e57]
+          - img [ref=e59]
+          - img [ref=e62]
+    - generic [ref=e68]:
+      - heading "Features" [level=2] [ref=e69]
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - heading "CLI & Manual Support" [level=3] [ref=e75]
+            - paragraph [ref=e77]: Integrate your landing page directly in the product while using your favorite tools.
+          - generic:
+            - generic:
+              - generic:
+                - img "Arrow-CoreExchange"
+              - generic:
+                - img
+                - img
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 📄
+                      - text: Feature-1
+                    - generic:
+                      - generic:
+                        - generic: 💰
+                      - text: Feature-1
+                    - generic:
+                      - generic:
+                        - generic: 🏢
+                      - text: Feature-1
+                  - generic:
+                    - img "Logo"
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 👥
+                      - text: Feature-1
+                    - generic:
+                      - generic:
+                        - generic: 💳
+                      - text: Feature-1
+                    - generic:
+                      - generic:
+                        - generic: 👨‍⚕️
+                      - text: Feature-1
+              - generic:
+                - img
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - heading "Globally Usable" [level=3] [ref=e80]
+            - paragraph [ref=e82]: Blocks are available everywhere but ours are the best. Use them in your favorite framework or even in plain HTML.
+          - heading "feature-2" [level=1] [ref=e84]:
+            - generic [ref=e86] [cursor=pointer]:
+              - generic [ref=e87]: feature-2
+              - generic [ref=e88]: feature-2
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - heading "Smart Components" [level=3] [ref=e97]
+            - paragraph [ref=e99]: Intelligent components that adapt to your needs with built-in animations and interactions.
+          - generic [ref=e102]:
+            - textbox "Search the web..." [ref=e104]
+            - generic [ref=e105]:
+              - generic [ref=e106]:
+                - button [ref=e107]:
+                  - img [ref=e108]
+                - button "Search" [ref=e110]:
+                  - img [ref=e111]
+                  - text: Search
+              - button [ref=e114]:
+                - img [ref=e115]
+        - generic [ref=e118]:
+          - generic [ref=e119]:
+            - heading "Dynamic Layouts" [level=3] [ref=e120]
+            - paragraph [ref=e122]: Responsive layouts that transform and adapt seamlessly across all device sizes.
+          - img "Dynamic Layout Example" [ref=e125]
+    - generic [ref=e129]:
+      - generic [ref=e130]:
+        - generic [ref=e131]:
+          - img [ref=e132]
+          - generic [ref=e134]: Pricing
+        - heading "Choose your plan" [level=2] [ref=e135]
+        - paragraph [ref=e136]: Start building beautiful components today. Upgrade anytime as your needs grow.
+        - generic [ref=e137]:
+          - button "Monthly" [ref=e138]
+          - button "Annual Save 20%" [ref=e139]:
+            - text: Annual
+            - generic [ref=e140]: Save 20%
+      - generic [ref=e141]:
+        - generic [ref=e142]:
+          - generic [ref=e143]:
+            - heading "Starter" [level=3] [ref=e144]
+            - generic [ref=e146]: Free
+            - paragraph [ref=e147]: Perfect for getting started with v0
+          - list [ref=e148]:
+            - listitem [ref=e149]:
+              - img [ref=e150]
+              - generic [ref=e152]: 5 components per month
+            - listitem [ref=e153]:
+              - img [ref=e154]
+              - generic [ref=e156]: Basic templates
+            - listitem [ref=e157]:
+              - img [ref=e158]
+              - generic [ref=e160]: Community support
+            - listitem [ref=e161]:
+              - img [ref=e162]
+              - generic [ref=e164]: Standard components
+          - button "Get Started" [ref=e165]
+        - generic [ref=e166]:
+          - generic [ref=e168]: Most Popular
+          - generic [ref=e169]:
+            - heading "Pro" [level=3] [ref=e170]
+            - generic [ref=e171]:
+              - generic [ref=e172]: $29
+              - generic [ref=e173]: /month
+            - paragraph [ref=e174]: For professionals building serious projects
+          - list [ref=e175]:
+            - listitem [ref=e176]:
+              - img [ref=e177]
+              - generic [ref=e179]: Unlimited components
+            - listitem [ref=e180]:
+              - img [ref=e181]
+              - generic [ref=e183]: Premium templates
+            - listitem [ref=e184]:
+              - img [ref=e185]
+              - generic [ref=e187]: Priority support
+            - listitem [ref=e188]:
+              - img [ref=e189]
+              - generic [ref=e191]: Advanced animations
+            - listitem [ref=e192]:
+              - img [ref=e193]
+              - generic [ref=e195]: Custom themes
+            - listitem [ref=e196]:
+              - img [ref=e197]
+              - generic [ref=e199]: Export to GitHub
+          - button "Start Free Trial" [ref=e200]
+        - generic [ref=e201]:
+          - generic [ref=e202]:
+            - heading "Team" [level=3] [ref=e203]
+            - generic [ref=e204]:
+              - generic [ref=e205]: $99
+              - generic [ref=e206]: /month
+            - paragraph [ref=e207]: For teams collaborating on projects
+          - list [ref=e208]:
+            - listitem [ref=e209]:
+              - img [ref=e210]
+              - generic [ref=e212]: Everything in Pro
+            - listitem [ref=e213]:
+              - img [ref=e214]
+              - generic [ref=e216]: Team collaboration
+            - listitem [ref=e217]:
+              - img [ref=e218]
+              - generic [ref=e220]: Shared component library
+            - listitem [ref=e221]:
+              - img [ref=e222]
+              - generic [ref=e224]: Advanced analytics
+            - listitem [ref=e225]:
+              - img [ref=e226]
+              - generic [ref=e228]: Custom integrations
+            - listitem [ref=e229]:
+              - img [ref=e230]
+              - generic [ref=e232]: Dedicated support
+          - button "Contact Sales" [ref=e233]
+      - generic [ref=e234]:
+        - paragraph [ref=e235]: Need a custom solution? We're here to help.
+        - button "Contact our sales team →" [ref=e236]
+    - generic [ref=e239]:
+      - generic [ref=e240]:
+        - button "Testimonials" [ref=e242]: Testimonials
+        - heading "What our users say" [level=2] [ref=e245]
+        - paragraph [ref=e246]: From intuitive design to powerful features, our app has become an essential tool for users around the world.
+      - generic [ref=e247]:
+        - generic [ref=e249]:
+          - generic [ref=e250]:
+            - generic [ref=e251]:
+              - generic [ref=e253]: v0 has completely changed the way I build UIs. Generate, copy-paste, done. No more design stress.
+              - generic [ref=e254]:
+                - img "Arjun Mehta" [ref=e255]
+                - generic [ref=e256]:
+                  - generic [ref=e257]: Arjun Mehta
+                  - generic [ref=e258]: "@arjdev"
+            - generic [ref=e259]:
+              - generic [ref=e261]: Honestly shocked at how smooth the v0 generated components are out of the box. Just works perfectly.
+              - generic [ref=e262]:
+                - img "Sara Lin" [ref=e263]
+                - generic [ref=e264]:
+                  - generic [ref=e265]: Sara Lin
+                  - generic [ref=e266]: "@sara.codes"
+            - generic [ref=e267]:
+              - generic [ref=e269]: Our team launched a client site in 2 days using v0 components. Saved so much development time.
+              - generic [ref=e270]:
+                - img "Devon Carter" [ref=e271]
+                - generic [ref=e272]:
+                  - generic [ref=e273]: Devon Carter
+                  - generic [ref=e274]: "@devninja"
+          - generic [ref=e275]:
+            - generic [ref=e276]:
+              - generic [ref=e278]: v0 has completely changed the way I build UIs. Generate, copy-paste, done. No more design stress.
+              - generic [ref=e279]:
+                - img "Arjun Mehta" [ref=e280]
+                - generic [ref=e281]:
+                  - generic [ref=e282]: Arjun Mehta
+                  - generic [ref=e283]: "@arjdev"
+            - generic [ref=e284]:
+              - generic [ref=e286]: Honestly shocked at how smooth the v0 generated components are out of the box. Just works perfectly.
+              - generic [ref=e287]:
+                - img "Sara Lin" [ref=e288]
+                - generic [ref=e289]:
+                  - generic [ref=e290]: Sara Lin
+                  - generic [ref=e291]: "@sara.codes"
+            - generic [ref=e292]:
+              - generic [ref=e294]: Our team launched a client site in 2 days using v0 components. Saved so much development time.
+              - generic [ref=e295]:
+                - img "Devon Carter" [ref=e296]
+                - generic [ref=e297]:
+                  - generic [ref=e298]: Devon Carter
+                  - generic [ref=e299]: "@devninja"
+          - generic [ref=e300]:
+            - generic [ref=e301]:
+              - generic [ref=e303]: v0 has completely changed the way I build UIs. Generate, copy-paste, done. No more design stress.
+              - generic [ref=e304]:
+                - img "Arjun Mehta" [ref=e305]
+                - generic [ref=e306]:
+                  - generic [ref=e307]: Arjun Mehta
+                  - generic [ref=e308]: "@arjdev"
+            - generic [ref=e309]:
+              - generic [ref=e311]: Honestly shocked at how smooth the v0 generated components are out of the box. Just works perfectly.
+              - generic [ref=e312]:
+                - img "Sara Lin" [ref=e313]
+                - generic [ref=e314]:
+                  - generic [ref=e315]: Sara Lin
+                  - generic [ref=e316]: "@sara.codes"
+            - generic [ref=e317]:
+              - generic [ref=e319]: Our team launched a client site in 2 days using v0 components. Saved so much development time.
+              - generic [ref=e320]:
+                - img "Devon Carter" [ref=e321]
+                - generic [ref=e322]:
+                  - generic [ref=e323]: Devon Carter
+                  - generic [ref=e324]: "@devninja"
+          - generic [ref=e325]:
+            - generic [ref=e326]:
+              - generic [ref=e328]: v0 has completely changed the way I build UIs. Generate, copy-paste, done. No more design stress.
+              - generic [ref=e329]:
+                - img "Arjun Mehta" [ref=e330]
+                - generic [ref=e331]:
+                  - generic [ref=e332]: Arjun Mehta
+                  - generic [ref=e333]: "@arjdev"
+            - generic [ref=e334]:
+              - generic [ref=e336]: Honestly shocked at how smooth the v0 generated components are out of the box. Just works perfectly.
+              - generic [ref=e337]:
+                - img "Sara Lin" [ref=e338]
+                - generic [ref=e339]:
+                  - generic [ref=e340]: Sara Lin
+                  - generic [ref=e341]: "@sara.codes"
+            - generic [ref=e342]:
+              - generic [ref=e344]: Our team launched a client site in 2 days using v0 components. Saved so much development time.
+              - generic [ref=e345]:
+                - img "Devon Carter" [ref=e346]
+                - generic [ref=e347]:
+                  - generic [ref=e348]: Devon Carter
+                  - generic [ref=e349]: "@devninja"
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]:
+              - generic [ref=e355]: Generated a few components in v0 and everything blended perfectly with our codebase. Massive W.
+              - generic [ref=e356]:
+                - img "Priya Shah" [ref=e357]
+                - generic [ref=e358]:
+                  - generic [ref=e359]: Priya Shah
+                  - generic [ref=e360]: "@priyacodes"
+            - generic [ref=e361]:
+              - generic [ref=e363]: Found a beautiful hero section in v0, tweaked the prompt, and shipped in 15 minutes. Game changer.
+              - generic [ref=e364]:
+                - img "Leo Martin" [ref=e365]
+                - generic [ref=e366]:
+                  - generic [ref=e367]: Leo Martin
+                  - generic [ref=e368]: "@leobuilds"
+            - generic [ref=e369]:
+              - generic [ref=e371]: v0 helped us prototype multiple landing pages without writing CSS once. Pure magic.
+              - generic [ref=e372]:
+                - img "Chloe Winters" [ref=e373]
+                - generic [ref=e374]:
+                  - generic [ref=e375]: Chloe Winters
+                  - generic [ref=e376]: "@chloewinters"
+          - generic [ref=e377]:
+            - generic [ref=e378]:
+              - generic [ref=e380]: Generated a few components in v0 and everything blended perfectly with our codebase. Massive W.
+              - generic [ref=e381]:
+                - img "Priya Shah" [ref=e382]
+                - generic [ref=e383]:
+                  - generic [ref=e384]: Priya Shah
+                  - generic [ref=e385]: "@priyacodes"
+            - generic [ref=e386]:
+              - generic [ref=e388]: Found a beautiful hero section in v0, tweaked the prompt, and shipped in 15 minutes. Game changer.
+              - generic [ref=e389]:
+                - img "Leo Martin" [ref=e390]
+                - generic [ref=e391]:
+                  - generic [ref=e392]: Leo Martin
+                  - generic [ref=e393]: "@leobuilds"
+            - generic [ref=e394]:
+              - generic [ref=e396]: v0 helped us prototype multiple landing pages without writing CSS once. Pure magic.
+              - generic [ref=e397]:
+                - img "Chloe Winters" [ref=e398]
+                - generic [ref=e399]:
+                  - generic [ref=e400]: Chloe Winters
+                  - generic [ref=e401]: "@chloewinters"
+          - generic [ref=e402]:
+            - generic [ref=e403]:
+              - generic [ref=e405]: Generated a few components in v0 and everything blended perfectly with our codebase. Massive W.
+              - generic [ref=e406]:
+                - img "Priya Shah" [ref=e407]
+                - generic [ref=e408]:
+                  - generic [ref=e409]: Priya Shah
+                  - generic [ref=e410]: "@priyacodes"
+            - generic [ref=e411]:
+              - generic [ref=e413]: Found a beautiful hero section in v0, tweaked the prompt, and shipped in 15 minutes. Game changer.
+              - generic [ref=e414]:
+                - img "Leo Martin" [ref=e415]
+                - generic [ref=e416]:
+                  - generic [ref=e417]: Leo Martin
+                  - generic [ref=e418]: "@leobuilds"
+            - generic [ref=e419]:
+              - generic [ref=e421]: v0 helped us prototype multiple landing pages without writing CSS once. Pure magic.
+              - generic [ref=e422]:
+                - img "Chloe Winters" [ref=e423]
+                - generic [ref=e424]:
+                  - generic [ref=e425]: Chloe Winters
+                  - generic [ref=e426]: "@chloewinters"
+          - generic [ref=e427]:
+            - generic [ref=e428]:
+              - generic [ref=e430]: Generated a few components in v0 and everything blended perfectly with our codebase. Massive W.
+              - generic [ref=e431]:
+                - img "Priya Shah" [ref=e432]
+                - generic [ref=e433]:
+                  - generic [ref=e434]: Priya Shah
+                  - generic [ref=e435]: "@priyacodes"
+            - generic [ref=e436]:
+              - generic [ref=e438]: Found a beautiful hero section in v0, tweaked the prompt, and shipped in 15 minutes. Game changer.
+              - generic [ref=e439]:
+                - img "Leo Martin" [ref=e440]
+                - generic [ref=e441]:
+                  - generic [ref=e442]: Leo Martin
+                  - generic [ref=e443]: "@leobuilds"
+            - generic [ref=e444]:
+              - generic [ref=e446]: v0 helped us prototype multiple landing pages without writing CSS once. Pure magic.
+              - generic [ref=e447]:
+                - img "Chloe Winters" [ref=e448]
+                - generic [ref=e449]:
+                  - generic [ref=e450]: Chloe Winters
+                  - generic [ref=e451]: "@chloewinters"
+        - generic [ref=e453]:
+          - generic [ref=e454]:
+            - generic [ref=e455]:
+              - generic [ref=e457]: As a solo founder, v0 lets me move fast without sacrificing design quality. Essential tool.
+              - generic [ref=e458]:
+                - img "Ayaan Malik" [ref=e459]
+                - generic [ref=e460]:
+                  - generic [ref=e461]: Ayaan Malik
+                  - generic [ref=e462]: "@ayaan_dev"
+            - generic [ref=e463]:
+              - generic [ref=e465]: Can't believe how polished the v0 generated components look. Clients are impressed every time.
+              - generic [ref=e466]:
+                - img "Monica Reeves" [ref=e467]
+                - generic [ref=e468]:
+                  - generic [ref=e469]: Monica Reeves
+                  - generic [ref=e470]: "@monicareeves"
+            - generic [ref=e471]:
+              - generic [ref=e473]: v0 is a lifesaver when deadlines are tight. Generate a component, tweak, and deploy instantly.
+              - generic [ref=e474]:
+                - img "James Roy" [ref=e475]
+                - generic [ref=e476]:
+                  - generic [ref=e477]: James Roy
+                  - generic [ref=e478]: "@jamesrdev"
+          - generic [ref=e479]:
+            - generic [ref=e480]:
+              - generic [ref=e482]: As a solo founder, v0 lets me move fast without sacrificing design quality. Essential tool.
+              - generic [ref=e483]:
+                - img "Ayaan Malik" [ref=e484]
+                - generic [ref=e485]:
+                  - generic [ref=e486]: Ayaan Malik
+                  - generic [ref=e487]: "@ayaan_dev"
+            - generic [ref=e488]:
+              - generic [ref=e490]: Can't believe how polished the v0 generated components look. Clients are impressed every time.
+              - generic [ref=e491]:
+                - img "Monica Reeves" [ref=e492]
+                - generic [ref=e493]:
+                  - generic [ref=e494]: Monica Reeves
+                  - generic [ref=e495]: "@monicareeves"
+            - generic [ref=e496]:
+              - generic [ref=e498]: v0 is a lifesaver when deadlines are tight. Generate a component, tweak, and deploy instantly.
+              - generic [ref=e499]:
+                - img "James Roy" [ref=e500]
+                - generic [ref=e501]:
+                  - generic [ref=e502]: James Roy
+                  - generic [ref=e503]: "@jamesrdev"
+          - generic [ref=e504]:
+            - generic [ref=e505]:
+              - generic [ref=e507]: As a solo founder, v0 lets me move fast without sacrificing design quality. Essential tool.
+              - generic [ref=e508]:
+                - img "Ayaan Malik" [ref=e509]
+                - generic [ref=e510]:
+                  - generic [ref=e511]: Ayaan Malik
+                  - generic [ref=e512]: "@ayaan_dev"
+            - generic [ref=e513]:
+              - generic [ref=e515]: Can't believe how polished the v0 generated components look. Clients are impressed every time.
+              - generic [ref=e516]:
+                - img "Monica Reeves" [ref=e517]
+                - generic [ref=e518]:
+                  - generic [ref=e519]: Monica Reeves
+                  - generic [ref=e520]: "@monicareeves"
+            - generic [ref=e521]:
+              - generic [ref=e523]: v0 is a lifesaver when deadlines are tight. Generate a component, tweak, and deploy instantly.
+              - generic [ref=e524]:
+                - img "James Roy" [ref=e525]
+                - generic [ref=e526]:
+                  - generic [ref=e527]: James Roy
+                  - generic [ref=e528]: "@jamesrdev"
+          - generic [ref=e529]:
+            - generic [ref=e530]:
+              - generic [ref=e532]: As a solo founder, v0 lets me move fast without sacrificing design quality. Essential tool.
+              - generic [ref=e533]:
+                - img "Ayaan Malik" [ref=e534]
+                - generic [ref=e535]:
+                  - generic [ref=e536]: Ayaan Malik
+                  - generic [ref=e537]: "@ayaan_dev"
+            - generic [ref=e538]:
+              - generic [ref=e540]: Can't believe how polished the v0 generated components look. Clients are impressed every time.
+              - generic [ref=e541]:
+                - img "Monica Reeves" [ref=e542]
+                - generic [ref=e543]:
+                  - generic [ref=e544]: Monica Reeves
+                  - generic [ref=e545]: "@monicareeves"
+            - generic [ref=e546]:
+              - generic [ref=e548]: v0 is a lifesaver when deadlines are tight. Generate a component, tweak, and deploy instantly.
+              - generic [ref=e549]:
+                - img "James Roy" [ref=e550]
+                - generic [ref=e551]:
+                  - generic [ref=e552]: James Roy
+                  - generic [ref=e553]: "@jamesrdev"
+      - button "Share your experience" [ref=e555]:
+        - img [ref=e558]
+        - text: Share your experience
+    - generic [ref=e565]:
+      - generic [ref=e566]:
+        - heading "Build. Customize. Deploy Quickly." [level=2] [ref=e567]
+        - paragraph [ref=e568]: Built to keep you hooked.
+        - img [ref=e569]
+        - link "Get started" [ref=e576] [cursor=pointer]:
+          - /url: /docs/get-started
+          - generic [ref=e577]:
+            - paragraph [ref=e579]:
+              - img [ref=e580]
+              - text: Get started
+            - img [ref=e585]
+      - heading [level=1]: skiper/ui
+      - heading [level=1]: skiper/ui
+    - generic [ref=e591]:
+      - generic [ref=e593]:
+        - generic [ref=e594]: ✶
+        - generic [ref=e595]: Faqs
+      - heading "Questions? We've got answers" [level=2] [ref=e596]
+      - generic [ref=e597]:
+        - button "What is v0 exactly?" [ref=e598] [cursor=pointer]:
+          - generic [ref=e599]:
+            - heading "What is v0 exactly?" [level=3] [ref=e600]
+            - img [ref=e602]
+        - button "Do I need to know Tailwind to use it?" [ref=e603] [cursor=pointer]:
+          - generic [ref=e604]:
+            - heading "Do I need to know Tailwind to use it?" [level=3] [ref=e605]
+            - img [ref=e607]
+        - button "Can I use these components commercially?" [ref=e608] [cursor=pointer]:
+          - generic [ref=e609]:
+            - heading "Can I use these components commercially?" [level=3] [ref=e610]
+            - img [ref=e612]
+        - button "Are the components responsive and accessible?" [ref=e613] [cursor=pointer]:
+          - generic [ref=e614]:
+            - heading "Are the components responsive and accessible?" [level=3] [ref=e615]
+            - img [ref=e617]
+        - button "How do I integrate a component into my project?" [ref=e618] [cursor=pointer]:
+          - generic [ref=e619]:
+            - heading "How do I integrate a component into my project?" [level=3] [ref=e620]
+            - img [ref=e622]
+  - button "Open Next.js Dev Tools" [ref=e628] [cursor=pointer]:
+    - img [ref=e629]
+  - alert [ref=e632]
+```

@@ -1,0 +1,65 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Back to Home" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - img [ref=e4]
+      - generic [ref=e6]: Back to Home
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - link [ref=e12] [cursor=pointer]:
+          - /url: /
+          - img [ref=e14]
+        - heading "Create account" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Join thousands of developers building with v0
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - generic [ref=e22]: Full Name
+            - textbox "Full Name" [ref=e23]:
+              - /placeholder: Enter your full name
+              - text: Test User
+          - generic [ref=e24]:
+            - generic [ref=e25]: Email
+            - textbox "Email" [ref=e26]:
+              - /placeholder: Enter your email
+              - text: test@example.com
+          - generic [ref=e27]:
+            - generic [ref=e28]: Password
+            - textbox "Password" [ref=e29]:
+              - /placeholder: Create a password
+              - text: "123"
+          - generic [ref=e30]:
+            - generic [ref=e31]: Confirm Password
+            - textbox "Confirm Password" [ref=e32]:
+              - /placeholder: Confirm your password
+              - text: "123"
+          - generic [ref=e33]:
+            - checkbox "I agree to the Terms of Service and Privacy Policy" [active] [ref=e34]
+            - generic [ref=e35]:
+              - text: I agree to the
+              - link "Terms of Service" [ref=e36] [cursor=pointer]:
+                - /url: "#"
+              - text: and
+              - link "Privacy Policy" [ref=e37] [cursor=pointer]:
+                - /url: "#"
+          - button "Create account" [ref=e38]
+        - paragraph [ref=e40]:
+          - text: Already have an account?
+          - link "Sign in" [ref=e41] [cursor=pointer]:
+            - /url: /login
+      - generic [ref=e42]:
+        - generic [ref=e47]: Or continue with
+        - generic [ref=e48]:
+          - button "Google" [ref=e49]:
+            - img
+            - text: Google
+          - button "GitHub" [ref=e50]:
+            - img
+            - text: GitHub
+  - button "Open Next.js Dev Tools" [ref=e56] [cursor=pointer]:
+    - img [ref=e57]
+  - alert [ref=e60]
+```

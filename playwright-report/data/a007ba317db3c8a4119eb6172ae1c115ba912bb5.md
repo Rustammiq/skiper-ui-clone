@@ -1,0 +1,53 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Back to Home" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - img [ref=e4]
+      - generic [ref=e6]: Back to Home
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - link [ref=e12] [cursor=pointer]:
+          - /url: /
+          - img [ref=e14]
+        - heading "Welcome back" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Sign in to your account to continue
+      - generic [ref=e19]:
+        - paragraph [ref=e21]: Ongeldig e-mailadres of wachtwoord.
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: Email
+            - textbox "Email" [ref=e25]:
+              - /placeholder: Enter your email
+              - text: invalid@email.com
+          - generic [ref=e26]:
+            - generic [ref=e27]: Password
+            - textbox "Password" [ref=e28]:
+              - /placeholder: Enter your password
+              - text: wrongpassword
+          - generic [ref=e29]:
+            - generic [ref=e30]:
+              - checkbox "Remember me" [ref=e31]
+              - generic [ref=e32]: Remember me
+            - link "Forgot password?" [ref=e33] [cursor=pointer]:
+              - /url: "#"
+          - button "Sign in" [ref=e34]
+        - paragraph [ref=e36]:
+          - text: Don't have an account?
+          - link "Sign up" [ref=e37] [cursor=pointer]:
+            - /url: /signup
+      - generic [ref=e38]:
+        - generic [ref=e43]: Or continue with
+        - generic [ref=e44]:
+          - button "Google" [ref=e45]:
+            - img
+            - text: Google
+          - button "GitHub" [ref=e46]:
+            - img
+            - text: GitHub
+  - button "Open Next.js Dev Tools" [ref=e52] [cursor=pointer]:
+    - img [ref=e53]
+  - alert [ref=e56]
+```
