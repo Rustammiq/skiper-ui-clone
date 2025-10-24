@@ -11,7 +11,7 @@
     "dev:turbo": "next dev --turbo",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:staged": "lint-staged",
+    "lint-staged": "eslint --fix",
     "type-check": "tsc --noEmit",
     "start": "next start",
     "start:production": "NODE_ENV=production next start",
@@ -45,6 +45,7 @@
     "security:audit": "npm audit --audit-level=moderate",
     "deps:update": "npm update",
     "deps:check": "npm outdated",
+    "dev:clean": "rm -rf .next node_modules && npm install",
     "clean": "rm -rf .next node_modules/.cache coverage playwright-report",
     "clean:all": "rm -rf .next node_modules/.cache coverage playwright-report dist build",
     "setup:dev": "./scripts/setup-dev.sh"
@@ -82,6 +83,7 @@
     "@radix-ui/react-toggle": "1.1.1",
     "@radix-ui/react-toggle-group": "1.1.1",
     "@radix-ui/react-tooltip": "1.1.6",
+    "@sentry/nextjs": "^10.22.0",
     "@stripe/stripe-js": "^8.1.0",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.76.1",
@@ -103,8 +105,7 @@
     "js-cookie": "^3.0.5",
     "jspdf": "^3.0.3",
     "lucide-react": "^0.454.0",
-    "motion": "latest",
-    "next": "15.2.4",
+    "next": "16.0.0",
     "next-auth": "^4.24.11",
     "next-themes": "latest",
     "numeral": "^2.0.6",
@@ -139,11 +140,13 @@
     "husky": "^9.1.7",
     "jest": "^30.2.0",
     "jest-environment-jsdom": "^30.2.0",
+    "lint-staged": "^16.2.6",
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
     "ts-jest": "^29.4.5",
     "tw-animate-css": "1.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "webpack-bundle-analyzer": "^4.10.2"
   },
   "packageManager": "pnpm@10.18.2+sha512.9fb969fa749b3ade6035e0f109f0b8a60b5d08a1a87fdf72e337da90dcc93336e2280ca4e44f2358a649b83c17959e9993e777c2080879f3801e6f0d999ad3dd"
 }

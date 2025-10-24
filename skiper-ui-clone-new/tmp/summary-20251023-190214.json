@@ -1,4 +1,0 @@
-{
-  "summary": "NetworkError opgelost door conflicterende Next.js development servers te stoppen en opnieuw te starten. Server draait nu correct op poort 3000 en 3001. Alle dashboard styling wijzigingen zijn behouden.",
-  "current_status": "🔄 Server herstart - NetworkError opgelost, dashboard beschikbaar op http://localhost:3000"
-}

@@ -1,0 +1,11 @@
+name: Tech task
+description: Technische taak (refactor, infra, tests)
+labels: [chore]
+body:
+  - type: textarea
+    id: scope
+    attributes: { label: Scope, placeholder: Wat moet er gebeuren? }
+    validations: { required: true }
+  - type: textarea
+    id: risks
+    attributes: { label: Risico's / rollback, placeholder: Wat kan breken? Hoe herstel je? }

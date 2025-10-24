@@ -39,7 +39,7 @@ export default function ModelsPage() {
       responseTime: 1.2
     },
     {
-      id: "qwen-14b",
+      id: "qwen2.5-coder-7b-instruct-mlx",
       name: "Qwen2.5-14B-Instruct",
       provider: "Alibaba Cloud",
       endpoint: "http://127.0.0.1:1234/v1",
@@ -50,7 +50,7 @@ export default function ModelsPage() {
       responseTime: 2.8
     },
     {
-      id: "qwen3-4b-thinking",
+      id: "qwen/qwen3-vl-4b",
       name: "Qwen3-4B-Thinking-2507",
       provider: "Alibaba Cloud",
       endpoint: "http://127.0.0.1:1234/v1",

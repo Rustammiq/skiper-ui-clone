@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { InvoicePageSkeleton } from "@/components/ui/page-skeleton";
 import { toast } from "sonner";
 import { quoteEmailService } from "@/lib/email/quote-email-service";
 import { whatsappService } from "@/lib/whatsapp/whatsapp-service";
@@ -310,6 +311,11 @@ export default function FacturatiePage() {
         return 'Onbekend';
     }
   };
+
+  // Show loading skeleton while data is being fetched
+  if (isLoading && invoices.length === 0) {
+    return <InvoicePageSkeleton />;
+  }
 
   return (
     <div className="space-y-8">

@@ -1,0 +1,14 @@
+name: Feature request
+description: Vraag een nieuwe feature of verbetering aan
+labels: [enhancement]
+body:
+  - type: textarea
+    id: summary
+    attributes: { label: Korte omschrijving, placeholder: Wat wil je bereiken? }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: Details / Acceptatiecriteria, placeholder: Als gebruiker wil ik ... zodat ... }
+  - type: dropdown
+    id: priority
+    attributes: { label: Prioriteit, options: [ Hoog, Midden, Laag ] }

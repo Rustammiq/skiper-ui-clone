@@ -1,0 +1,17 @@
+name: Bug report
+description: Meld een bug of regressie
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes: { label: Wat gebeurde er?, placeholder: Beschrijving... }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Stappen om te reproduceren, placeholder: 1 ... 2) ... }
+  - type: input
+    id: url
+    attributes: { label: URL/Route, placeholder: /dashboard/... }
+  - type: dropdown
+    id: severity
+    attributes: { label: Ernst, options: [ P1
