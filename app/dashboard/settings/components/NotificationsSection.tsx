@@ -41,7 +41,7 @@ export default function NotificationsSection() {
     <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <Bell className="h-5 w-5" />
             Notificatie Voorkeuren
           </CardTitle>
@@ -49,7 +49,7 @@ export default function NotificationsSection() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-lg transition-colors text-sm disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -77,8 +77,8 @@ export default function NotificationsSection() {
               className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
             >
               <div>
-                <h4 className="text-white font-medium">{preference.label}</h4>
-                <p className="text-gray-400 text-sm">{preference.description}</p>
+                <h4 className="text-foreground font-medium">{preference.label}</h4>
+                <p className="text-muted-foreground text-sm">{preference.description}</p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -88,15 +88,15 @@ export default function NotificationsSection() {
                   className="sr-only peer"
                   aria-label={`Toggle ${preference.label}`}
                 />
-                <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                <div className="w-11 h-6 bg-card peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
           );
         })}
 
         {/* Info Message */}
-        <div className="mt-6 p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-          <p className="text-blue-300 text-sm">
+        <div className="mt-6 p-4 bg-primary/10 border border-primary/20 rounded-lg">
+          <p className="text-primary text-sm">
             💡 <strong>Tip:</strong> Email notificaties kunnen worden aangepast per project in de project instellingen.
           </p>
         </div>

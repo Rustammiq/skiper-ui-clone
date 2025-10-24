@@ -96,11 +96,11 @@ const activities = [
 const getActionIcon = (type: string) => {
   switch (type) {
     case "create":
-      return <Plus className="h-4 w-4 text-green-400" />;
+      return <Plus className="h-4 w-4 text-chart-2" />;
     case "update":
-      return <Edit className="h-4 w-4 text-blue-400" />;
+      return <Edit className="h-4 w-4 text-primary" />;
     case "upload":
-      return <Activity className="h-4 w-4 text-gray-400" />;
+      return <Activity className="h-4 w-4 text-muted-foreground" />;
     case "permission":
       return <User className="h-4 w-4 text-yellow-400" />;
     case "security":
@@ -108,11 +108,11 @@ const getActionIcon = (type: string) => {
     case "delete":
       return <Trash2 className="h-4 w-4 text-red-400" />;
     case "add":
-      return <Plus className="h-4 w-4 text-green-400" />;
+      return <Plus className="h-4 w-4 text-chart-2" />;
     case "report":
       return <Eye className="h-4 w-4 text-indigo-400" />;
     default:
-      return <Activity className="h-4 w-4 text-gray-400" />;
+      return <Activity className="h-4 w-4 text-muted-foreground" />;
   }
 };
 
@@ -120,11 +120,11 @@ const getTypeColor = (type: string) => {
   switch (type) {
     case "create":
     case "add":
-      return "text-green-400 bg-green-500/20";
+      return "text-chart-2 bg-chart-2/20";
     case "update":
-      return "text-blue-400 bg-blue-500/20";
+      return "text-primary bg-primary/20";
     case "upload":
-      return "text-gray-400 bg-gray-500/20";
+      return "text-muted-foreground bg-background0/20";
     case "permission":
       return "text-yellow-400 bg-yellow-500/20";
     case "security":
@@ -134,7 +134,7 @@ const getTypeColor = (type: string) => {
     case "report":
       return "text-indigo-400 bg-indigo-500/20";
     default:
-      return "text-gray-400 bg-gray-500/20";
+      return "text-muted-foreground bg-background0/20";
   }
 };
 
@@ -159,8 +159,8 @@ export default function HistoryPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">History</h1>
-          <p className="text-gray-400">Activity log and system changes</p>
+          <h1 className="text-2xl font-bold text-foreground">History</h1>
+          <p className="text-muted-foreground">Activity log and system changes</p>
         </div>
         <div className="flex items-center gap-2">
           <button className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-colors">
@@ -173,11 +173,11 @@ export default function HistoryPage() {
       {/* Search and Filters */}
       <div className="flex items-center gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search activity log..."
-            className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <button className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-colors">
@@ -189,13 +189,13 @@ export default function HistoryPage() {
       {/* AI Summary Card */}
       <Card className="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
             AI Activity Analysis
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-gray-300">
+          <p className="text-muted-foreground">
             <strong>8 activities</strong> in the last 24 hours. 
             <strong> 1 security alert</strong> detected and resolved. 
             <strong> Most active user:</strong> Sarah Johnson with 2 actions. 
@@ -211,8 +211,8 @@ export default function HistoryPage() {
             key={filter}
             className={`px-3 py-1 rounded-full text-sm transition-colors ${
               filter === "All" 
-                ? "bg-blue-600 text-white" 
-                : "bg-white/10 hover:bg-white/20 text-gray-300"
+                ? "bg-primary text-foreground" 
+                : "bg-white/10 hover:bg-white/20 text-muted-foreground"
             }`}
           >
             {filter}
@@ -241,16 +241,16 @@ export default function HistoryPage() {
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-white font-semibold">{activity.user}</h3>
-                        <span className="text-gray-400">•</span>
-                        <span className="text-gray-300">{activity.action}</span>
-                        <span className="text-gray-400">•</span>
-                        <span className="text-blue-300 font-medium">{activity.target}</span>
+                        <h3 className="text-foreground font-semibold">{activity.user}</h3>
+                        <span className="text-muted-foreground">•</span>
+                        <span className="text-muted-foreground">{activity.action}</span>
+                        <span className="text-muted-foreground">•</span>
+                        <span className="text-primary font-medium">{activity.target}</span>
                       </div>
                       
-                      <p className="text-gray-400 text-sm mb-2">{activity.details}</p>
+                      <p className="text-muted-foreground text-sm mb-2">{activity.details}</p>
                       
-                      <div className="flex items-center gap-4 text-xs text-gray-500">
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
                           {formatTimestamp(activity.timestamp)}
@@ -268,7 +268,7 @@ export default function HistoryPage() {
                         className="p-1 hover:bg-white/10 rounded-lg transition-colors"
                         aria-label="View activity details"
                       >
-                        <Eye className="h-4 w-4 text-gray-400" />
+                        <Eye className="h-4 w-4 text-muted-foreground" />
                       </button>
                     </div>
                   </div>
@@ -281,7 +281,7 @@ export default function HistoryPage() {
 
       {/* Load More */}
       <div className="text-center">
-        <button className="px-6 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-white transition-colors">
+        <button className="px-6 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-foreground transition-colors">
           Load More Activities
         </button>
       </div>

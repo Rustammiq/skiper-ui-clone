@@ -38,17 +38,33 @@ export interface Quote {
   customer?: Customer
 }
 
+export interface InvoiceItem {
+  name: string
+  description: string
+  quantity: number
+  price: number
+  total: number
+}
+
 export interface Invoice {
   id: string
   user_id: string
   customer_id: string
   invoice_number: string
+  title?: string
   description?: string
   amount: number
-  status: 'draft' | 'pending' | 'paid' | 'overdue'
+  subtotal?: number
+  vat_rate?: number
+  vat_amount?: number
+  status: 'draft' | 'sent' | 'paid' | 'overdue' | 'cancelled' | 'pending'
   due_date?: string
   paid_at?: string
   stripe_payment_intent_id?: string
+  items?: InvoiceItem[]
+  ai_generated?: boolean
+  confidence?: number
+  template?: string
   created_at: string
   updated_at: string
   customer?: Customer

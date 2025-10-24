@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 /* Simple Analytics setup voor QuoteFast */
 
 import { useEffect } from 'react'

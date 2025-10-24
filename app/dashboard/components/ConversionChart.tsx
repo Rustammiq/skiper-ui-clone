@@ -35,29 +35,29 @@ function ConversionChart() {
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
       isDark 
-        ? 'bg-gray-800/50 border-gray-700/30 hover:border-gray-600/50' 
-        : 'bg-white border-gray-200 hover:border-gray-300'
+        ? 'bg-card/50 border-border/30 hover:border-border/50' 
+        : 'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className={`p-2 rounded-lg ${
-            isDark ? 'bg-gray-800/50' : 'bg-gray-100'
+            isDark ? 'bg-card/50' : 'bg-card'
           }`}>
-            <Target className={`w-5 h-5 ${isDark ? 'text-gray-300' : 'text-gray-600'}`} />
+            <Target className={`w-5 h-5 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`} />
           </div>
           <div>
-            <h3 className={`text-lg font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`text-lg font-semibold ${isDark ? 'text-foreground' : 'text-muted-foreground'}`}>
               Conversion Funnel
             </h3>
-            <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Bezoekers → Leads → Offertes → Sales
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <TrendingUp className={`w-4 h-4 ${isDark ? 'text-gray-300' : 'text-gray-600'}`} />
-          <span className={`text-2xl font-bold ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+          <TrendingUp className={`w-4 h-4 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`} />
+          <span className={`text-2xl font-bold ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
             {getOverallConversionRate()}%
           </span>
         </div>
@@ -137,28 +137,28 @@ function ConversionChart() {
 
       {/* Chart Footer */}
       <div className={`mt-4 pt-4 border-t ${
-        isDark ? 'border-gray-700' : 'border-gray-200'
+        isDark ? 'border-border' : 'border-border'
       }`}>
         <div className="flex items-center justify-between text-sm">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-gray-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Bezoekers</span>
+              <div className="w-3 h-3 bg-card rounded-full"></div>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Bezoekers</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Leads</span>
+              <div className="w-3 h-3 bg-primary rounded-full"></div>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Leads</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Offertes</span>
+              <div className="w-3 h-3 bg-chart-2 rounded-full"></div>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Offertes</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Sales</span>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Sales</span>
             </div>
           </div>
-          <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+          <span className={`text-xs ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
             Totale conversie: {getOverallConversionRate()}%
           </span>
         </div>

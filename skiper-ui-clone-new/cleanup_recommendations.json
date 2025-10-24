@@ -1,0 +1,113 @@
+{
+  "critical_duplicates": [
+    {
+      "group_id": 1,
+      "files": [
+        "components/ui/use-mobile.tsx",
+        "hooks/use-mobile.ts"
+      ],
+      "recommendation": "Remove duplicate files, keep one canonical version",
+      "action": "DELETE"
+    },
+    {
+      "group_id": 2,
+      "files": [
+        "components/ui/use-toast.ts",
+        "hooks/use-toast.ts"
+      ],
+      "recommendation": "Remove duplicate files, keep one canonical version",
+      "action": "DELETE"
+    },
+    {
+      "group_id": 3,
+      "files": [
+        "types/settings.ts",
+        "types/forms/settings.ts"
+      ],
+      "recommendation": "Remove duplicate files, keep one canonical version",
+      "action": "DELETE"
+    }
+  ],
+  "conflicting_implementations": [
+    {
+      "issue": "CSS Configuration Conflict",
+      "files": [
+        "app/globals.css",
+        "styles/globals.css"
+      ],
+      "description": "Twee verschillende CSS configuraties - app/globals.css heeft uitgebreide animaties en styling",
+      "recommendation": "Consolideer naar één globals.css bestand, migreer animaties naar juiste locatie",
+      "priority": "HIGH"
+    },
+    {
+      "issue": "Error Handler Implementation Conflict",
+      "files": [
+        "lib/validation/error-handler.ts",
+        "lib/validation/errorHandler.ts"
+      ],
+      "description": "Twee verschillende error handling systemen met verschillende complexiteit",
+      "recommendation": "Kies één error handling systeem en migreer alle imports",
+      "priority": "HIGH"
+    },
+    {
+      "issue": "Supabase Configuration Duplication",
+      "files": [
+        "lib/supabase-admin.ts",
+        "lib/supabase/admin.ts"
+      ],
+      "description": "Supabase admin configuratie verspreid over twee locaties",
+      "recommendation": "Consolideer naar lib/supabase/admin.ts",
+      "priority": "MEDIUM"
+    }
+  ],
+  "unnecessary_files": [
+    "tmp/summary-20250127-143022.json",
+    "tmp/summary-20251023-184030.json",
+    "tmp/summary-20251023-183843.json",
+    "tmp/summary-20250127-151500.json",
+    "tmp/summary-20251023-183434.json",
+    "tmp/summary-20250127-150700.json",
+    "tmp/summary-20250127-145000.json",
+    "tmp/summary-20250127-150500.json",
+    "tmp/summary-20250127-143156.json",
+    "tmp/summary-20251023-182753.json",
+    "tmp/summary-20250127-150000.json",
+    "tmp/summary-20250127-144500.json",
+    "tmp/summary-20251023-182958.json",
+    "tmp/summary-20250127-150600.json"
+  ],
+  "refactoring_opportunities": [
+    {
+      "area": "Hook Organization",
+      "description": "use-mobile en use-toast hooks bestaan in zowel components/ui als hooks directory",
+      "recommendation": "Centraliseer alle shared hooks in hooks/ directory",
+      "impact": "Betere code organisatie en consistentie"
+    },
+    {
+      "area": "Type Definitions",
+      "description": "Settings types gedupliceerd tussen types/ en types/forms/",
+      "recommendation": "Gebruik één centrale types/ directory",
+      "impact": "Voorkomt import conflicten en onderhoud overhead"
+    },
+    {
+      "area": "API Route Patterns",
+      "description": "API routes hebben veel vergelijkbare patronen maar verschillende implementaties",
+      "recommendation": "Creëer shared utilities voor common API patterns",
+      "impact": "DRY principle, minder duplicatie"
+    }
+  ],
+  "file_organization": [
+    {
+      "issue": "Mixed Component Locations",
+      "description": "Sommige componenten in components/, anderen in app/dashboard/components/",
+      "recommendation": "Standaardiseer component organisatiestructuur",
+      "benefit": "Betere ontwikkelaar ervaring en consistentie"
+    },
+    {
+      "issue": "Utility Function Distribution",
+      "description": "Utils verspreid over lib/, components/, en andere locaties",
+      "recommendation": "Centraliseer utilities in lib/utils.ts",
+      "benefit": "Gemakkelijker onderhoud en hergebruik"
+    }
+  ]
+}

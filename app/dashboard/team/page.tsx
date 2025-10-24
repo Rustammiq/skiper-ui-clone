@@ -2,12 +2,13 @@
 import { useState } from 'react';
 import { 
   Users, UserPlus, Search, Filter, Crown, Shield, Activity, Mail, Phone, Calendar, 
-  Loader2, ChevronDown, Trash2, UserCheck, CheckCircle, Clock, AlertCircle
+  Loader2, ChevronDown, Trash2, UserCheck, CheckCircle, Clock, AlertCircle, Bot, 
+  TrendingUp, Lightbulb, Target, Zap, Star, MessageSquare, BarChart3, Brain, Sparkles
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { toast } from "react-hot-toast";
+import { toast } from "sonner";
 
-// Mock data voor team members en activity
+// Mock data voor team members en activity met AI insights
 const teamMembers = [
   {
     id: 1,
@@ -17,11 +18,26 @@ const teamMembers = [
     status: "active",
     workload: 85,
     joinDate: "2023-01-15",
-    lastActive: "2 2 hours ago",
+    lastActive: "2 hours ago",
     projects: 3,
     avatar: "SJ",
     permissions: "Admin",
-    inviteStatus: "accepted"
+    inviteStatus: "accepted",
+    aiInsights: {
+      performance: 0.92,
+      collaboration: 0.88,
+      productivity: 0.95,
+      riskLevel: "low",
+      recommendations: [
+        "Excellent project management skills",
+        "Consider mentoring junior team members",
+        "High potential for leadership role"
+      ],
+      strengths: ["Leadership", "Communication", "Problem Solving"],
+      areasForImprovement: ["Time Management", "Delegation"],
+      predictedBurnout: 0.15,
+      engagementScore: 0.89
+    }
   },
   {
     id: 2,
@@ -35,7 +51,22 @@ const teamMembers = [
     projects: 2,
     avatar: "MC",
     permissions: "Developer",
-    inviteStatus: "accepted"
+    inviteStatus: "accepted",
+    aiInsights: {
+      performance: 0.88,
+      collaboration: 0.85,
+      productivity: 0.91,
+      riskLevel: "medium",
+      recommendations: [
+        "High workload may lead to burnout",
+        "Consider reducing project load",
+        "Excellent technical skills"
+      ],
+      strengths: ["Technical Skills", "Code Quality", "Innovation"],
+      areasForImprovement: ["Work-Life Balance", "Documentation"],
+      predictedBurnout: 0.35,
+      engagementScore: 0.82
+    }
   },
   {
     id: 3,
@@ -49,7 +80,22 @@ const teamMembers = [
     projects: 4,
     avatar: "EW",
     permissions: "Designer",
-    inviteStatus: "accepted"
+    inviteStatus: "accepted",
+    aiInsights: {
+      performance: 0.85,
+      collaboration: 0.92,
+      productivity: 0.78,
+      riskLevel: "low",
+      recommendations: [
+        "Creative and collaborative team player",
+        "Consider more challenging projects",
+        "Good work-life balance"
+      ],
+      strengths: ["Creativity", "Team Collaboration", "User Experience"],
+      areasForImprovement: ["Technical Skills", "Project Management"],
+      predictedBurnout: 0.10,
+      engagementScore: 0.91
+    }
   },
   {
     id: 4,
@@ -63,7 +109,22 @@ const teamMembers = [
     projects: 1,
     avatar: "AR",
     permissions: "Admin",
-    inviteStatus: "accepted"
+    inviteStatus: "accepted",
+    aiInsights: {
+      performance: 0.90,
+      collaboration: 0.87,
+      productivity: 0.93,
+      riskLevel: "low",
+      recommendations: [
+        "Stable and reliable team member",
+        "Consider taking on more responsibilities",
+        "Good administrative skills"
+      ],
+      strengths: ["Administration", "Reliability", "Process Management"],
+      areasForImprovement: ["Innovation", "Technical Skills"],
+      predictedBurnout: 0.05,
+      engagementScore: 0.88
+    }
   },
   {
     id: 5,
@@ -77,7 +138,22 @@ const teamMembers = [
     projects: 3,
     avatar: "LP",
     permissions: "Developer",
-    inviteStatus: "accepted"
+    inviteStatus: "accepted",
+    aiInsights: {
+      performance: 0.82,
+      collaboration: 0.79,
+      productivity: 0.85,
+      riskLevel: "medium",
+      recommendations: [
+        "May need more team interaction",
+        "Consider pair programming sessions",
+        "Good technical foundation"
+      ],
+      strengths: ["Technical Skills", "Independence", "Problem Solving"],
+      areasForImprovement: ["Team Communication", "Collaboration"],
+      predictedBurnout: 0.25,
+      engagementScore: 0.75
+    }
   }
 ];
 
@@ -206,7 +282,7 @@ const InviteModal = ({ isOpen, onClose, onInvite }: { isOpen: boolean, onClose: 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/50 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -222,6 +298,8 @@ const InviteModal = ({ isOpen, onClose, onInvite }: { isOpen: boolean, onClose: 
                 <button 
                   onClick={onClose} 
                   className="p-1 hover:bg-accent rounded-full transition-colors"
+                  aria-label="Sluit modal"
+                  title="Sluit modal"
                 >
                   <ChevronDown className="h-5 w-5" />
                 </button>
@@ -247,6 +325,8 @@ const InviteModal = ({ isOpen, onClose, onInvite }: { isOpen: boolean, onClose: 
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     className="w-full px-3 py-2 border border-border rounded-lg bg-background focus:ring-2 focus:ring-primary"
+                    aria-label="Select role"
+                    title="Select role"
                   >
                     <option value="Developer">Developer</option>
                     <option value="Designer">Designer</option>
@@ -292,34 +372,54 @@ const InviteModal = ({ isOpen, onClose, onInvite }: { isOpen: boolean, onClose: 
   );
 };
 
-// Team Member Card
+// Team Member Card with AI Insights
 const TeamMemberCard = ({ member, onEdit, onRemove }: { member: any, onEdit: (member: any) => void, onRemove: (member: any) => void }) => {
   const statusConfig = getStatusConfig(member.status);
   const roleConfig = rolePermissions[member.role as keyof typeof rolePermissions] || { label: member.role, color: "gray", icon: Activity };
+  const aiInsights = member.aiInsights;
+
+  const getRiskColor = (riskLevel: string) => {
+    switch (riskLevel) {
+      case 'high': return 'text-red-400 bg-red-500/20';
+      case 'medium': return 'text-yellow-400 bg-yellow-500/20';
+      case 'low': return 'text-chart-2 bg-chart-2/20';
+      default: return 'text-muted-foreground bg-muted/20';
+    }
+  };
 
   return (
     <motion.div
       whileHover={{ y: -2, scale: 1.02 }}
-      className="glass-card p-4 rounded-xl group cursor-pointer"
+      className="glass-card p-4 rounded-xl group cursor-pointer relative overflow-hidden"
     >
-              <div className="flex items-center justify-between">
+      {/* AI Badge */}
+      {aiInsights && (
+        <div className="absolute top-2 right-2">
+          <div className="flex items-center gap-1 px-2 py-1 bg-primary/20 text-primary rounded-full text-xs">
+            <Bot className="h-3 w-3" />
+            AI
+          </div>
+        </div>
+      )}
+
+      <div className="flex items-start justify-between">
         {/* Avatar & Status */}
-        <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <div className="relative">
+        <div className="flex items-start gap-4 flex-1 min-w-0">
+          <div className="relative">
             <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary/20 to-gray-600/20 flex items-center justify-center text-primary font-semibold text-lg">
-                      {member.avatar}
-                    </div>
+              {member.avatar}
+            </div>
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-background flex items-center justify-center`}
               style={{ backgroundColor: statusConfig.color }}
             >
-              <statusConfig.icon className="h-3 w-3 text-white" />
+              <statusConfig.icon className="h-3 w-3 text-foreground" />
             </motion.div>
-                  </div>
+          </div>
 
-                  {/* Member Info */}
+          {/* Member Info */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-semibold text-foreground line-clamp-1">{member.name}</h3>
@@ -327,20 +427,37 @@ const TeamMemberCard = ({ member, onEdit, onRemove }: { member: any, onEdit: (me
                 <roleConfig.icon className="h-3 w-3" />
                 {roleConfig.label}
               </div>
-                    </div>
+            </div>
             <p className="text-sm text-muted-foreground">{member.email}</p>
-            <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
-                {new Date(member.joinDate).toLocaleDateString('nl-NL')}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Activity className="h-3 w-3" />
-                        {member.lastActive}
-                      </span>
-                    </div>
-                  </div>
+            
+            {/* AI Performance Score */}
+            {aiInsights && (
+              <div className="flex items-center gap-2 mt-2">
+                <div className="flex items-center gap-1">
+                  <Star className="h-3 w-3 text-primary" />
+                  <span className="text-xs text-muted-foreground">Performance:</span>
+                  <span className="text-xs font-medium text-primary">
+                    {Math.round(aiInsights.performance * 100)}%
+                  </span>
                 </div>
+                <div className={`px-2 py-1 rounded-full text-xs font-medium ${getRiskColor(aiInsights.riskLevel)}`}>
+                  {aiInsights.riskLevel} risk
+                </div>
+              </div>
+            )}
+
+            <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
+              <span className="flex items-center gap-1">
+                <Calendar className="h-3 w-3" />
+                {new Date(member.joinDate).toLocaleDateString('nl-NL')}
+              </span>
+              <span className="flex items-center gap-1">
+                <Activity className="h-3 w-3" />
+                {member.lastActive}
+              </span>
+            </div>
+          </div>
+        </div>
 
         {/* Workload & Projects */}
         <div className="flex flex-col items-end gap-4">
@@ -349,42 +466,47 @@ const TeamMemberCard = ({ member, onEdit, onRemove }: { member: any, onEdit: (me
             <div className="flex justify-between text-xs mb-1">
               <span>Workload</span>
               <span className="text-foreground/80">{member.workload}%</span>
-                      </div>
+            </div>
             <div className="w-full bg-muted rounded-full h-2">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${member.workload}%` }}
-                className="h-2 bg-gradient-to-r from-primary to-gray-600 rounded-full"
+                className={`h-2 rounded-full ${
+                  member.workload > 90 ? 'bg-gradient-to-r from-red-500 to-red-600' :
+                  member.workload > 70 ? 'bg-gradient-to-r from-yellow-500 to-yellow-600' :
+                  'bg-gradient-to-r from-primary to-gray-600'
+                }`}
                 transition={{ duration: 1 }}
               />
-                    </div>
-                  </div>
+            </div>
+          </div>
 
           {/* Projects Count */}
-                  <div className="text-center">
+          <div className="text-center">
             <p className="text-xs text-muted-foreground mb-1">Projects</p>
             <p className="text-sm font-medium text-foreground">{member.projects}</p>
           </div>
-                  </div>
+        </div>
 
-                  {/* Actions */}
+        {/* Actions */}
         <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => {
+                // Edit member
+                toast(`Editing ${member.name}`, { duration: 2000 });
+              }}
+              className="modern-glass-button p-2 rounded-lg text-primary"
+              aria-label="Edit member"
+              title="Edit member"
+            >
+              <Mail className="h-4 w-4" />
+            </motion.button>
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-                      onClick={() => {
-              // Edit member
-              toast(`Editing ${member.name}`, { duration: 2000 });
-            }}
-            className="modern-glass-button p-2 rounded-lg text-primary"
-            aria-label="Edit member"
-          >
-            <Mail className="h-4 w-4" />
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-                      onClick={() => {
+            onClick={() => {
               // Remove member
               toast.error(`Removed ${member.name}`, { duration: 3000 });
               onRemove(member.id);
@@ -394,8 +516,83 @@ const TeamMemberCard = ({ member, onEdit, onRemove }: { member: any, onEdit: (me
           >
             <Trash2 className="h-4 w-4" />
           </motion.button>
-                  </div>
+        </div>
+      </div>
+
+      {/* AI Insights Section */}
+      {aiInsights && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          whileHover={{ opacity: 1, height: 'auto' }}
+          className="mt-4 pt-4 border-t border-border/50"
+        >
+          <div className="space-y-3">
+            {/* Performance Metrics */}
+            <div className="grid grid-cols-3 gap-2">
+              <div className="text-center">
+                <div className="text-xs text-muted-foreground">Performance</div>
+                <div className="text-sm font-medium text-primary">
+                  {Math.round(aiInsights.performance * 100)}%
                 </div>
+              </div>
+              <div className="text-center">
+                <div className="text-xs text-muted-foreground">Engagement</div>
+                <div className="text-sm font-medium text-chart-2">
+                  {Math.round(aiInsights.engagementScore * 100)}%
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-xs text-muted-foreground">Burnout Risk</div>
+                <div className={`text-sm font-medium ${
+                  aiInsights.predictedBurnout > 0.3 ? 'text-red-400' :
+                  aiInsights.predictedBurnout > 0.15 ? 'text-yellow-400' : 'text-chart-2'
+                }`}>
+                  {Math.round(aiInsights.predictedBurnout * 100)}%
+                </div>
+              </div>
+            </div>
+
+            {/* AI Recommendations */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Lightbulb className="h-4 w-4 text-primary" />
+                <span className="text-xs font-medium text-primary">AI Recommendations:</span>
+              </div>
+              <div className="space-y-1">
+                {aiInsights.recommendations.slice(0, 2).map((rec: string, idx: number) => (
+                  <div key={idx} className="text-xs text-muted-foreground bg-accent/20 p-2 rounded">
+                    • {rec}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Strengths & Areas for Improvement */}
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <div className="text-xs font-medium text-chart-2 mb-1">Strengths:</div>
+                <div className="flex flex-wrap gap-1">
+                  {aiInsights.strengths.slice(0, 2).map((strength: string, idx: number) => (
+                    <span key={idx} className="px-2 py-1 bg-chart-2/20 text-chart-2 text-xs rounded-full">
+                      {strength}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs font-medium text-orange-400 mb-1">Improve:</div>
+                <div className="flex flex-wrap gap-1">
+                  {aiInsights.areasForImprovement.slice(0, 2).map((area: string, idx: number) => (
+                    <span key={idx} className="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs rounded-full">
+                      {area}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      )}
     </motion.div>
   );
 };
@@ -409,7 +606,7 @@ const ActivityItem = ({ activity }: { activity: any }) => {
       whileHover={{ x: 4 }}
       className="flex items-center gap-3 p-3 rounded-xl glass-card hover:bg-accent/50 transition-all"
     >
-      <div className={`flex-shrink-0 w-2 h-2 rounded-full ${activity.type === "success" ? "bg-green-400" : "bg-blue-400"}`}></div>
+      <div className={`flex-shrink-0 w-2 h-2 rounded-full ${activity.type === "success" ? "bg-chart-2" : "bg-primary"}`}></div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-foreground">{activity.user}</p>
         <p className="text-xs text-muted-foreground line-clamp-1">{activity.action}</p>
@@ -419,50 +616,114 @@ const ActivityItem = ({ activity }: { activity: any }) => {
   );
 };
 
-// Team Stats Cards
-const TeamStats = () => (
-  <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-    <motion.div className="glass-card p-6 rounded-2xl text-center">
-      <div className="flex items-center justify-center mb-2">
-        <Users className="h-8 w-8 text-primary" />
-      </div>
-      <div>
-        <p className="text-3xl font-bold text-foreground">5</p>
-        <p className="text-sm text-muted-foreground">Team Members</p>
-      </div>
-    </motion.div>
+// Team Stats Cards with AI Insights
+const TeamStats = () => {
+  const avgPerformance = teamMembers.reduce((sum, member) => sum + member.aiInsights.performance, 0) / teamMembers.length;
+  const avgEngagement = teamMembers.reduce((sum, member) => sum + member.aiInsights.engagementScore, 0) / teamMembers.length;
+  const highRiskMembers = teamMembers.filter(member => member.aiInsights.riskLevel === 'high' || member.aiInsights.predictedBurnout > 0.3).length;
+  const activeMembers = teamMembers.filter(member => member.status === 'active').length;
 
-    <motion.div className="glass-card p-6 rounded-2xl text-center">
-      <div className="flex items-center justify-center mb-2">
-        <CheckCircle className="h-8 w-8 text-green-400" />
-      </div>
-      <div>
-        <p className="text-3xl font-bold text-foreground">3</p>
-        <p className="text-sm text-muted-foreground">Active Now</p>
-      </div>
-    </motion.div>
+  return (
+    <div className="space-y-6 mb-8">
+      {/* AI Team Overview */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card p-6 rounded-2xl bg-gradient-to-r from-primary/10 to-blue-500/10 border border-primary/20"
+      >
+        <div className="flex items-center gap-3 mb-4">
+          <Bot className="h-6 w-6 text-primary" />
+          <h3 className="text-lg font-semibold text-foreground">AI Team Insights</h3>
+          <div className="flex items-center gap-1 px-2 py-1 bg-primary/20 text-primary rounded-full text-xs">
+            <Sparkles className="h-3 w-3" />
+            Live Analysis
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="text-center">
+            <div className="text-2xl font-bold text-primary">{Math.round(avgPerformance * 100)}%</div>
+            <div className="text-sm text-muted-foreground">Avg Performance</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-chart-2">{Math.round(avgEngagement * 100)}%</div>
+            <div className="text-sm text-muted-foreground">Team Engagement</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-orange-400">{highRiskMembers}</div>
+            <div className="text-sm text-muted-foreground">At Risk Members</div>
+          </div>
+        </div>
+      </motion.div>
 
-    <motion.div className="glass-card p-6 rounded-2xl text-center">
-      <div className="flex items-center justify-center mb-2">
-        <Activity className="h-8 w-8 text-blue-400" />
-      </div>
-      <div>
-        <p className="text-3xl font-bold text-foreground">73%</p>
-        <p className="text-sm text-muted-foreground">Avg Workload</p>
-      </div>
-    </motion.div>
+      {/* Standard Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-transform"
+        >
+          <div className="flex items-center justify-center mb-2">
+            <Users className="h-8 w-8 text-primary" />
+          </div>
+          <div>
+            <p className="text-3xl font-bold text-foreground">{teamMembers.length}</p>
+            <p className="text-sm text-muted-foreground">Team Members</p>
+          </div>
+        </motion.div>
 
-    <motion.div className="glass-card p-6 rounded-2xl text-center">
-      <div className="flex items-center justify-center mb-2">
-        <Crown className="h-8 w-8 text-gray-400" />
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-transform"
+        >
+          <div className="flex items-center justify-center mb-2">
+            <CheckCircle className="h-8 w-8 text-chart-2" />
+          </div>
+          <div>
+            <p className="text-3xl font-bold text-foreground">{activeMembers}</p>
+            <p className="text-sm text-muted-foreground">Active Now</p>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-transform"
+        >
+          <div className="flex items-center justify-center mb-2">
+            <TrendingUp className="h-8 w-8 text-primary" />
+          </div>
+          <div>
+            <p className="text-3xl font-bold text-foreground">
+              {Math.round(teamMembers.reduce((sum, member) => sum + member.workload, 0) / teamMembers.length)}%
+            </p>
+            <p className="text-sm text-muted-foreground">Avg Workload</p>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-transform"
+        >
+          <div className="flex items-center justify-center mb-2">
+            <Crown className="h-8 w-8 text-muted-foreground" />
+          </div>
+          <div>
+            <p className="text-3xl font-bold text-foreground">
+              {teamMembers.reduce((sum, member) => sum + member.projects, 0)}
+            </p>
+            <p className="text-sm text-muted-foreground">Total Projects</p>
+          </div>
+        </motion.div>
       </div>
-      <div>
-        <p className="text-3xl font-bold text-foreground">13</p>
-        <p className="text-sm text-muted-foreground">Total Projects</p>
-      </div>
-    </motion.div>
-              </div>
-);
+    </div>
+  );
+};
 
 // Main Team Page Component
 export default function TeamPage() {
@@ -579,7 +840,7 @@ export default function TeamPage() {
           <h2 className="text-xl font-semibold text-foreground">Team Members ({filteredMembers.length})</h2>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span className="flex items-center gap-1">
-              <CheckCircle className="h-3 w-3 text-green-400" />
+              <CheckCircle className="h-3 w-3 text-chart-2" />
               {teamMembers.filter(m => m.status === "active").length} active
             </span>
             <span className="flex items-center gap-1">

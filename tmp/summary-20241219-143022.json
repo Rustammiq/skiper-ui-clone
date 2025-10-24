@@ -1,0 +1,4 @@
+{
+  "summary": "User encountered a macOS read-only volume error dialog, which is unrelated to their Skiper UI project. Explained that this is a common macOS issue when apps try to update from Downloads folder, and provided solutions to move the app to Applications folder. Confirmed their web development project is unaffected.",
+  "current_status": "Skiper UI project is running normally. User has a separate desktop application update issue that needs to be resolved by moving the app from Downloads to Applications folder."
+}

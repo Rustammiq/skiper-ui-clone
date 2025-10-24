@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import {
   Home, FileText, Users, Settings, CreditCard, Code, Bot, Zap,
   Mail, History, Library, Cpu, Briefcase, Search, Globe, Phone,
-  User, Bell, MessageSquare
+  User, Bell, MessageSquare, Brain
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -34,6 +34,7 @@ const navGroups = [
     title: 'AI & Ontwikkeling',
     items: [
       { title: 'AI Coding', href: '/dashboard/ai-coding', icon: <Code /> },
+      { title: 'RP Agent', href: '/dashboard/rp-agent', icon: <Brain /> },
       { title: 'Library', href: '/dashboard/library', icon: <Library /> },
       { title: 'Models', href: '/dashboard/models', icon: <Cpu /> },
       { title: 'Examples', href: '/dashboard/examples', icon: <Code /> },
@@ -63,15 +64,15 @@ export default function SideNav() {
   const pathname = usePathname();
 
   return (
-        <nav className="w-64 h-full bg-black text-white p-4 overflow-y-auto border-r border-gray-800">
+        <nav className="w-64 h-full bg-sidebar text-sidebar-foreground p-4 overflow-y-auto border-r border-sidebar-border">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold">QuoteFast</h2>
+        <h2 className="text-2xl font-bold text-sidebar-foreground">QuoteFast</h2>
       </div>
 
       <div className="space-y-6">
         {navGroups.map((group, groupIndex) => (
           <div key={group.title}>
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
               {group.title}
             </h3>
             <ul className="space-y-1">
@@ -82,8 +83,8 @@ export default function SideNav() {
                         className={cn(
                           'flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                           pathname === item.href
-                            ? 'bg-orange-600 text-white'
-                            : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                            ? 'bg-primary text-primary-foreground'
+                            : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground'
                         )}
                   >
                     <span className="w-5 h-5 mr-3 flex-shrink-0">
@@ -95,7 +96,7 @@ export default function SideNav() {
               ))}
             </ul>
             {groupIndex < navGroups.length - 1 && (
-                <div className="border-t border-gray-800 mt-6"></div>
+                <div className="border-t border-sidebar-border mt-6"></div>
             )}
           </div>
         ))}

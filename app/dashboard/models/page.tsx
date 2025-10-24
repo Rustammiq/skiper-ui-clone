@@ -87,26 +87,26 @@ export default function ModelsPage() {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'active':
-        return <CheckCircle className="h-4 w-4 text-green-400" />;
+        return <CheckCircle className="h-4 w-4 text-chart-2" />;
       case 'testing':
         return <Clock className="h-4 w-4 text-yellow-400" />;
       case 'inactive':
         return <AlertCircle className="h-4 w-4 text-red-400" />;
       default:
-        return <AlertCircle className="h-4 w-4 text-gray-400" />;
+        return <AlertCircle className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return "bg-green-500/10 border-green-500/20 text-green-400";
+        return "bg-chart-2/10 border-green-500/20 text-chart-2";
       case 'testing':
         return "bg-yellow-500/10 border-yellow-500/20 text-yellow-400";
       case 'inactive':
         return "bg-red-500/10 border-red-500/20 text-red-400";
       default:
-        return "bg-gray-500/10 border-gray-500/20 text-gray-400";
+        return "bg-background0/10 border-border/20 text-muted-foreground";
     }
   };
 
@@ -179,10 +179,10 @@ export default Counter;`;
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">AI Models</h1>
-          <p className="text-gray-400">Configure and manage your AI models for programming assistance</p>
+          <h1 className="text-2xl font-bold text-foreground">AI Models</h1>
+          <p className="text-muted-foreground">Configure and manage your AI models for programming assistance</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors">
+        <button className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-foreground rounded-xl transition-colors">
           <Bot className="h-4 w-4" />
           Add New Model
         </button>
@@ -194,7 +194,7 @@ export default Counter;`;
           <Card key={model.id} className="bg-white/10 backdrop-blur-xl border border-white/20 hover:border-white/30 transition-all">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-white flex items-center gap-2">
+                <CardTitle className="text-foreground flex items-center gap-2">
                   <Brain className="h-5 w-5" />
                   {model.name}
                 </CardTitle>
@@ -203,16 +203,16 @@ export default Counter;`;
                   {model.status}
                 </div>
               </div>
-              <p className="text-gray-400 text-sm">{model.description}</p>
+              <p className="text-muted-foreground text-sm">{model.description}</p>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Provider & Endpoint */}
               <div>
-                <div className="flex items-center gap-2 text-sm text-gray-300">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <span className="font-medium">Provider:</span>
                   <span>{model.provider}</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-400 mt-1">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
                   <span className="font-medium">Endpoint:</span>
                   <code className="text-xs bg-white/10 px-2 py-1 rounded">{model.endpoint}</code>
                 </div>
@@ -220,12 +220,12 @@ export default Counter;`;
 
               {/* Capabilities */}
               <div>
-                <h4 className="text-sm font-medium text-gray-300 mb-2">Capabilities</h4>
+                <h4 className="text-sm font-medium text-muted-foreground mb-2">Capabilities</h4>
                 <div className="flex flex-wrap gap-1">
                   {model.capabilities.map((capability, index) => (
                     <span
                       key={index}
-                      className="px-2 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full"
+                      className="px-2 py-1 bg-primary/20 text-primary text-xs rounded-full"
                     >
                       {capability}
                     </span>
@@ -235,7 +235,7 @@ export default Counter;`;
 
               {/* Stats */}
               {model.lastUsed && (
-                <div className="flex items-center justify-between text-sm text-gray-400">
+                <div className="flex items-center justify-between text-sm text-muted-foreground">
                   <span>Last used: {model.lastUsed}</span>
                   {model.responseTime && (
                     <span className="flex items-center gap-1">
@@ -250,7 +250,7 @@ export default Counter;`;
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => handleConfigureModel(model.id)}
-                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/10 hover:bg-white/20 text-foreground rounded-lg transition-colors"
                 >
                   <Settings className="h-4 w-4" />
                   Configure
@@ -258,7 +258,7 @@ export default Counter;`;
                 <button
                   onClick={() => testModel(model.id)}
                   disabled={isTesting}
-                  className="flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-600/50 text-white rounded-lg transition-colors"
+                  className="flex items-center justify-center gap-2 px-3 py-2 bg-primary hover:bg-primary/90 disabled:bg-primary/50 text-foreground rounded-lg transition-colors"
                 >
                   {isTesting ? (
                     <Clock className="h-4 w-4 animate-spin" />
@@ -277,31 +277,31 @@ export default Counter;`;
       {selectedModel && (
         <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
+            <CardTitle className="text-foreground flex items-center gap-2">
               <TestTube className="h-5 w-5" />
               Model Testing
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-muted-foreground mb-2">
                 Test Prompt
               </label>
               <textarea
                 value={testPrompt}
                 onChange={(e) => setTestPrompt(e.target.value)}
-                className="w-full h-24 px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                className="w-full h-24 px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                 placeholder="Enter a test prompt for the model..."
               />
             </div>
 
             {testResult && (
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
                   Model Response
                 </label>
-                <div className="bg-black/20 border border-white/10 rounded-xl p-4">
-                  <pre className="text-green-400 text-sm whitespace-pre-wrap font-mono">
+                <div className="bg-background/20 border border-white/10 rounded-xl p-4">
+                  <pre className="text-chart-2 text-sm whitespace-pre-wrap font-mono">
                     {testResult}
                   </pre>
                 </div>
@@ -312,7 +312,7 @@ export default Counter;`;
               <button
                 onClick={() => testModel(selectedModel)}
                 disabled={isTesting}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-600/50 text-white rounded-lg transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:bg-primary/50 text-foreground rounded-lg transition-colors"
               >
                 {isTesting ? (
                   <Clock className="h-4 w-4 animate-spin" />
@@ -323,7 +323,7 @@ export default Counter;`;
               </button>
               <button
                 onClick={() => setTestResult(null)}
-                className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                className="px-4 py-2 bg-white/10 hover:bg-white/20 text-foreground rounded-lg transition-colors"
               >
                 Clear
               </button>
@@ -335,7 +335,7 @@ export default Counter;`;
       {/* Quick Setup Guide */}
       <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <Code className="h-5 w-5" />
             Quick Setup Guide
           </CardTitle>
@@ -343,20 +343,20 @@ export default Counter;`;
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 bg-white/5 rounded-lg">
-              <h4 className="text-white font-medium mb-2">1. Local Server</h4>
-              <p className="text-gray-400 text-sm">
+              <h4 className="text-foreground font-medium mb-2">1. Local Server</h4>
+              <p className="text-muted-foreground text-sm">
                 Start your local model server on port 1234 to use Mistral and Qwen models.
               </p>
             </div>
             <div className="p-4 bg-white/5 rounded-lg">
-              <h4 className="text-white font-medium mb-2">2. API Keys</h4>
-              <p className="text-gray-400 text-sm">
+              <h4 className="text-foreground font-medium mb-2">2. API Keys</h4>
+              <p className="text-muted-foreground text-sm">
                 Configure API keys for external services like Gemini in your .env.local file. Gemini 2.0 Flash is {geminiService.isConfigured() ? 'ready to use' : 'not configured'}.
               </p>
             </div>
             <div className="p-4 bg-white/5 rounded-lg">
-              <h4 className="text-white font-medium mb-2">3. Test Models</h4>
-              <p className="text-gray-400 text-sm">
+              <h4 className="text-foreground font-medium mb-2">3. Test Models</h4>
+              <p className="text-muted-foreground text-sm">
                 Use the test functionality to verify your models are working correctly.
               </p>
             </div>

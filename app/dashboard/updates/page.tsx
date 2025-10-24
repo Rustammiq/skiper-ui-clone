@@ -80,7 +80,7 @@ const updates = [
 const getTypeIcon = (type: string) => {
   switch (type) {
     case "feature":
-      return <Star className="h-4 w-4 text-blue-400" />;
+      return <Star className="h-4 w-4 text-primary" />;
     case "maintenance":
       return <AlertCircle className="h-4 w-4 text-yellow-400" />;
     case "security":
@@ -88,9 +88,9 @@ const getTypeIcon = (type: string) => {
     case "change":
       return <Info className="h-4 w-4 text-purple-400" />;
     case "fix":
-      return <CheckCircle className="h-4 w-4 text-green-400" />;
+      return <CheckCircle className="h-4 w-4 text-chart-2" />;
     default:
-      return <Info className="h-4 w-4 text-gray-400" />;
+      return <Info className="h-4 w-4 text-muted-foreground" />;
   }
 };
 
@@ -101,9 +101,9 @@ const getPriorityColor = (priority: string) => {
     case "medium":
       return "text-yellow-400 bg-yellow-500/20";
     case "low":
-      return "text-green-400 bg-green-500/20";
+      return "text-chart-2 bg-chart-2/20";
     default:
-      return "text-gray-400 bg-gray-500/20";
+      return "text-muted-foreground bg-background0/20";
   }
 };
 
@@ -115,15 +115,15 @@ export default function UpdatesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Updates</h1>
-          <p className="text-gray-400">Notifications, changelogs, and system updates</p>
+          <h1 className="text-2xl font-bold text-foreground">Updates</h1>
+          <p className="text-muted-foreground">Notifications, changelogs, and system updates</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Bell className="h-5 w-5 text-gray-400" />
+            <Bell className="h-5 w-5 text-muted-foreground" />
             {newUpdatesCount > 0 && (
               <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-xs text-white font-bold">{newUpdatesCount}</span>
+                <span className="text-xs text-foreground font-bold">{newUpdatesCount}</span>
               </div>
             )}
           </div>
@@ -133,11 +133,11 @@ export default function UpdatesPage() {
       {/* Search and Filters */}
       <div className="flex items-center gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search updates..."
-            className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <button className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-colors">
@@ -149,13 +149,13 @@ export default function UpdatesPage() {
       {/* AI Summary Card */}
       <Card className="bg-gradient-to-r from-indigo-500/20 to-purple-500/20 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <div className="w-2 h-2 bg-indigo-400 rounded-full animate-pulse"></div>
             AI Update Summary
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-gray-300">
+          <p className="text-muted-foreground">
             <strong>{newUpdatesCount} new updates</strong> since your last visit. 
             <strong> 2 high-priority</strong> items need attention. 
             <strong> AI recommends</strong> reviewing the security update and new AI features first.
@@ -170,13 +170,13 @@ export default function UpdatesPage() {
             key={filter}
             className={`px-3 py-1 rounded-full text-sm transition-colors ${
               filter === "All" 
-                ? "bg-blue-600 text-white" 
-                : "bg-white/10 hover:bg-white/20 text-gray-300"
+                ? "bg-primary text-foreground" 
+                : "bg-white/10 hover:bg-white/20 text-muted-foreground"
             }`}
           >
             {filter}
             {filter === "New" && newUpdatesCount > 0 && (
-              <span className="ml-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full">
+              <span className="ml-1 bg-red-500 text-foreground text-xs px-1.5 py-0.5 rounded-full">
                 {newUpdatesCount}
               </span>
             )}
@@ -195,17 +195,17 @@ export default function UpdatesPage() {
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
                     {getTypeIcon(update.type)}
-                    <h3 className="text-white font-semibold text-lg">{update.title}</h3>
+                    <h3 className="text-foreground font-semibold text-lg">{update.title}</h3>
                     {update.isNew && (
-                      <span className="px-2 py-1 bg-blue-500 text-white text-xs rounded-full font-medium">
+                      <span className="px-2 py-1 bg-primary text-foreground text-xs rounded-full font-medium">
                         NEW
                       </span>
                     )}
                   </div>
                   
-                  <p className="text-gray-300 mb-4 leading-relaxed">{update.description}</p>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">{update.description}</p>
                   
-                  <div className="flex items-center gap-4 text-sm text-gray-400 mb-4">
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                     <div className="flex items-center gap-1">
                       <User className="h-4 w-4" />
                       <span>{update.author}</span>
@@ -226,7 +226,7 @@ export default function UpdatesPage() {
                       {update.priority}
                     </span>
                     {update.tags.map((tag) => (
-                      <span key={tag} className="flex items-center gap-1 px-2 py-1 bg-white/10 rounded-full text-xs text-gray-300">
+                      <span key={tag} className="flex items-center gap-1 px-2 py-1 bg-white/10 rounded-full text-xs text-muted-foreground">
                         <Tag className="h-3 w-3" />
                         {tag}
                       </span>
@@ -239,13 +239,13 @@ export default function UpdatesPage() {
                     className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                     aria-label="Open external link"
                   >
-                    <ExternalLink className="h-4 w-4 text-gray-400" />
+                    <ExternalLink className="h-4 w-4 text-muted-foreground" />
                   </button>
                   <button 
                     className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                     aria-label="Star update"
                   >
-                    <Star className="h-4 w-4 text-gray-400" />
+                    <Star className="h-4 w-4 text-muted-foreground" />
                   </button>
                 </div>
               </div>

@@ -127,15 +127,15 @@ const getActivityIcon = (type: Activity['type']) => {
 const getStatusColor = (status: Activity['status']) => {
   switch (status) {
     case 'success':
-      return 'text-green-500 bg-green-500/10 border-green-500/20';
+      return 'text-chart-2 bg-chart-2/10 border-green-500/20';
     case 'warning':
       return 'text-yellow-500 bg-yellow-500/10 border-yellow-500/20';
     case 'error':
       return 'text-red-500 bg-red-500/10 border-red-500/20';
     case 'info':
-      return 'text-blue-500 bg-blue-500/10 border-blue-500/20';
+      return 'text-primary bg-primary/10 border-primary/20';
     default:
-      return 'text-gray-500 bg-gray-500/10 border-gray-500/20';
+      return 'text-muted-foreground bg-card/10 border-border/20';
   }
 };
 
@@ -191,28 +191,28 @@ function ActivityFeed() {
   return (
     <div className={`activity-feed rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
       isDark 
-        ? 'bg-gray-800/50 border-gray-700/30 hover:border-gray-600/50' 
-        : 'bg-white border-gray-200 hover:border-gray-300'
+        ? 'bg-card/50 border-border/30 hover:border-border/50' 
+        : 'bg-white border-border hover:border-border'
     }`}>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className={`p-2 rounded-lg ${
-            isDark ? 'bg-blue-500/20' : 'bg-blue-100'
+            isDark ? 'bg-primary/20' : 'bg-primary'
           }`}>
-            <Bell className={`w-5 h-5 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+            <Bell className={`w-5 h-5 ${isDark ? 'text-primary' : 'text-primary'}`} />
           </div>
           <div>
-            <h3 className={`text-lg font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`text-lg font-semibold ${isDark ? 'text-foreground' : 'text-muted-foreground'}`}>
               Recente Activiteit
             </h3>
-            <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Live updates van je QuoteFast account
             </p>
           </div>
         </div>
         <div className={`px-3 py-1 rounded-full text-xs font-medium ${
-          isDark ? 'bg-green-500/20 text-green-400' : 'bg-green-100 text-green-600'
+          isDark ? 'bg-chart-2/20 text-chart-2' : 'bg-chart-2 text-chart-2'
         }`}>
           Live
         </div>
@@ -225,8 +225,8 @@ function ActivityFeed() {
             key={activity.id}
             className={`activity-item flex items-start gap-4 p-4 rounded-lg border transition-all duration-300 hover:shadow-md ${
               isDark 
-                ? 'bg-gray-700/30 border-gray-600/30 hover:bg-gray-700/50' 
-                : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
+                ? 'bg-card/30 border-border/30 hover:bg-card/50' 
+                : 'bg-card border-border hover:bg-card'
             } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
           >
             {/* Icon */}
@@ -238,24 +238,24 @@ function ActivityFeed() {
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between">
                 <div>
-                  <h4 className={`font-medium ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                  <h4 className={`font-medium ${isDark ? 'text-foreground' : 'text-muted-foreground'}`}>
                     {activity.title}
                   </h4>
-                  <p className={`text-sm mt-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                  <p className={`text-sm mt-1 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
                     {activity.description}
                   </p>
                   {activity.user && (
-                    <p className={`text-xs mt-1 ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+                    <p className={`text-xs mt-1 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
                       {activity.user}
                     </p>
                   )}
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+                  <span className={`text-xs ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
                     {formatTimeAgo(activity.timestamp)}
                   </span>
                   {activity.amount && (
-                    <span className={`text-sm font-semibold ${isDark ? 'text-green-400' : 'text-green-600'}`}>
+                    <span className={`text-sm font-semibold ${isDark ? 'text-chart-2' : 'text-chart-2'}`}>
                       {activity.amount}
                     </span>
                   )}
@@ -268,14 +268,14 @@ function ActivityFeed() {
 
       {/* Footer */}
       <div className={`mt-6 pt-4 border-t ${
-        isDark ? 'border-gray-700' : 'border-gray-200'
+        isDark ? 'border-border' : 'border-border'
       }`}>
         <div className="flex items-center justify-between text-sm">
-          <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>
+          <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>
             {activities.length} activiteiten
           </span>
-          <button className={`text-blue-500 hover:text-blue-600 transition-colors ${
-            isDark ? 'hover:text-blue-400' : 'hover:text-blue-700'
+          <button className={`text-primary hover:text-primary transition-colors ${
+            isDark ? 'hover:text-primary' : 'hover:text-primary'
           }`}>
             Bekijk alle activiteiten
           </button>

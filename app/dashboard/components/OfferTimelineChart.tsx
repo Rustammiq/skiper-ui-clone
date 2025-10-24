@@ -32,17 +32,17 @@ export default function OfferTimelineChart() {
       return (
         <div className={`p-3 rounded-lg shadow-lg border ${
           isDark 
-            ? 'bg-gray-800 border-gray-600 text-white' 
-            : 'bg-white border-gray-200 text-gray-900'
+            ? 'bg-card border-border text-foreground' 
+            : 'bg-white border-border text-muted-foreground'
         }`}>
           <p className="font-semibold mb-2">{label}</p>
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+              <div className="w-3 h-3 bg-primary rounded-full"></div>
               <span className="text-sm">Offertes: {payload[0].value}</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+              <div className="w-3 h-3 bg-chart-2 rounded-full"></div>
               <span className="text-sm">Geaccepteerd: {payload[1].value}</span>
             </div>
             <div className="flex items-center gap-2">
@@ -63,29 +63,29 @@ export default function OfferTimelineChart() {
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
       isDark 
-        ? 'bg-gray-800/50 border-gray-700/30 hover:border-gray-600/50' 
-        : 'bg-white border-gray-200 hover:border-gray-300'
+        ? 'bg-card/50 border-border/30 hover:border-border/50' 
+        : 'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className={`p-2 rounded-lg ${
-            isDark ? 'bg-blue-500/20' : 'bg-blue-100'
+            isDark ? 'bg-primary/20' : 'bg-primary'
           }`}>
-            <Calendar className={`w-5 h-5 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+            <Calendar className={`w-5 h-5 ${isDark ? 'text-primary' : 'text-primary'}`} />
           </div>
           <div>
-            <h3 className={`text-lg font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`text-lg font-semibold ${isDark ? 'text-foreground' : 'text-muted-foreground'}`}>
               Offerte Timeline
             </h3>
-            <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Offertes en acceptaties over tijd
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <TrendingUp className={`w-4 h-4 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
-          <span className={`text-2xl font-bold ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+          <TrendingUp className={`w-4 h-4 ${isDark ? 'text-primary' : 'text-primary'}`} />
+          <span className={`text-2xl font-bold ${isDark ? 'text-primary' : 'text-primary'}`}>
             {formatCurrency(getTotalRevenue())}
           </span>
         </div>
@@ -153,24 +153,24 @@ export default function OfferTimelineChart() {
 
       {/* Chart Footer */}
       <div className={`mt-4 pt-4 border-t ${
-        isDark ? 'border-gray-700' : 'border-gray-200'
+        isDark ? 'border-border' : 'border-border'
       }`}>
         <div className="flex items-center justify-between text-sm">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Offertes</span>
+              <div className="w-3 h-3 bg-primary rounded-full"></div>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Offertes</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Geaccepteerd</span>
+              <div className="w-3 h-3 bg-chart-2 rounded-full"></div>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Geaccepteerd</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Revenue</span>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Revenue</span>
             </div>
           </div>
-          <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+          <span className={`text-xs ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
             Totale revenue: {formatCurrency(getTotalRevenue())}
           </span>
         </div>

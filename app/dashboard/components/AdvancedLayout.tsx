@@ -222,8 +222,8 @@ export default function AdvancedLayout({
             enableCustomCursor ? 'custom-cursor-area' : ''
         } ${
             isDarkTheme 
-                ? 'bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 text-gray-100' 
-                : 'bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50 text-gray-900'
+                ? 'bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 text-muted-foreground' 
+                : 'bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50 text-muted-foreground'
         } print:bg-white print:text-black`}>
             
             {/* Custom Cursor */}
@@ -242,10 +242,10 @@ export default function AdvancedLayout({
                         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-blue-500/10 to-blue-600/10 animate-pulse"></div>
                         
                         {/* Floating geometric shapes */}
-                        <div className="absolute top-20 left-20 w-32 h-32 bg-blue-500/20 rounded-full blur-xl animate-bounce"></div>
-                        <div className="absolute top-40 right-32 w-24 h-24 bg-blue-400/20 rounded-full blur-xl animate-bounce animation-delay-1000"></div>
-                        <div className="absolute bottom-32 left-1/3 w-40 h-40 bg-blue-400/15 rounded-full blur-xl animate-bounce animation-delay-2000"></div>
-                        <div className="absolute bottom-20 right-20 w-28 h-28 bg-blue-300/20 rounded-full blur-xl animate-bounce animation-delay-500"></div>
+                        <div className="absolute top-20 left-20 w-32 h-32 bg-primary/20 rounded-full blur-xl animate-bounce"></div>
+                        <div className="absolute top-40 right-32 w-24 h-24 bg-primary/20 rounded-full blur-xl animate-bounce animation-delay-1000"></div>
+                        <div className="absolute bottom-32 left-1/3 w-40 h-40 bg-primary/15 rounded-full blur-xl animate-bounce animation-delay-2000"></div>
+                        <div className="absolute bottom-20 right-20 w-28 h-28 bg-primary/20 rounded-full blur-xl animate-bounce animation-delay-500"></div>
                         
                         {/* Grid pattern overlay */}
                         <div className="absolute inset-0 opacity-5 grid-pattern"></div>
@@ -257,19 +257,19 @@ export default function AdvancedLayout({
             <aside className={`fixed inset-y-0 left-0 flex flex-col gap-3 sm:gap-4 py-6 px-3 items-center z-50 print:hidden backdrop-blur-xl border-r transition-all duration-300 ${
                 isDarkTheme 
                     ? 'bg-white/10 border-white/20 hover:bg-white/12' 
-                    : 'bg-white/90 border-gray-400/60 shadow-lg hover:bg-white/95 hover:shadow-xl'
+                    : 'bg-white/90 border-border/60 shadow-lg hover:bg-white/95 hover:shadow-xl'
             }`}>
                 <Link 
                     href={currentNavItems[0]?.href || '#'}
                     className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md mb-4 will-change-transform ${
                         isDarkTheme
-                            ? 'bg-gray-800/60 hover:bg-gray-700/70 border border-gray-600/40 hover:border-gray-500/60 shadow-lg hover:shadow-xl'
-                            : 'bg-gray-100/80 hover:bg-gray-200/90 shadow-sm border border-gray-300/50'
+                            ? 'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl'
+                            : 'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
                     }`}
                     aria-label="Go to top"
                 >
                     <Zap className={`w-5 h-5 transition-colors duration-300 ${
-                        isDarkTheme ? 'text-white hover:text-blue-400' : 'text-gray-700 hover:text-blue-600'
+                        isDarkTheme ? 'text-foreground hover:text-primary' : 'text-muted-foreground hover:text-primary'
                     }`} />
                 </Link>
                 
@@ -287,19 +287,19 @@ export default function AdvancedLayout({
                             className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md will-change-transform ${
                                 isActive 
                                     ? isDarkTheme
-                                        ? 'bg-blue-600/80 text-white scale-105 shadow-lg border border-blue-500/50'
-                                        : 'bg-blue-600 text-white scale-105 shadow-lg'
+                                        ? 'bg-primary/80 text-foreground scale-105 shadow-lg border border-primary/50'
+                                        : 'bg-primary text-foreground scale-105 shadow-lg'
                                     : isDarkTheme
-                                        ? 'bg-gray-800/60 hover:bg-gray-700/70 border border-gray-600/40 hover:border-gray-500/60 shadow-lg hover:shadow-xl'
-                                        : 'bg-gray-100/80 hover:bg-gray-200/90 shadow-sm border border-gray-300/50'
+                                        ? 'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl'
+                                        : 'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
                             }`}
                         >
                             <item.icon className={`w-5 h-5 transition-colors duration-300 ${
                                 isActive 
-                                    ? 'text-white'
+                                    ? 'text-foreground'
                                     : isDarkTheme 
-                                        ? 'text-white hover:text-blue-400' 
-                                        : 'text-gray-700 hover:text-blue-600'
+                                        ? 'text-foreground hover:text-primary' 
+                                        : 'text-muted-foreground hover:text-primary'
                             }`} />
                         </Component>
                     );
@@ -312,12 +312,12 @@ export default function AdvancedLayout({
                         aria-label="Print or save presentation as PDF"
                         className={`w-10 h-10 mt-auto rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md will-change-transform ${
                             isDarkTheme
-                                ? 'bg-gray-800/60 hover:bg-gray-700/70 border border-gray-600/40 hover:border-gray-500/60 shadow-lg hover:shadow-xl'
-                                : 'bg-gray-100/80 hover:bg-gray-200/90 shadow-sm border border-gray-300/50'
+                                ? 'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl'
+                                : 'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
                         }`}
                     >
                         <Download className={`w-5 h-5 transition-colors duration-300 ${
-                            isDarkTheme ? 'text-white hover:text-blue-400' : 'text-gray-700 hover:text-blue-600'
+                            isDarkTheme ? 'text-foreground hover:text-primary' : 'text-muted-foreground hover:text-primary'
                         }`} />
                     </button>
                 )}
@@ -562,7 +562,7 @@ export default function AdvancedLayout({
                        opacity: 1 !important;
                     }
                     
-                    .text-white, .text-opacity-90, .text-opacity-80, .text-opacity-70, .text-opacity-60, .text-opacity-50, .text-opacity-40, .text-opacity-30 {
+                    .text-foreground, .text-opacity-90, .text-opacity-80, .text-opacity-70, .text-opacity-60, .text-opacity-50, .text-opacity-40, .text-opacity-30 {
                         color: black !important;
                     }
                     .text-opacity-90 { opacity: 0.9 !important; }

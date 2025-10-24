@@ -238,8 +238,8 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
       <Card className={`bg-white/10 backdrop-blur-xl border border-white/20 ${className || ''}`}>
         <CardContent className="p-6">
           <div className="flex items-center justify-center" role="status" aria-live="polite">
-            <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
-            <span className="ml-2 text-gray-400">Profiel laden...</span>
+            <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+            <span className="ml-2 text-muted-foreground">Profiel laden...</span>
           </div>
         </CardContent>
       </Card>
@@ -251,7 +251,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
       {/* Main Profile Card */}
       <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <User className="h-5 w-5" aria-hidden="true" />
             Profiel Informatie
           </CardTitle>
@@ -261,7 +261,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
           <div className="flex items-center gap-6">
             <div className="relative">
               <div
-                className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-2xl font-bold select-none"
+                className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-foreground text-2xl font-bold select-none"
                 role="img"
                 aria-label={`Avatar voor ${user.full_name}`}
               >
@@ -270,7 +270,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
               <Button
                 size="icon"
                 variant="secondary"
-                className="absolute -bottom-1 -right-1 w-6 h-6 bg-blue-600 hover:bg-blue-700"
+                className="absolute -bottom-1 -right-1 w-6 h-6 bg-primary hover:bg-primary"
                 onClick={handleAvatarUpload}
                 aria-label="Bewerk profielfoto"
                 title="Bewerk profielfoto"
@@ -279,13 +279,13 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
               </Button>
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-white text-lg font-semibold truncate">
+              <h3 className="text-foreground text-lg font-semibold truncate">
                 {user.full_name || 'Geen naam ingesteld'}
               </h3>
-              <p className="text-gray-400 truncate" title={user.email}>
+              <p className="text-muted-foreground truncate" title={user.email}>
                 {user.email || 'Geen email ingesteld'}
               </p>
-              <p className="text-gray-500 text-sm">
+              <p className="text-muted-foreground text-sm">
                 Lid sinds {accountStats.joinDate}
               </p>
             </div>
@@ -349,7 +349,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
               variant="outline"
               onClick={handleReset}
               disabled={saving || !hasUnsavedChanges}
-              className="border-white/20 text-gray-300 hover:bg-white/10 hover:text-white"
+              className="border-white/20 text-muted-foreground hover:bg-white/10 hover:text-foreground"
             >
               Reset
             </Button>
@@ -357,7 +357,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
             <Button
               onClick={handleSave}
               disabled={saving || !hasUnsavedChanges}
-              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+              className="bg-primary hover:bg-primary disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -378,7 +378,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
       {/* Account Statistics Card */}
       <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <Activity className="h-5 w-5" aria-hidden="true" />
             Account Statistieken
           </CardTitle>
@@ -386,24 +386,24 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-400">{accountStats.totalOffers}</div>
-              <div className="text-sm text-gray-400">Totaal Offertes</div>
+              <div className="text-2xl font-bold text-primary">{accountStats.totalOffers}</div>
+              <div className="text-sm text-muted-foreground">Totaal Offertes</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-400">{accountStats.totalRevenue}</div>
-              <div className="text-sm text-gray-400">Totale Omzet</div>
+              <div className="text-2xl font-bold text-chart-2">{accountStats.totalRevenue}</div>
+              <div className="text-sm text-muted-foreground">Totale Omzet</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-purple-400">{accountStats.activityScore}%</div>
-              <div className="text-sm text-gray-400">Activiteit Score</div>
+              <div className="text-sm text-muted-foreground">Activiteit Score</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-orange-400">{accountStats.accountType}</div>
-              <div className="text-sm text-gray-400">Account Type</div>
+              <div className="text-sm text-muted-foreground">Account Type</div>
             </div>
           </div>
           <div className="mt-4 pt-4 border-t border-white/10">
-            <div className="flex items-center gap-4 text-sm text-gray-400">
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
                 <span>Laatste login: {accountStats.lastLogin}</span>
@@ -416,7 +416,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
       {/* Privacy Settings Card */}
       <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center justify-between">
+          <CardTitle className="text-foreground flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Shield className="h-5 w-5" aria-hidden="true" />
               Privacy & Beveiliging
@@ -425,7 +425,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
               variant="outline"
               size="sm"
               onClick={togglePrivacySettings}
-              className="border-white/20 text-gray-300 hover:bg-white/10"
+              className="border-white/20 text-muted-foreground hover:bg-white/10"
             >
               {showPrivacySettings ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               {showPrivacySettings ? 'Verbergen' : 'Tonen'}
@@ -437,16 +437,16 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg">
                 <div>
-                  <div className="text-white font-medium">Twee-factor authenticatie</div>
-                  <div className="text-sm text-gray-400">Extra beveiliging voor je account</div>
+                  <div className="text-foreground font-medium">Twee-factor authenticatie</div>
+                  <div className="text-sm text-muted-foreground">Extra beveiliging voor je account</div>
                 </div>
                 <div className="flex items-center gap-2">
                   {accountStats.twoFactorEnabled ? (
-                    <Bell className="h-4 w-4 text-green-400" />
+                    <Bell className="h-4 w-4 text-chart-2" />
                   ) : (
-                    <BellOff className="h-4 w-4 text-gray-400" />
+                    <BellOff className="h-4 w-4 text-muted-foreground" />
                   )}
-                  <span className="text-sm text-gray-400">
+                  <span className="text-sm text-muted-foreground">
                     {accountStats.twoFactorEnabled ? 'Ingeschakeld' : 'Uitgeschakeld'}
                   </span>
                 </div>
@@ -454,15 +454,15 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
 
               <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg">
                 <div>
-                  <div className="text-white font-medium">Privacy modus</div>
-                  <div className="text-sm text-gray-400">Beheer zichtbaarheid van profiel</div>
+                  <div className="text-foreground font-medium">Privacy modus</div>
+                  <div className="text-sm text-muted-foreground">Beheer zichtbaarheid van profiel</div>
                 </div>
-                <span className="text-sm text-gray-400 capitalize">{accountStats.privacyMode}</span>
+                <span className="text-sm text-muted-foreground capitalize">{accountStats.privacyMode}</span>
               </div>
             </div>
 
             <div className="flex gap-3 pt-4 border-t border-white/10">
-              <Button variant="outline" className="border-white/20 text-gray-300 hover:bg-white/10">
+              <Button variant="outline" className="border-white/20 text-muted-foreground hover:bg-white/10">
                 <Shield className="h-4 w-4 mr-2" />
                 Privacy Instellingen
               </Button>
@@ -478,7 +478,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
       {/* Activity Log Card */}
       <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center justify-between">
+          <CardTitle className="text-foreground flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity className="h-5 w-5" aria-hidden="true" />
               Recente Activiteit
@@ -487,7 +487,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
               variant="outline"
               size="sm"
               onClick={toggleActivityLog}
-              className="border-white/20 text-gray-300 hover:bg-white/10"
+              className="border-white/20 text-muted-foreground hover:bg-white/10"
             >
               {showActivityLog ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               {showActivityLog ? 'Verbergen' : 'Tonen'}
@@ -501,19 +501,19 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
                 <div key={activity.id} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
                   <div className={`w-2 h-2 rounded-full ${
                     activity.type === 'security' ? 'bg-red-400' :
-                    activity.type === 'login' ? 'bg-blue-400' :
-                    activity.type === 'business' ? 'bg-green-400' :
-                    'bg-gray-400'
+                    activity.type === 'login' ? 'bg-primary' :
+                    activity.type === 'business' ? 'bg-chart-2' :
+                    'bg-card'
                   }`} />
                   <div className="flex-1">
-                    <div className="text-white text-sm">{activity.action}</div>
-                    <div className="text-xs text-gray-400">{activity.date}</div>
+                    <div className="text-foreground text-sm">{activity.action}</div>
+                    <div className="text-xs text-muted-foreground">{activity.date}</div>
                   </div>
                   <div className={`px-2 py-1 rounded text-xs ${
                     activity.type === 'security' ? 'bg-red-400/20 text-red-400' :
-                    activity.type === 'login' ? 'bg-blue-400/20 text-blue-400' :
-                    activity.type === 'business' ? 'bg-green-400/20 text-green-400' :
-                    'bg-gray-400/20 text-gray-400'
+                    activity.type === 'login' ? 'bg-primary/20 text-primary' :
+                    activity.type === 'business' ? 'bg-chart-2/20 text-chart-2' :
+                    'bg-card/20 text-muted-foreground'
                   }`}>
                     {activity.type}
                   </div>
@@ -537,7 +537,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
             <Button
               variant="outline"
               onClick={handleExportData}
-              className="border-blue-500/20 text-blue-400 hover:bg-blue-500/10"
+              className="border-primary/20 text-primary hover:bg-primary/10"
             >
               <Download className="h-4 w-4 mr-2" />
               Exporteer Gegevens
@@ -551,7 +551,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
               Account Verwijderen
             </Button>
           </div>
-          <p className="text-sm text-gray-400 mt-3">
+          <p className="text-sm text-muted-foreground mt-3">
             Deze acties kunnen niet ongedaan worden gemaakt. Wees voorzichtig.
           </p>
         </CardContent>
@@ -588,7 +588,7 @@ function FormField({
 }: FormFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-300 mb-2">
+      <label htmlFor={id} className="block text-sm font-medium text-muted-foreground mb-2">
         {label}
         {required && <span className="text-red-400 ml-1">*</span>}
       </label>
@@ -603,7 +603,7 @@ function FormField({
         required={required}
         aria-describedby={ariaDescribedBy}
         className={`
-          w-full px-3 py-2 bg-white/10 border rounded-xl text-white placeholder-gray-400
+          w-full px-3 py-2 bg-white/10 border rounded-xl text-foreground placeholder-gray-400
           focus:outline-none focus:ring-2 transition-colors
           ${error
             ? 'border-red-500 focus:ring-red-500'

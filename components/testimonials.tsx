@@ -2,57 +2,57 @@ import { Marquee } from "@/components/magicui/marquee"
 
 const testimonials = [
   {
-    name: "Arjun Mehta",
-    username: "@arjdev",
-    body: "v0 has completely changed the way I build UIs. Generate, copy-paste, done. No more design stress.",
+    name: "Jan van der Berg",
+    username: "@jan_sales",
+    body: "Deze CRM heeft onze verkoop met 300% verhoogd! De AI-agents nemen gesprekken over en sluiten deals terwijl wij slapen.",
     img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "Sara Lin",
-    username: "@sara.codes",
-    body: "Honestly shocked at how smooth the v0 generated components are out of the box. Just works perfectly.",
+    name: "Maria Rodriguez",
+    username: "@maria_crm",
+    body: "Eindelijk een CRM die werkt zoals beloofd. Automatische workflows, intelligente inzichten en alles geïntegreerd met onze tools.",
     img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "Devon Carter",
-    username: "@devninja",
-    body: "Our team launched a client site in 2 days using v0 components. Saved so much development time.",
+    name: "Thomas Müller",
+    username: "@thomas_b2b",
+    body: "Ons team sloot 50% meer deals sinds we overstapten. De AI voorspelt koopintenties perfect en personaliseert alle communicatie.",
     img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "Priya Shah",
-    username: "@priyacodes",
-    body: "Generated a few components in v0 and everything blended perfectly with our codebase. Massive W.",
+    name: "Sophie Dubois",
+    username: "@sophie_auto",
+    body: "Van handmatige taken naar volledige automatisering in één maand. Dit CRM denkt met je mee en werkt harder dan ons hele team.",
     img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "Leo Martin",
-    username: "@leobuilds",
-    body: "Found a beautiful hero section in v0, tweaked the prompt, and shipped in 15 minutes. Game changer.",
+    name: "Erik Johansson",
+    username: "@erik_scale",
+    body: "Begonnen met 10 klanten, nu 500+. De geautomatiseerde workflows zorgen ervoor dat geen enkele lead wordt vergeten.",
     img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "Chloe Winters",
-    username: "@chloewinters",
-    body: "v0 helped us prototype multiple landing pages without writing CSS once. Pure magic.",
+    name: "Anna Kowalski",
+    username: "@anna_smart",
+    body: "De customer intelligence is ongelofelijk. We weten precies wat onze klanten willen voordat ze het zelf weten.",
     img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "Ayaan Malik",
-    username: "@ayaan_dev",
-    body: "As a solo founder, v0 lets me move fast without sacrificing design quality. Essential tool.",
+    name: "David Chen",
+    username: "@david_integrate",
+    body: "Alles wat we gebruiken - Slack, Gmail, LinkedIn - werkt perfect samen. Dit CRM is het kloppende hart van ons bedrijf.",
     img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "Monica Reeves",
-    username: "@monicareeves",
-    body: "Can't believe how polished the v0 generated components look. Clients are impressed every time.",
+    name: "Lisa Thompson",
+    username: "@lisa_growth",
+    body: "Onze MRR is verdubbeld sinds de implementatie. De AI-agents zijn als extra sales medewerkers die nooit slapen.",
     img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
   },
   {
-    name: "James Roy",
-    username: "@jamesrdev",
-    body: "v0 is a lifesaver when deadlines are tight. Generate a component, tweak, and deploy instantly.",
+    name: "Markus Weber",
+    username: "@markus_efficiency",
+    body: "Eindelijk tijd om te ondernemen in plaats van administreren. Dit systeem doet al het zware werk voor ons.",
     img: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=150&h=150&fit=crop&crop=face",
   },
 ]
@@ -105,11 +105,11 @@ export function TestimonialsSection() {
             </button>
           </div>
           <h2 className="from-foreground/60 via-foreground to-foreground/60 dark:from-muted-foreground/55 dark:via-foreground dark:to-muted-foreground/55 mt-5 bg-gradient-to-r bg-clip-text text-center text-4xl font-semibold tracking-tighter text-transparent md:text-[54px] md:leading-[60px] __className_bb4e88 relative z-10">
-            What our users say
+            Wat onze gebruikers zeggen
           </h2>
 
           <p className="mt-5 relative z-10 text-center text-lg text-zinc-500">
-            From intuitive design to powerful features, our app has become an essential tool for users around the world.
+            Van intuïtief design tot krachtige functies, onze CRM is een essentieel hulpmiddel geworden voor bedrijven wereldwijd.
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export function TestimonialsSection() {
             <svg className="h-4 w-4 text-[#e78a53]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path>
             </svg>
-            Share your experience
+            Deel je ervaring
           </button>
         </div>
       </div>

@@ -50,7 +50,7 @@ export default function AIPersonalizationSection() {
     return (
       <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
         <CardContent className="p-6">
-          <p className="text-gray-400">AI personalisatie data wordt geladen...</p>
+          <p className="text-muted-foreground">AI personalisatie data wordt geladen...</p>
         </CardContent>
       </Card>
     );
@@ -60,14 +60,14 @@ export default function AIPersonalizationSection() {
     <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <Brain className="h-5 w-5" />
             AI Personalisatie
           </CardTitle>
           {!isEditMode ? (
             <button
               onClick={() => setIsEditMode(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm"
+              className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-lg transition-colors text-sm"
             >
               <Edit className="h-4 w-4" />
               Bewerken
@@ -76,7 +76,7 @@ export default function AIPersonalizationSection() {
             <div className="flex gap-2">
               <button
                 onClick={handleCancel}
-                className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors text-sm"
+                className="px-4 py-2 bg-card hover:bg-card text-foreground rounded-lg transition-colors text-sm"
               >
                 Annuleren
               </button>
@@ -84,7 +84,7 @@ export default function AIPersonalizationSection() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors text-sm disabled:opacity-50"
+                  className="flex items-center gap-2 px-4 py-2 bg-chart-2 hover:bg-chart-2 text-foreground rounded-lg transition-colors text-sm disabled:opacity-50"
                 >
                   {saving ? (
                     <>
@@ -105,39 +105,39 @@ export default function AIPersonalizationSection() {
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Onboarding Data Overview */}
-        <div className="bg-gradient-to-r from-blue-50/10 to-purple-50/10 rounded-lg p-4 border border-blue-200/20">
+        <div className="bg-gradient-to-r from-blue-50/10 to-purple-50/10 rounded-lg p-4 border border-primary/20">
           <div className="flex items-center gap-2 mb-3">
-            <Zap className="h-5 w-5 text-blue-400" />
-            <h4 className="text-white font-medium">Jouw Onboarding Data</h4>
+            <Zap className="h-5 w-5 text-primary" />
+            <h4 className="text-foreground font-medium">Jouw Onboarding Data</h4>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
-              <span className="text-gray-400">Bedrijf:</span>
-              <span className="text-white ml-2">{onboardingData.companyName}</span>
+              <span className="text-muted-foreground">Bedrijf:</span>
+              <span className="text-foreground ml-2">{onboardingData.companyName}</span>
             </div>
             <div>
-              <span className="text-gray-400">Branche:</span>
-              <span className="text-white ml-2">{onboardingData.industry}</span>
+              <span className="text-muted-foreground">Branche:</span>
+              <span className="text-foreground ml-2">{onboardingData.industry}</span>
             </div>
             <div>
-              <span className="text-gray-400">Teamgrootte:</span>
-              <span className="text-white ml-2">{onboardingData.teamSize}</span>
+              <span className="text-muted-foreground">Teamgrootte:</span>
+              <span className="text-foreground ml-2">{onboardingData.teamSize}</span>
             </div>
             <div>
-              <span className="text-gray-400">Ervaring:</span>
-              <span className="text-white ml-2">{onboardingData.experienceLevel}</span>
+              <span className="text-muted-foreground">Ervaring:</span>
+              <span className="text-foreground ml-2">{onboardingData.experienceLevel}</span>
             </div>
           </div>
         </div>
 
         {/* AI Features Preferences */}
         <div>
-          <h4 className="text-white font-medium mb-3">AI Features Voorkeuren</h4>
+          <h4 className="text-foreground font-medium mb-3">AI Features Voorkeuren</h4>
           <div className="space-y-3">
             {onboardingData.aiFeatureInterests?.map((feature: string, index: number) => (
               <div key={index} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
-                <div className="w-2 h-2 bg-blue-400 rounded-full flex-shrink-0" />
-                <span className="text-gray-300">{feature}</span>
+                <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0" />
+                <span className="text-muted-foreground">{feature}</span>
               </div>
             ))}
           </div>
@@ -145,22 +145,22 @@ export default function AIPersonalizationSection() {
 
         {/* Workflow Preferences */}
         <div>
-          <h4 className="text-white font-medium mb-3">Workflow Voorkeuren</h4>
+          <h4 className="text-foreground font-medium mb-3">Workflow Voorkeuren</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-3 bg-white/5 rounded-lg">
-              <span className="text-gray-400 text-sm">Automatisering Niveau:</span>
-              <div className="text-white font-medium">{onboardingData.workflowPreferences?.automationLevel}</div>
+              <span className="text-muted-foreground text-sm">Automatisering Niveau:</span>
+              <div className="text-foreground font-medium">{onboardingData.workflowPreferences?.automationLevel}</div>
             </div>
             <div className="p-3 bg-white/5 rounded-lg">
-              <span className="text-gray-400 text-sm">Rapportage Frequentie:</span>
-              <div className="text-white font-medium">{onboardingData.workflowPreferences?.reportingFrequency}</div>
+              <span className="text-muted-foreground text-sm">Rapportage Frequentie:</span>
+              <div className="text-foreground font-medium">{onboardingData.workflowPreferences?.reportingFrequency}</div>
             </div>
           </div>
           <div className="mt-3">
-            <span className="text-gray-400 text-sm">Gewenste Integraties:</span>
+            <span className="text-muted-foreground text-sm">Gewenste Integraties:</span>
             <div className="flex flex-wrap gap-2 mt-2">
               {onboardingData.workflowPreferences?.integrationNeeds?.map((integration: string, index: number) => (
-                <span key={index} className="px-3 py-1 bg-blue-600/20 text-blue-300 rounded-full text-xs">
+                <span key={index} className="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs">
                   {integration}
                 </span>
               ))}
@@ -170,12 +170,12 @@ export default function AIPersonalizationSection() {
 
         {/* AI Settings Toggles */}
         <div>
-          <h4 className="text-white font-medium mb-3">AI Functie Instellingen</h4>
+          <h4 className="text-foreground font-medium mb-3">AI Functie Instellingen</h4>
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
               <div className="flex-1">
-                <div className="text-white font-medium">AI Offerte Generator</div>
-                <div className="text-gray-400 text-sm">Automatische prijsberekening en suggesties</div>
+                <div className="text-foreground font-medium">AI Offerte Generator</div>
+                <div className="text-muted-foreground text-sm">Automatische prijsberekening en suggesties</div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -186,14 +186,14 @@ export default function AIPersonalizationSection() {
                   className="sr-only peer"
                   aria-label="AI Offerte Generator toggle"
                 />
-                <div className={`w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 ${!isEditMode ? 'opacity-50 cursor-not-allowed' : ''}`}></div>
+                <div className={`w-11 h-6 bg-card peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary ${!isEditMode ? 'opacity-50 cursor-not-allowed' : ''}`}></div>
               </label>
             </div>
 
             <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
               <div className="flex-1">
-                <div className="text-white font-medium">Smart Templates</div>
-                <div className="text-gray-400 text-sm">Context-aware template suggesties</div>
+                <div className="text-foreground font-medium">Smart Templates</div>
+                <div className="text-muted-foreground text-sm">Context-aware template suggesties</div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -204,14 +204,14 @@ export default function AIPersonalizationSection() {
                   className="sr-only peer"
                   aria-label="Smart Templates toggle"
                 />
-                <div className={`w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 ${!isEditMode ? 'opacity-50 cursor-not-allowed' : ''}`}></div>
+                <div className={`w-11 h-6 bg-card peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary ${!isEditMode ? 'opacity-50 cursor-not-allowed' : ''}`}></div>
               </label>
             </div>
 
             <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
               <div className="flex-1">
-                <div className="text-white font-medium">Predictive Analytics</div>
-                <div className="text-gray-400 text-sm">Voorspel conversies en trends</div>
+                <div className="text-foreground font-medium">Predictive Analytics</div>
+                <div className="text-muted-foreground text-sm">Voorspel conversies en trends</div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -222,7 +222,7 @@ export default function AIPersonalizationSection() {
                   className="sr-only peer"
                   aria-label="Predictive Analytics toggle"
                 />
-                <div className={`w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 ${!isEditMode ? 'opacity-50 cursor-not-allowed' : ''}`}></div>
+                <div className={`w-11 h-6 bg-card peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary ${!isEditMode ? 'opacity-50 cursor-not-allowed' : ''}`}></div>
               </label>
             </div>
           </div>

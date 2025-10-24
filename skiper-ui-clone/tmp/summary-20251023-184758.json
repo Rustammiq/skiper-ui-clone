@@ -1,0 +1,4 @@
+{
+  "summary": "Bovenste kaders (stats cards) aangepast naar lichtere styling: bg-gray-800/30 met border-gray-600/40. Onderste kaders behouden donkerdere styling: bg-gray-900/50 met border-gray-700/50. DashboardCard component aangepast voor consistente lichtere bovenste kaders op alle pagina's.",
+  "current_status": "✨ Bovenste kaders nu lichter en meer doorschijnend - onderste kaders donkerder zoals gewenst"
+}

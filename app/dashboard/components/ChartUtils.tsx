@@ -6,8 +6,8 @@ const CustomTooltipComponent = ({ active, payload, label, isDark, formatter }: a
     return (
       <div className={`p-3 rounded-lg shadow-lg border ${
         isDark 
-          ? 'bg-gray-800 border-gray-600 text-white' 
-          : 'bg-white border-gray-200 text-gray-900'
+          ? 'bg-card border-border text-foreground' 
+          : 'bg-white border-border text-muted-foreground'
       }`}>
         <p className="font-semibold mb-2">{label}</p>
         <div className="space-y-1">
@@ -36,7 +36,7 @@ const CustomLegendComponent = ({ payload, isDark }: any) => {
             className="w-3 h-3 rounded-full" 
             style={{ backgroundColor: entry.color }}
           ></div>
-          <span className={`text-sm ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+          <span className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
             {entry.value}
           </span>
         </div>

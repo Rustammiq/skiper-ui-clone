@@ -42,8 +42,8 @@ export default function Hero() {
               className="mb-8"
             >
               <h1 id="main-title" className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                Reach <strong>developers</strong> <span>&</span> <br />
-                <strong>creators</strong> <em className="italic">effortlessly</em>
+                Automatiseer je <strong>CRM</strong> <span>&</span> <br />
+                <strong>bedrijf</strong> <em className="italic">intelligent</em>
               </h1>
             </motion.div>
 
@@ -54,8 +54,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mx-auto mb-12 max-w-2xl text-lg text-muted-foreground"
             >
-              Beautiful, accessible components built with Tailwind CSS and Framer Motion. Copy, paste, and customize to
-              build your next project faster.
+              Geautomatiseerde CRM-software met AI-agents die je verkoopproces optimaliseren, klantrelaties versterken en je bedrijf laten groeien. Alles volledig geïntegreerd en gebruiksklaar.
             </motion.p>
 
             <motion.div

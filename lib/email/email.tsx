@@ -1,5 +1,4 @@
 /* eslint-disable no-console */
-/* eslint-disable no-console */
 /* Simplified email service voor QuoteFast */
 
 import React from 'react';
@@ -41,7 +40,6 @@ const EmailTemplate = ({
         textAlign: 'center' as const,
         borderRadius: '8px 8px 0 0'
       }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img 
           src={logoUrl} 
           alt={companyName}

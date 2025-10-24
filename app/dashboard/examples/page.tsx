@@ -10,10 +10,10 @@ export default function ExamplesPage() {
     return (
         <div className="space-y-8">
             <div className="mb-8">
-                <h1 className="text-3xl font-bold text-white mb-2">
+                <h1 className="text-3xl font-bold text-foreground mb-2">
                     Examples
                 </h1>
-                <p className="text-white/70">
+                <p className="text-foreground/70">
                     Voorbeelden en configuratie opties
                 </p>
             </div>
@@ -28,7 +28,7 @@ export default function ExamplesPage() {
                                 type="checkbox"
                                 checked={show3D}
                                 onChange={(e) => setShow3D(e.target.checked)}
-                                className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                                className="w-4 h-4 text-primary rounded focus:ring-blue-500"
                             />
                             <span>3D Background</span>
                         </label>
@@ -37,7 +37,7 @@ export default function ExamplesPage() {
                                 type="checkbox"
                                 checked={customCursor}
                                 onChange={(e) => setCustomCursor(e.target.checked)}
-                                className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                                className="w-4 h-4 text-primary rounded focus:ring-blue-500"
                             />
                             <span>Custom Cursor</span>
                         </label>
@@ -46,7 +46,7 @@ export default function ExamplesPage() {
                                 type="checkbox"
                                 checked={enablePrint}
                                 onChange={(e) => setEnablePrint(e.target.checked)}
-                                className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                                className="w-4 h-4 text-primary rounded focus:ring-blue-500"
                             />
                             <span>Print Support</span>
                         </label>
@@ -57,29 +57,29 @@ export default function ExamplesPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <Card className="glass-card p-6">
                         <h3 className="text-xl font-semibold mb-4">Glassmorphism Cards</h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        <p className="text-muted-foreground dark:text-muted-foreground mb-4">
                             Beautiful glass-like cards with backdrop blur effects.
                         </p>
                         <div className="space-y-2">
-                            <div className="h-2 bg-blue-200 dark:bg-blue-800 rounded-full">
-                                <div className="h-2 bg-blue-600 rounded-full w-3/4"></div>
+                            <div className="h-2 bg-primary dark:bg-primary rounded-full">
+                                <div className="h-2 bg-primary rounded-full w-3/4"></div>
                             </div>
-                            <div className="h-2 bg-green-200 dark:bg-green-800 rounded-full">
-                                <div className="h-2 bg-green-600 rounded-full w-1/2"></div>
+                            <div className="h-2 bg-chart-2 dark:bg-chart-2 rounded-full">
+                                <div className="h-2 bg-chart-2 rounded-full w-1/2"></div>
                             </div>
                         </div>
                     </Card>
 
                     <Card className="glass-card p-6">
                         <h3 className="text-xl font-semibold mb-4">Interactive Elements</h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        <p className="text-muted-foreground dark:text-muted-foreground mb-4">
                             Hover over buttons and links to see the custom cursor effects.
                         </p>
                         <div className="space-x-2">
-                            <button className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
+                            <button className="px-4 py-2 bg-primary text-foreground rounded hover:bg-primary/90 transition-colors">
                                 Hover Me
                             </button>
-                            <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                            <button className="px-4 py-2 border border-border dark:border-border rounded hover:bg-background dark:hover:bg-accent transition-colors">
                                 Another Button
                             </button>
                         </div>
@@ -90,17 +90,17 @@ export default function ExamplesPage() {
                 <Card className="glass-card p-6">
                     <h3 className="text-xl font-semibold mb-4">Smooth Animations</h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div className="fade-in p-4 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                        <div className="fade-in p-4 bg-primary dark:bg-primary/30 rounded-lg">
                             <h4 className="font-semibold">Fade In</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Smooth fade in effect</p>
+                            <p className="text-sm text-muted-foreground dark:text-muted-foreground">Smooth fade in effect</p>
                         </div>
-                        <div className="animate-fade-in-fast p-4 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                        <div className="animate-fade-in-fast p-4 bg-chart-2 dark:bg-chart-2/30 rounded-lg">
                             <h4 className="font-semibold">Fast Fade</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Quick fade in animation</p>
+                            <p className="text-sm text-muted-foreground dark:text-muted-foreground">Quick fade in animation</p>
                         </div>
-                        <div className="p-4 bg-gray-100 dark:bg-gray-800/30 rounded-lg hover:scale-105 transition-transform">
+                        <div className="p-4 bg-background dark:bg-accent/30 rounded-lg hover:scale-105 transition-transform">
                             <h4 className="font-semibold">Hover Scale</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-300">Hover to scale up</p>
+                            <p className="text-sm text-muted-foreground dark:text-muted-foreground">Hover to scale up</p>
                         </div>
                     </div>
                 </Card>
@@ -109,7 +109,7 @@ export default function ExamplesPage() {
                 {enablePrint && (
                     <Card className="glass-card p-6">
                         <h3 className="text-xl font-semibold mb-4">Print Support</h3>
-                        <p className="text-gray-600 dark:text-gray-300 mb-4">
+                        <p className="text-muted-foreground dark:text-muted-foreground mb-4">
                             This layout is optimized for printing and PDF export. 
                             Use the print button in the sidebar or Ctrl+P to test.
                         </p>

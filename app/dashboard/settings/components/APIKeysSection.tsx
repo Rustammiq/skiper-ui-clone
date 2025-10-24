@@ -86,7 +86,7 @@ export default function APIKeysSection() {
     <>
       <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <Key className="h-5 w-5" />
             API Keys
           </CardTitle>
@@ -94,12 +94,12 @@ export default function APIKeysSection() {
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="text-white font-medium">Personal Access Tokens</h4>
-              <p className="text-gray-400 text-sm">Voor toegang tot de API vanuit externe applicaties</p>
+              <h4 className="text-foreground font-medium">Personal Access Tokens</h4>
+              <p className="text-muted-foreground text-sm">Voor toegang tot de API vanuit externe applicaties</p>
             </div>
             <button
               onClick={() => setShowNewKeyModal(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-lg transition-colors"
             >
               <Plus className="h-4 w-4" />
               Nieuwe Key
@@ -107,7 +107,7 @@ export default function APIKeysSection() {
           </div>
 
           {apiKeys.length === 0 ? (
-            <div className="text-center py-8 text-gray-400">
+            <div className="text-center py-8 text-muted-foreground">
               <Key className="h-12 w-12 mx-auto mb-2 opacity-50" />
               <p>Geen API keys gevonden</p>
               <p className="text-sm">Maak je eerste API key aan om te beginnen</p>
@@ -123,11 +123,11 @@ export default function APIKeysSection() {
                     className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
                   >
                     <div className="flex-1">
-                      <h5 className="text-white font-medium">{apiKey.name}</h5>
-                      <p className="text-gray-400 text-sm font-mono">
+                      <h5 className="text-foreground font-medium">{apiKey.name}</h5>
+                      <p className="text-muted-foreground text-sm font-mono">
                         {isVisible ? apiKey.key : '••••••••••••••••'}
                       </p>
-                      <p className="text-gray-500 text-xs">
+                      <p className="text-muted-foreground text-xs">
                         Aangemaakt {apiKey.created} • Laatst gebruikt {apiKey.lastUsed}
                       </p>
                     </div>
@@ -139,9 +139,9 @@ export default function APIKeysSection() {
                         title={isVisible ? "Verberg API key" : "Toon API key"}
                       >
                         {isVisible ? (
-                          <EyeOff className="h-4 w-4 text-gray-400" />
+                          <EyeOff className="h-4 w-4 text-muted-foreground" />
                         ) : (
-                          <Eye className="h-4 w-4 text-gray-400" />
+                          <Eye className="h-4 w-4 text-muted-foreground" />
                         )}
                       </button>
                       <button
@@ -150,7 +150,7 @@ export default function APIKeysSection() {
                         aria-label="Kopieer API key"
                         title="Kopieer API key"
                       >
-                        <Copy className="h-4 w-4 text-gray-400 hover:text-blue-400" />
+                        <Copy className="h-4 w-4 text-muted-foreground hover:text-primary" />
                       </button>
                       <button
                         onClick={() => handleDeleteKey(apiKey.id, apiKey.name)}
@@ -158,7 +158,7 @@ export default function APIKeysSection() {
                         aria-label="Verwijder API key"
                         title="Verwijder API key"
                       >
-                        <Trash2 className="h-4 w-4 text-gray-400 hover:text-red-400" />
+                        <Trash2 className="h-4 w-4 text-muted-foreground hover:text-red-400" />
                       </button>
                     </div>
                   </div>
@@ -179,14 +179,14 @@ export default function APIKeysSection() {
 
       {/* New Key Modal */}
       {showNewKeyModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-900 border border-white/20 rounded-2xl p-6 max-w-md w-full shadow-2xl">
+        <div className="fixed inset-0 bg-background/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-card border border-white/20 rounded-2xl p-6 max-w-md w-full shadow-2xl">
             {!generatedKey ? (
               <>
-                <h3 className="text-xl font-bold text-white mb-4">Nieuwe API Key Aanmaken</h3>
+                <h3 className="text-xl font-bold text-foreground mb-4">Nieuwe API Key Aanmaken</h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-muted-foreground mb-2">
                       Key Naam <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -194,14 +194,14 @@ export default function APIKeysSection() {
                       value={newKeyName}
                       onChange={(e) => setNewKeyName(e.target.value)}
                       placeholder="bijv. Production API, Mobile App"
-                      className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       autoFocus
                     />
                   </div>
                   <div className="flex gap-2">
                     <button
                       onClick={closeModal}
-                      className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors"
+                      className="flex-1 px-4 py-2 bg-card hover:bg-card text-foreground rounded-lg transition-colors"
                       title="Annuleer het aanmaken van een nieuwe API key"
                     >
                       Annuleren
@@ -209,7 +209,7 @@ export default function APIKeysSection() {
                     <button
                       onClick={handleGenerateKey}
                       disabled={!newKeyName.trim()}
-                      className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex-1 px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       title="Genereer een nieuwe API key"
                     >
                       Genereer Key
@@ -219,23 +219,23 @@ export default function APIKeysSection() {
               </>
             ) : (
               <>
-                <h3 className="text-xl font-bold text-white mb-4">API Key Gegenereerd!</h3>
+                <h3 className="text-xl font-bold text-foreground mb-4">API Key Gegenereerd!</h3>
                 <div className="space-y-4">
-                  <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
-                    <p className="text-green-300 text-sm mb-2">
+                  <div className="p-4 bg-chart-2/10 border border-green-500/30 rounded-lg">
+                    <p className="text-chart-2 text-sm mb-2">
                       ✓ Je nieuwe API key is succesvol aangemaakt
                     </p>
                     <div className="flex items-center gap-2">
-                      <code className="flex-1 px-3 py-2 bg-black/30 text-green-400 rounded text-sm font-mono break-all">
+                      <code className="flex-1 px-3 py-2 bg-background/30 text-chart-2 rounded text-sm font-mono break-all">
                         {generatedKey}
                       </code>
                       <button
                         onClick={() => handleCopyKey(generatedKey, 'Nieuwe key')}
-                        className="p-2 bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
+                        className="p-2 bg-chart-2 hover:bg-chart-2 rounded-lg transition-colors"
                         title="Kopieer de nieuwe API key"
                         aria-label="Kopieer de nieuwe API key"
                       >
-                        <Copy className="h-4 w-4 text-white" />
+                        <Copy className="h-4 w-4 text-foreground" />
                       </button>
                     </div>
                   </div>
@@ -246,7 +246,7 @@ export default function APIKeysSection() {
                   </div>
                   <button
                     onClick={closeModal}
-                    className="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+                    className="w-full px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-lg transition-colors"
                     title="Sluit het dialoogvenster"
                   >
                     Sluiten

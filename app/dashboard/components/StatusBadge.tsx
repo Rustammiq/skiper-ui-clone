@@ -27,9 +27,9 @@ export default function StatusBadge({
       case 'online':
         return {
           text: status === 'active' ? 'Actief' : status === 'completed' ? 'Voltooid' : status === 'accepted' ? 'Geaccepteerd' : status === 'paid' ? 'Betaald' : 'Online',
-          bgColor: isDark ? 'bg-green-500/20' : 'bg-green-100',
-          textColor: isDark ? 'text-green-400' : 'text-green-700',
-          dotColor: 'bg-green-500'
+          bgColor: isDark ? 'bg-chart-2/20' : 'bg-chart-2',
+          textColor: isDark ? 'text-chart-2' : 'text-chart-2',
+          dotColor: 'bg-chart-2'
         };
       case 'inactive':
       case 'cancelled':
@@ -62,9 +62,9 @@ export default function StatusBadge({
       default:
         return {
           text: status,
-          bgColor: isDark ? 'bg-gray-500/20' : 'bg-gray-100',
-          textColor: isDark ? 'text-gray-400' : 'text-gray-700',
-          dotColor: 'bg-gray-500'
+          bgColor: isDark ? 'bg-card/20' : 'bg-card',
+          textColor: isDark ? 'text-muted-foreground' : 'text-muted-foreground',
+          dotColor: 'bg-card'
         };
     }
   };

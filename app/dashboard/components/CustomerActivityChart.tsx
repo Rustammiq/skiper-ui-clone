@@ -29,29 +29,29 @@ function CustomerActivityChart() {
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
       isDark 
-        ? 'bg-gray-800/50 border-gray-700/30 hover:border-gray-600/50' 
-        : 'bg-white border-gray-200 hover:border-gray-300'
+        ? 'bg-card/50 border-border/30 hover:border-border/50' 
+        : 'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className={`p-2 rounded-lg ${
-            isDark ? 'bg-blue-500/20' : 'bg-blue-100'
+            isDark ? 'bg-primary/20' : 'bg-primary'
           }`}>
-            <Users className={`w-5 h-5 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+            <Users className={`w-5 h-5 ${isDark ? 'text-primary' : 'text-primary'}`} />
           </div>
           <div>
-            <h3 className={`text-lg font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`text-lg font-semibold ${isDark ? 'text-foreground' : 'text-muted-foreground'}`}>
               Klant Segmentatie
             </h3>
-            <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Klant verdeling en activiteit
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Activity className={`w-4 h-4 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
-          <span className={`text-2xl font-bold ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+          <Activity className={`w-4 h-4 ${isDark ? 'text-primary' : 'text-primary'}`} />
+          <span className={`text-2xl font-bold ${isDark ? 'text-primary' : 'text-primary'}`}>
             205
           </span>
         </div>
@@ -61,7 +61,7 @@ function CustomerActivityChart() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Customer Segmentation Chart */}
         <div>
-          <h4 className={`text-sm font-medium mb-4 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+          <h4 className={`text-sm font-medium mb-4 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
             Klant Types
           </h4>
           <div className="h-64">
@@ -89,7 +89,7 @@ function CustomerActivityChart() {
 
         {/* Activity Chart */}
         <div>
-          <h4 className={`text-sm font-medium mb-4 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+          <h4 className={`text-sm font-medium mb-4 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
             Recente Activiteit
           </h4>
           <div className="h-64">
@@ -118,22 +118,22 @@ function CustomerActivityChart() {
 
       {/* Chart Footer */}
       <div className={`mt-6 pt-4 border-t ${
-        isDark ? 'border-gray-700' : 'border-gray-200'
+        isDark ? 'border-border' : 'border-border'
       }`}>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div>
-            <div className={`font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+            <div className={`font-medium ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Top Klant Type
             </div>
-            <div className={`${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            <div className={`${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Actieve Klanten (58.5%)
             </div>
           </div>
           <div>
-            <div className={`font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+            <div className={`font-medium ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Meest Actief
             </div>
-            <div className={`${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            <div className={`${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Offerte Aanvragen (35%)
             </div>
           </div>

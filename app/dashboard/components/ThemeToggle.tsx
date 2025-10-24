@@ -11,8 +11,8 @@ export default function ThemeToggle() {
         onClick={toggleTheme}
         className={`relative p-2 rounded-xl border transition-all duration-200 group backdrop-blur-md ${
           theme === "dark"
-            ? "bg-gray-800/60 hover:bg-gray-700/70 border-gray-600/40 hover:border-gray-500/60 shadow-lg hover:shadow-xl"
-            : "bg-gray-100/80 hover:bg-gray-200/90 border-gray-400 shadow-sm border-opacity-60"
+            ? "bg-card/60 hover:bg-card/70 border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl"
+            : "bg-card/80 hover:bg-card/90 border-border shadow-sm border-opacity-60"
         }`}
         aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
       >
@@ -27,23 +27,23 @@ export default function ThemeToggle() {
         <Moon 
           className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${
             theme === "dark" 
-              ? "opacity-100 rotate-0 scale-100 text-blue-300" 
-              : "opacity-0 -rotate-90 scale-75 text-blue-500"
+              ? "opacity-100 rotate-0 scale-100 text-primary" 
+              : "opacity-0 -rotate-90 scale-75 text-primary"
           }`}
         />
       </div>
       
         {/* Ripple effect */}
         <div className={`absolute inset-0 rounded-xl scale-0 group-active:scale-100 transition-transform duration-150 ${
-          theme === "dark" ? "bg-white/20" : "bg-gray-300"
+          theme === "dark" ? "bg-white/20" : "bg-card"
         }`} />
       </button>
       
       {/* Custom tooltip */}
       <span className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 tooltip-transition tooltip tooltip-enhanced tooltip-pointer-events-none whitespace-nowrap z-50 backdrop-blur-md ${
         theme === "dark"
-          ? "bg-gray-800/80 text-white border border-gray-600/50 shadow-xl"
-          : "bg-white/90 text-gray-800 border border-gray-300/60 shadow-lg"
+          ? "bg-card/80 text-foreground border border-border/50 shadow-xl"
+          : "bg-white/90 text-muted-foreground border border-border/60 shadow-lg"
       }`} role="tooltip">
         Switch to {theme === "dark" ? "light" : "dark"} theme
         <span className={`absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent ${

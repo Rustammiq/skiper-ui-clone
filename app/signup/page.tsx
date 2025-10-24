@@ -2,10 +2,10 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -13,15 +13,25 @@ import { authService } from "@/lib/auth"
 
 export default function SignupPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
+    plan: "starter",
+    trial: false,
   })
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
+
+  // Get plan and trial from URL parameters
+  useEffect(() => {
+    const plan = searchParams.get("plan") || "starter"
+    const trial = searchParams.get("trial") === "true"
+    setFormData(prev => ({ ...prev, plan, trial }))
+  }, [searchParams])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
@@ -71,7 +81,15 @@ export default function SignupPage() {
       )
 
       if (result.success) {
-        setSuccess(result.message)
+        // Show success message with plan info
+        const planMessage = formData.plan === "starter" 
+          ? "Gratis Starter account aangemaakt!"
+          : formData.trial 
+            ? "Professional trial account aangemaakt! Je hebt 14 dagen gratis toegang."
+            : "Professional account aangemaakt!"
+        
+        setSuccess(planMessage)
+        
         // Redirect to dashboard after successful registration
         setTimeout(() => {
           router.push("/dashboard")
@@ -129,6 +147,21 @@ export default function SignupPage() {
           </Link>
           <h1 className="text-3xl font-bold text-white mb-2">Create account</h1>
           <p className="text-zinc-400">Join thousands of developers building with v0</p>
+          
+          {/* Plan Indicator */}
+          {formData.plan && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-4 p-3 bg-[#e78a53]/10 border border-[#e78a53]/20 rounded-lg"
+            >
+              <p className="text-sm text-[#e78a53] font-medium">
+                {formData.plan === "starter" && "🎉 Gratis Starter Plan"}
+                {formData.plan === "professional" && formData.trial && "🚀 Professional Plan - 14 dagen gratis trial"}
+                {formData.plan === "professional" && !formData.trial && "💼 Professional Plan"}
+              </p>
+            </motion.div>
+          )}
         </div>
 
         {/* Signup Form */}

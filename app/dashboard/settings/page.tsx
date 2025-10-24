@@ -48,10 +48,10 @@ export default function SettingsPage() {
     <div className="min-h-screen space-y-8 p-6 bg-background">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        <h1 className="text-3xl font-bold text-foreground dark:text-foreground mb-2">
           Instellingen
         </h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-muted-foreground dark:text-muted-foreground">
           Beheer je account en applicatie voorkeuren
         </p>
       </div>
@@ -61,20 +61,20 @@ export default function SettingsPage() {
         {settingsSections.map((section, index) => (
           <div
             key={index}
-            className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow cursor-pointer"
+            className="bg-white dark:bg-accent rounded-lg border border-border dark:border-border p-6 hover:shadow-md transition-shadow cursor-pointer"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
+              <div className="p-2 bg-primary dark:bg-primary rounded-lg">
                 {section.icon}
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-foreground dark:text-foreground">
                 {section.title}
               </h3>
             </div>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
+            <p className="text-muted-foreground dark:text-muted-foreground mb-4">
               {section.description}
             </p>
-            <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm font-medium">
+            <button className="text-primary dark:text-primary hover:text-primary dark:hover:text-primary text-sm font-medium">
               Configureren →
             </button>
           </div>
@@ -82,8 +82,8 @@ export default function SettingsPage() {
       </div>
 
       {/* Quick Settings */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+      <div className="bg-white dark:bg-accent rounded-lg border border-border dark:border-border p-6">
+        <h2 className="text-xl font-semibold text-foreground dark:text-foreground mb-6">
           Snelle Instellingen
         </h2>
         
@@ -91,20 +91,20 @@ export default function SettingsPage() {
           {/* Theme Toggle */}
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white">
+              <h3 className="text-lg font-medium text-foreground dark:text-foreground">
                 Thema
               </h3>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-muted-foreground dark:text-muted-foreground">
                 Kies tussen licht en donker thema
               </p>
             </div>
-            <div className="flex bg-gray-200 dark:bg-gray-700 rounded-lg p-1">
+            <div className="flex bg-card dark:bg-accent rounded-lg p-1">
               <button
                 onClick={() => setTheme('light')}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                   theme === 'light'
-                    ? 'bg-white text-gray-900 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400'
+                    ? 'bg-white text-foreground shadow-sm'
+                    : 'text-muted-foreground dark:text-muted-foreground'
                 }`}
               >
                 Licht
@@ -113,8 +113,8 @@ export default function SettingsPage() {
                 onClick={() => setTheme('dark')}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                   theme === 'dark'
-                    ? 'bg-gray-800 text-white shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400'
+                    ? 'bg-accent text-foreground shadow-sm'
+                    : 'text-muted-foreground dark:text-muted-foreground'
                 }`}
               >
                 Donker
@@ -124,35 +124,35 @@ export default function SettingsPage() {
 
           {/* Notifications */}
           <div className="space-y-4">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white">
+            <h3 className="text-lg font-medium text-foreground dark:text-foreground">
               Notificaties
             </h3>
             <div className="space-y-3">
               <label className="flex items-center justify-between">
-                <span className="text-gray-700 dark:text-gray-300">E-mail notificaties</span>
+                <span className="text-muted-foreground dark:text-muted-foreground">E-mail notificaties</span>
                 <input
                   type="checkbox"
                   checked={notifications.email}
                   onChange={(e) => setNotifications(prev => ({ ...prev, email: e.target.checked }))}
-                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-border text-primary focus:ring-blue-500"
                 />
               </label>
               <label className="flex items-center justify-between">
-                <span className="text-gray-700 dark:text-gray-300">Push notificaties</span>
+                <span className="text-muted-foreground dark:text-muted-foreground">Push notificaties</span>
                 <input
                   type="checkbox"
                   checked={notifications.push}
                   onChange={(e) => setNotifications(prev => ({ ...prev, push: e.target.checked }))}
-                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-border text-primary focus:ring-blue-500"
                 />
               </label>
               <label className="flex items-center justify-between">
-                <span className="text-gray-700 dark:text-gray-300">SMS notificaties</span>
+                <span className="text-muted-foreground dark:text-muted-foreground">SMS notificaties</span>
                 <input
                   type="checkbox"
                   checked={notifications.sms}
                   onChange={(e) => setNotifications(prev => ({ ...prev, sms: e.target.checked }))}
-                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-border text-primary focus:ring-blue-500"
                 />
               </label>
             </div>
@@ -161,16 +161,16 @@ export default function SettingsPage() {
           {/* Database Status */}
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white">
+              <h3 className="text-lg font-medium text-foreground dark:text-foreground">
                 Database Status
               </h3>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-muted-foreground dark:text-muted-foreground">
                 Supabase verbinding actief
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className="text-green-600 dark:text-green-400 text-sm font-medium">
+              <div className="w-3 h-3 bg-chart-2 rounded-full"></div>
+              <span className="text-chart-2 dark:text-chart-2 text-sm font-medium">
                 Verbonden
               </span>
             </div>

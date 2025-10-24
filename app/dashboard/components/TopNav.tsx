@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTheme  } from '../../../contexts/ThemeContext'
 import { Bell, Settings, User, LogOut, ChevronDown, Sun, Moon } from 'lucide-react'
-import { toast } from 'react-hot-toast'
+import { toast } from 'sonner'
 import { logger } from '@/lib/logger'
 
 // Mock auth function for now (replace with real auth later)
@@ -69,13 +69,13 @@ export default function TopNav() {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className="hidden md:block bg-black/80 backdrop-blur-sm border-b border-white/10 z-40 sticky top-0">
+      <nav className="hidden md:block bg-background/80 backdrop-blur-sm border-b border-white/10 z-40 sticky top-0">
         <div className="container-app px-4">
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <Link 
               href="/dashboard" 
-              className="flex items-center gap-2 text-xl font-bold text-white hover:scale-105 transition-transform"
+              className="flex items-center gap-2 text-xl font-bold text-foreground hover:scale-105 transition-transform"
               onClick={() => handleNavClick('logo')}
             >
               <span className="text-primary">Quote</span>
@@ -86,35 +86,35 @@ export default function TopNav() {
             <div className="flex items-center justify-center gap-8">
               <Link
                 href="/dashboard"
-                className="text-sm font-medium text-white/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
                 onClick={() => handleNavClick('dashboard')}
               >
                 Dashboard
               </Link>
               <Link
                 href="/dashboard/offertes"
-                className="text-sm font-medium text-white/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
                 onClick={() => handleNavClick('offertes')}
               >
                 Offertes
               </Link>
               <Link
                 href="/dashboard/klanten"
-                className="text-sm font-medium text-white/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
                 onClick={() => handleNavClick('klanten')}
               >
                 Klanten
               </Link>
               <Link
                 href="/dashboard/team"
-                className="text-sm font-medium text-white/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
                 onClick={() => handleNavClick('team')}
               >
                 Team
               </Link>
               <Link
                 href="/dashboard/settings"
-                className="text-sm font-medium text-white/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors px-3 py-2 rounded-md text-center"
                 onClick={() => handleNavClick('settings')}
               >
                 Settings
@@ -125,7 +125,7 @@ export default function TopNav() {
             <div className="flex items-center gap-3">
           {/* Notifications */}
               <button 
-                className="relative p-2 text-white/70 hover:text-white rounded-lg transition-colors"
+                className="relative p-2 text-foreground/70 hover:text-foreground rounded-lg transition-colors"
                 onClick={() => {
                   logger.info('Notifications clicked', 'topnav')
                 }}
@@ -140,7 +140,7 @@ export default function TopNav() {
 
               {/* Theme Toggle */}
               <button 
-                className="p-2 text-white/70 hover:text-white rounded-lg transition-colors"
+                className="p-2 text-foreground/70 hover:text-foreground rounded-lg transition-colors"
                 onClick={() => {
                   toggleTheme()
                   logger.info(`Theme toggled to: ${theme === 'dark' ? 'light' : 'dark'}`, 'topnav')
@@ -158,10 +158,9 @@ export default function TopNav() {
               <div className="relative">
                 <button
                   id="user-menu-button"
-                  className="flex items-center gap-2 p-2 text-white/70 hover:text-white rounded-lg transition-colors"
+                  className="flex items-center gap-2 p-2 text-foreground/70 hover:text-foreground rounded-lg transition-colors"
                   onClick={toggleUserMenu}
                   aria-label="Gebruikersmenu"
-                  aria-expanded={isUserMenuOpen}
                   aria-haspopup="menu"
                 >
                   <User className="h-5 w-5" />
@@ -172,14 +171,14 @@ export default function TopNav() {
                 {/* User Menu Dropdown */}
                 {isUserMenuOpen && (
                   <div 
-                    className="absolute right-0 mt-2 w-48 bg-black/90 backdrop-blur-sm border border-white/10 rounded-lg shadow-lg py-1"
+                    className="absolute right-0 mt-2 w-48 bg-background/90 backdrop-blur-sm border border-white/10 rounded-lg shadow-lg py-1"
                     role="menu"
                     aria-orientation="vertical"
                     aria-labelledby="user-menu-button"
                   >
                     <Link 
                       href="/dashboard/profile" 
-                      className="block px-4 py-2 text-sm text-white hover:bg-white/10 rounded"
+                      className="block px-4 py-2 text-sm text-foreground hover:bg-white/10 rounded"
                       role="menuitem"
                       tabIndex={-1}
                       onClick={() => {
@@ -191,7 +190,7 @@ export default function TopNav() {
                     </Link>
                     <Link
                       href="/dashboard/settings"
-                      className="block px-4 py-2 text-sm text-white hover:bg-white/10 rounded"
+                      className="block px-4 py-2 text-sm text-foreground hover:bg-white/10 rounded"
                       role="menuitem"
                       tabIndex={-1}
                       onClick={() => {
@@ -219,13 +218,13 @@ export default function TopNav() {
       </nav>
 
       {/* Mobile Navigation */}
-      <nav className="md:hidden bg-black/80 backdrop-blur-sm border-b border-white/10 z-40 sticky top-0">
+      <nav className="md:hidden bg-background/80 backdrop-blur-sm border-b border-white/10 z-40 sticky top-0">
         <div className="container-app px-4">
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <Link 
               href="/dashboard" 
-              className="flex items-center gap-2 text-xl font-bold text-white"
+              className="flex items-center gap-2 text-xl font-bold text-foreground"
               onClick={() => handleNavClick('logo')}
             >
               <span className="text-primary">Quote</span>
@@ -234,7 +233,7 @@ export default function TopNav() {
 
             {/* Mobile Menu Toggle */}
             <button 
-              className="p-2 text-white/70 hover:text-white rounded-lg transition-colors"
+              className="p-2 text-foreground/70 hover:text-foreground rounded-lg transition-colors"
               onClick={toggleMobileMenu}
               aria-label="Open mobile menu"
             >
@@ -246,11 +245,11 @@ export default function TopNav() {
 
           {/* Mobile Menu */}
           {isMobileMenuOpen && (
-            <div className="border-t border-white/10 bg-black/90 backdrop-blur-sm">
+            <div className="border-t border-white/10 bg-background/90 backdrop-blur-sm">
               <div className="px-2 py-2 space-y-1 text-center">
                 <Link
                   href="/dashboard"
-                  className="block px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-white/10 w-full text-center"
+                  className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
                     setIsMobileMenuOpen(false)
                     handleNavClick('dashboard')
@@ -260,7 +259,7 @@ export default function TopNav() {
                 </Link>
                 <Link
                   href="/dashboard/offertes"
-                  className="block px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-white/10 w-full text-center"
+                  className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
                     setIsMobileMenuOpen(false)
                     handleNavClick('offertes')
@@ -270,7 +269,7 @@ export default function TopNav() {
                 </Link>
                 <Link
                   href="/dashboard/klanten"
-                  className="block px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-white/10 w-full text-center"
+                  className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
                     setIsMobileMenuOpen(false)
                     handleNavClick('klanten')
@@ -280,7 +279,7 @@ export default function TopNav() {
                 </Link>
                 <Link
                   href="/dashboard/team"
-                  className="block px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-white/10 w-full text-center"
+                  className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
                     setIsMobileMenuOpen(false)
                     handleNavClick('team')
@@ -290,7 +289,7 @@ export default function TopNav() {
                 </Link>
                 <Link
                   href="/dashboard/settings"
-                  className="block px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-white/10 w-full text-center"
+                  className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
                     setIsMobileMenuOpen(false)
                     handleNavClick('settings')

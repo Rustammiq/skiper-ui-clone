@@ -27,35 +27,35 @@ export default function InvoiceDetailsModal({
   if (!isOpen || !invoice) return null;
 
   const cardClass = theme === 'dark'
-    ? 'bg-gray-800 border-gray-700 text-white'
-    : 'bg-white border-gray-200 text-black';
+    ? 'bg-card border-border text-foreground'
+    : 'bg-white border-border text-black';
 
   const statusColor = (status: string) => {
     switch (status) {
-      case 'paid': return 'text-green-500';
-      case 'sent': return 'text-blue-500';
+      case 'paid': return 'text-chart-2';
+      case 'sent': return 'text-primary';
       case 'overdue': return 'text-red-500';
-      case 'draft': return 'text-gray-500';
-      default: return 'text-gray-500';
+      case 'draft': return 'text-muted-foreground';
+      default: return 'text-muted-foreground';
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'paid': return <CheckCircle className="w-5 h-5 text-green-500" />;
-      case 'sent': return <Send className="w-5 h-5 text-blue-500" />;
+      case 'paid': return <CheckCircle className="w-5 h-5 text-chart-2" />;
+      case 'sent': return <Send className="w-5 h-5 text-primary" />;
       case 'overdue': return <XCircle className="w-5 h-5 text-red-500" />;
-      case 'draft': return <Clock className="w-5 h-5 text-gray-500" />;
-      default: return <Clock className="w-5 h-5 text-gray-500" />;
+      case 'draft': return <Clock className="w-5 h-5 text-muted-foreground" />;
+      default: return <Clock className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
   const items = invoice.items ? (typeof invoice.items === 'string' ? JSON.parse(invoice.items) : invoice.items) : [];
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
+    <div className="fixed inset-0 bg-background/60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
       <div className={`relative w-full max-w-4xl rounded-xl border ${cardClass} p-8 shadow-2xl max-h-[90vh] overflow-y-auto`}>
-        <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors" aria-label="Sluiten">
+        <button onClick={onClose} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors" aria-label="Sluiten">
           <X size={24} />
         </button>
 
@@ -67,20 +67,20 @@ export default function InvoiceDetailsModal({
         {/* Header Information */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div>
-            <p className="text-gray-400 text-sm mb-1">Factuurnummer</p>
+            <p className="text-muted-foreground text-sm mb-1">Factuurnummer</p>
             <p className="text-xl font-semibold mb-4">{invoice.invoice_number || invoice.invoiceNumber}</p>
 
-            <p className="text-gray-400 text-sm mb-1">Klant</p>
+            <p className="text-muted-foreground text-sm mb-1">Klant</p>
             <p className="text-lg flex items-center gap-2 mb-4">
-              <User className="w-5 h-5 text-gray-500" /> 
+              <User className="w-5 h-5 text-muted-foreground" /> 
               {invoice.customers?.name || invoice.client}
             </p>
             {invoice.customers?.email && (
-              <p className="text-sm text-gray-500 ml-7">{invoice.customers.email}</p>
+              <p className="text-sm text-muted-foreground ml-7">{invoice.customers.email}</p>
             )}
 
-            <p className="text-gray-400 text-sm mb-1">Totaalbedrag</p>
-            <p className="text-2xl font-bold flex items-center gap-2 text-green-600">
+            <p className="text-muted-foreground text-sm mb-1">Totaalbedrag</p>
+            <p className="text-2xl font-bold flex items-center gap-2 text-chart-2">
               <Euro className="w-6 h-6" /> 
               {new Intl.NumberFormat('nl-NL', { 
                 style: 'currency', 
@@ -90,23 +90,23 @@ export default function InvoiceDetailsModal({
           </div>
 
           <div>
-            <p className="text-gray-400 text-sm mb-1">Status</p>
+            <p className="text-muted-foreground text-sm mb-1">Status</p>
             <div className="mb-4 flex items-center gap-2">
               {getStatusIcon(invoice.status)}
               <StatusBadge status={invoice.status} />
             </div>
 
-            <p className="text-gray-400 text-sm mb-1">Aangemaakt op</p>
+            <p className="text-muted-foreground text-sm mb-1">Aangemaakt op</p>
             <p className="text-lg flex items-center gap-2 mb-4">
-              <Calendar className="w-5 h-5 text-gray-500" /> 
+              <Calendar className="w-5 h-5 text-muted-foreground" /> 
               {new Date(invoice.created_at || invoice.createdDate).toLocaleDateString('nl-NL')}
             </p>
 
             {invoice.due_date && (
               <>
-                <p className="text-gray-400 text-sm mb-1">Vervaldatum</p>
+                <p className="text-muted-foreground text-sm mb-1">Vervaldatum</p>
                 <p className="text-lg flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-gray-500" /> 
+                  <Clock className="w-5 h-5 text-muted-foreground" /> 
                   {new Date(invoice.due_date || invoice.dueDate).toLocaleDateString('nl-NL')}
                 </p>
               </>
@@ -119,7 +119,7 @@ export default function InvoiceDetailsModal({
           <div className="mb-8">
             <h3 className="text-lg font-semibold mb-3">Beschrijving</h3>
             <p className={`p-4 rounded-lg ${
-              theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'
+              theme === 'dark' ? 'bg-card' : 'bg-card'
             }`}>
               {invoice.description}
             </p>
@@ -134,7 +134,7 @@ export default function InvoiceDetailsModal({
               <table className="w-full">
                 <thead>
                   <tr className={`border-b ${
-                    theme === 'dark' ? 'border-gray-600' : 'border-gray-200'
+                    theme === 'dark' ? 'border-border' : 'border-border'
                   }`}>
                     <th className="text-left py-3 px-4 font-medium">Item</th>
                     <th className="text-center py-3 px-4 font-medium">Aantal</th>
@@ -145,13 +145,13 @@ export default function InvoiceDetailsModal({
                 <tbody>
                   {items.map((item: any, index: number) => (
                     <tr key={index} className={`border-b ${
-                      theme === 'dark' ? 'border-gray-700' : 'border-gray-100'
+                      theme === 'dark' ? 'border-border' : 'border-border'
                     }`}>
                       <td className="py-3 px-4">
                         <div>
                           <p className="font-medium">{item.name}</p>
                           {item.description && (
-                            <p className="text-sm text-gray-500">{item.description}</p>
+                            <p className="text-sm text-muted-foreground">{item.description}</p>
                           )}
                         </div>
                       </td>
@@ -173,7 +173,7 @@ export default function InvoiceDetailsModal({
                 </tbody>
                 <tfoot>
                   <tr className={`border-t-2 ${
-                    theme === 'dark' ? 'border-gray-600' : 'border-gray-300'
+                    theme === 'dark' ? 'border-border' : 'border-border'
                   }`}>
                     <td colSpan={3} className="text-right py-3 px-4 font-semibold">
                       Totaal:
@@ -189,7 +189,7 @@ export default function InvoiceDetailsModal({
               </table>
             </div>
           ) : (
-            <p className="text-gray-500 text-center py-8">
+            <p className="text-muted-foreground text-center py-8">
               Geen items toegevoegd aan deze factuur.
             </p>
           )}
@@ -198,16 +198,16 @@ export default function InvoiceDetailsModal({
         {/* Payment Information */}
         {invoice.status === 'paid' && (
           <div className={`mb-8 p-4 rounded-lg ${
-            theme === 'dark' ? 'bg-green-900/20 border border-green-800' : 'bg-green-50 border border-green-200'
+            theme === 'dark' ? 'bg-chart-2/20 border border-green-800' : 'bg-chart-2 border border-green-200'
           }`}>
             <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-5 h-5 text-green-600" />
-              <h3 className="text-lg font-semibold text-green-800 dark:text-green-200">
+              <CheckCircle className="w-5 h-5 text-chart-2" />
+              <h3 className="text-lg font-semibold text-chart-2 dark:text-chart-2">
                 Factuur Betaald
               </h3>
             </div>
             {invoice.paid_at && (
-              <p className="text-green-700 dark:text-green-300">
+              <p className="text-chart-2 dark:text-chart-2">
                 Betaald op: {new Date(invoice.paid_at).toLocaleDateString('nl-NL')}
               </p>
             )}
@@ -215,11 +215,11 @@ export default function InvoiceDetailsModal({
         )}
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap justify-end gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
+        <div className="flex flex-wrap justify-end gap-3 pt-6 border-t border-border dark:border-border">
           {onEdit && (
             <button
               onClick={() => onEdit(invoice)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-blue-600 hover:bg-blue-700 text-white"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-primary hover:bg-primary text-foreground"
             >
               <Edit className="w-4 h-4" />
               Bewerken
@@ -229,7 +229,7 @@ export default function InvoiceDetailsModal({
           {onSend && invoice.status !== 'sent' && invoice.status !== 'paid' && (
             <button
               onClick={() => onSend(invoice)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-green-600 hover:bg-green-700 text-white"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-chart-2 hover:bg-chart-2 text-foreground"
             >
               <Send className="w-4 h-4" />
               Verzenden
@@ -239,7 +239,7 @@ export default function InvoiceDetailsModal({
           {onDownload && (
             <button
               onClick={() => onDownload(invoice)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-purple-600 hover:bg-purple-700 text-white"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-purple-600 hover:bg-purple-700 text-foreground"
             >
               <Download className="w-4 h-4" />
               Downloaden
@@ -249,7 +249,7 @@ export default function InvoiceDetailsModal({
           {onDelete && (
             <button
               onClick={onDelete}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-red-600 hover:bg-red-700 text-white"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-red-600 hover:bg-red-700 text-foreground"
             >
               <Trash2 className="w-4 h-4" />
               Verwijderen
@@ -258,7 +258,7 @@ export default function InvoiceDetailsModal({
           
           <button
             onClick={onClose}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-gray-600 hover:bg-gray-700 text-white"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-card hover:bg-card text-foreground"
           >
             <X className="w-4 h-4" />
             Sluiten

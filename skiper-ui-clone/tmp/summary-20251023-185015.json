@@ -1,0 +1,4 @@
+{
+  "summary": "Tabel styling aangepast op facturatie pagina volgens foto: header bg-gray-800/80 (donkerder), body bg-gray-900/30 (donkerder), hover effect subtieler gemaakt. Alle andere pagina's hebben al de juiste styling met bg-gray-800/30 voor onderste kaders.",
+  "current_status": "✅ Onderste kaders nu exact zoals op foto - donkerder en meer doorschijnend"
+}

@@ -134,8 +134,8 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
         disabled={isExporting}
         className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-300 backdrop-blur-xl ${
           isDark
-            ? 'bg-white/10 border-white/20 text-white hover:bg-white/15 hover:border-blue-500/50'
-            : 'bg-gray-50/90 border-gray-400/60 text-gray-700 hover:bg-white hover:border-blue-500/50 shadow-sm'
+            ? 'bg-white/10 border-white/20 text-foreground hover:bg-white/15 hover:border-primary/50'
+            : 'bg-card/90 border-border/60 text-muted-foreground hover:bg-white hover:border-primary/50 shadow-sm'
         } ${isExporting ? 'opacity-50 cursor-not-allowed' : ''}`}
         whileHover={{ scale: isExporting ? 1 : 1.05 }}
         whileTap={{ scale: isExporting ? 1 : 0.95 }}
@@ -168,7 +168,7 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
             className={`absolute top-full right-0 mt-2 w-64 rounded-xl border shadow-xl z-50 backdrop-blur-xl ${
               isDark
                 ? 'bg-white/10 border-white/20'
-                : 'bg-gray-50/90 border-gray-400/60'
+                : 'bg-card/90 border-border/60'
             }`}
           >
             <div className="p-3">
@@ -177,7 +177,7 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
                 className={`px-3 py-2 text-xs font-semibold ${
-                  isDark ? 'text-gray-300' : 'text-gray-600'
+                  isDark ? 'text-muted-foreground' : 'text-muted-foreground'
                 }`}
               >
                 Export opties
@@ -192,15 +192,15 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
                   disabled={isExporting}
                   className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg text-left transition-all duration-300 ${
                     isDark
-                      ? 'text-gray-300 hover:bg-white/10 hover:text-white'
-                      : 'text-gray-700 hover:bg-gray-200/50 hover:text-gray-900'
+                      ? 'text-muted-foreground hover:bg-white/10 hover:text-foreground'
+                      : 'text-muted-foreground hover:bg-card/50 hover:text-muted-foreground'
                   } ${isExporting ? 'opacity-50 cursor-not-allowed' : ''}`}
                   whileHover={{ scale: isExporting ? 1 : 1.02, x: 4 }}
                   whileTap={{ scale: isExporting ? 1 : 0.98 }}
                 >
                   <motion.div 
                     className={`p-1.5 rounded-lg ${
-                      isDark ? 'text-gray-400' : 'text-gray-500'
+                      isDark ? 'text-muted-foreground' : 'text-muted-foreground'
                     }`}
                     whileHover={{ rotate: 5 }}
                     transition={{ duration: 0.2 }}
@@ -210,7 +210,7 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
                   <div className="flex-1">
                     <div className="text-sm font-medium">{option.label}</div>
                     <div className={`text-xs ${
-                      isDark ? 'text-gray-500' : 'text-gray-500'
+                      isDark ? 'text-muted-foreground' : 'text-muted-foreground'
                     }`}>
                       {option.description}
                     </div>

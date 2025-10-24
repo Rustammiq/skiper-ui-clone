@@ -113,10 +113,10 @@ function DataTable({
 
   if (loading) {
     return (
-      <div className={`rounded-lg border ${isDark ? 'bg-gray-800/50 border-gray-700/30' : 'bg-white border-gray-200'}`}>
+      <div className={`rounded-lg border ${isDark ? 'bg-card/50 border-border/30' : 'bg-white border-border'}`}>
         <div className="p-8 text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
-          <p className={`mt-4 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Laden...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
+          <p className={`mt-4 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>Laden...</p>
         </div>
       </div>
     );
@@ -130,7 +130,7 @@ function DataTable({
         className={`rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
           isDark 
             ? 'bg-white/10 border-white/20' 
-            : 'bg-gray-50/90 border-gray-400/60 shadow-lg'
+            : 'bg-card/90 border-border/60 shadow-lg'
         }`}
       >
         <div className="p-12 text-center">
@@ -139,7 +139,7 @@ function DataTable({
             animate={{ y: 0 }}
             transition={{ delay: 0.2 }}
             className={`text-lg font-medium ${
-              isDark ? 'text-gray-300' : 'text-gray-600'
+              isDark ? 'text-muted-foreground' : 'text-muted-foreground'
             }`}
           >
             {emptyMessage}
@@ -157,7 +157,7 @@ function DataTable({
       className={`rounded-2xl border backdrop-blur-xl transition-all duration-300 ${className} ${
         isDark 
           ? 'bg-white/10 border-white/20 hover:bg-white/15' 
-          : 'bg-gray-50/90 border-gray-400/60 hover:bg-gray-100/90 shadow-lg'
+          : 'bg-card/90 border-border/60 hover:bg-card/90 shadow-lg'
       }`}
     >
       {/* Bulk Actions */}
@@ -170,12 +170,12 @@ function DataTable({
             className={`px-6 py-4 border-b backdrop-blur-xl transition-all duration-300 ${
               isDark 
                 ? 'border-white/20 bg-white/5' 
-                : 'border-gray-400/60 bg-gray-100/50'
+                : 'border-border/60 bg-card/50'
             }`}
           >
             <div className="flex items-center justify-between">
               <span className={`text-sm font-medium ${
-                isDark ? 'text-gray-200' : 'text-gray-700'
+                isDark ? 'text-muted-foreground' : 'text-muted-foreground'
               }`}>
                 {selectedRows.size} item(s) geselecteerd
               </span>
@@ -186,8 +186,8 @@ function DataTable({
                     onClick={() => handleBulkAction(action.action)}
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-all duration-300 modern-glass-button ${
                       isDark
-                        ? 'bg-blue-600/80 hover:bg-blue-600 text-white border-blue-500/30'
-                        : 'bg-blue-600/90 hover:bg-blue-700 text-white shadow-lg'
+                        ? 'bg-primary/80 hover:bg-primary text-foreground border-primary/30'
+                        : 'bg-primary/90 hover:bg-primary text-foreground shadow-lg'
                     }`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -208,7 +208,7 @@ function DataTable({
           <thead className={`border-b backdrop-blur-xl ${
             isDark 
               ? 'border-white/20 bg-white/5' 
-              : 'border-gray-400/60 bg-gray-100/50'
+              : 'border-border/60 bg-card/50'
           }`}>
             <tr>
               {selectable && (
@@ -216,15 +216,15 @@ function DataTable({
                   <motion.button
                     onClick={handleSelectAll}
                     className={`p-2 rounded-lg transition-all duration-300 ${
-                      isDark ? 'hover:bg-white/10' : 'hover:bg-gray-200/50'
+                      isDark ? 'hover:bg-white/10' : 'hover:bg-card/50'
                     }`}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                   >
                     {selectedRows.size === data.length ? (
-                      <CheckSquare className="w-4 h-4 text-blue-500" />
+                      <CheckSquare className="w-4 h-4 text-primary" />
                     ) : (
-                      <Square className="w-4 h-4 text-gray-400" />
+                      <Square className="w-4 h-4 text-muted-foreground" />
                     )}
                   </motion.button>
                 </th>
@@ -233,7 +233,7 @@ function DataTable({
                 <th
                   key={column.key}
                   className={`px-4 py-3 text-left font-medium ${
-                    isDark ? 'text-gray-300' : 'text-gray-700'
+                    isDark ? 'text-muted-foreground' : 'text-muted-foreground'
                   }`}
                   {...(column.width && { style: { width: column.width } })}
                 >
@@ -241,7 +241,7 @@ function DataTable({
                     <button
                       onClick={() => handleSort(column.key)}
                       className={`flex items-center gap-1 hover:opacity-70 transition-opacity ${
-                        isDark ? 'text-gray-300' : 'text-gray-700'
+                        isDark ? 'text-muted-foreground' : 'text-muted-foreground'
                       }`}
                     >
                       {column.label}
@@ -259,7 +259,7 @@ function DataTable({
                 </th>
               ))}
               <th className="px-4 py-3 text-right">
-                <span className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+                <span className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
                   Acties
                 </span>
               </th>
@@ -278,7 +278,7 @@ function DataTable({
                   className={`border-b transition-all duration-300 group ${
                     isDark 
                       ? 'border-white/10 hover:bg-white/5' 
-                      : 'border-gray-400/30 hover:bg-gray-100/50'
+                      : 'border-border/30 hover:bg-card/50'
                   } ${onRowClick ? 'cursor-pointer' : ''}`}
                   whileHover={{ x: 4 }}
                 >
@@ -290,15 +290,15 @@ function DataTable({
                           handleSelectRow(index.toString());
                         }}
                         className={`p-2 rounded-lg transition-all duration-300 ${
-                          isDark ? 'hover:bg-white/10' : 'hover:bg-gray-200/50'
+                          isDark ? 'hover:bg-white/10' : 'hover:bg-card/50'
                         }`}
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                       >
                         {selectedRows.has(index.toString()) ? (
-                          <CheckSquare className="w-4 h-4 text-blue-500" />
+                          <CheckSquare className="w-4 h-4 text-primary" />
                         ) : (
-                          <Square className="w-4 h-4 text-gray-400" />
+                          <Square className="w-4 h-4 text-muted-foreground" />
                         )}
                       </motion.button>
                     </td>
@@ -307,7 +307,7 @@ function DataTable({
                     <td
                       key={column.key}
                       className={`px-4 py-4 text-sm transition-colors duration-300 ${
-                        isDark ? 'text-gray-300 group-hover:text-white' : 'text-gray-700 group-hover:text-gray-900'
+                        isDark ? 'text-muted-foreground group-hover:text-foreground' : 'text-muted-foreground group-hover:text-muted-foreground'
                       }`}
                     >
                       {renderCell(column, row, row[column.key])}
@@ -317,14 +317,14 @@ function DataTable({
                     <motion.button
                       onClick={(e) => e.stopPropagation()}
                       className={`p-2 rounded-lg transition-all duration-300 opacity-0 group-hover:opacity-100 ${
-                        isDark ? 'hover:bg-white/10' : 'hover:bg-gray-200/50'
+                        isDark ? 'hover:bg-white/10' : 'hover:bg-card/50'
                       }`}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       aria-label="Meer opties"
                       title="Meer opties"
                     >
-                      <MoreHorizontal className={`w-4 h-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`} />
+                      <MoreHorizontal className={`w-4 h-4 ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`} />
                     </motion.button>
                   </td>
                 </motion.tr>

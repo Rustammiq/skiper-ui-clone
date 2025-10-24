@@ -9,10 +9,10 @@ export default function OmgevingPage() {
     <div className="space-y-6">
       <div>
         <h1 className={`text-2xl font-bold mb-2 ${
-          theme === "dark" ? "text-white" : "text-gray-900"
+          theme === "dark" ? "text-foreground" : "text-foreground"
         }`}>Omgeving & Lokale Bedrijven</h1>
         <p className={`${
-          theme === "dark" ? "text-gray-400" : "text-gray-600"
+          theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
         }`}>Ontdek bedrijven en diensten in je omgeving</p>
       </div>
       
@@ -30,47 +30,47 @@ export default function OmgevingPage() {
             : "bg-card/90 border-border shadow-md"
         }`}>
           <h2 className={`text-lg font-semibold mb-4 ${
-            theme === "dark" ? "text-white" : "text-gray-900"
+            theme === "dark" ? "text-foreground" : "text-foreground"
           }`}>Populaire Categorieën</h2>
           <div className="space-y-3">
             <div className={`flex items-center justify-between p-3 rounded-xl ${
-              theme === "dark" ? "bg-white/5" : "bg-gray-100/50"
+              theme === "dark" ? "bg-white/5" : "bg-background/50"
             }`}>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                  <span className="text-blue-400 text-sm">🍕</span>
+                <div className="w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center">
+                  <span className="text-primary text-sm">🍕</span>
                 </div>
                 <div>
                   <p className={`font-medium ${
-                    theme === "dark" ? "text-white" : "text-gray-900"
+                    theme === "dark" ? "text-foreground" : "text-foreground"
                   }`}>Restaurants & Horeca</p>
                   <p className={`text-sm ${
-                    theme === "dark" ? "text-gray-400" : "text-gray-600"
+                    theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                   }`}>23 bedrijven</p>
                 </div>
               </div>
               <span className="text-xs text-emerald-400">+3 deze week</span>
             </div>
             <div className={`flex items-center justify-between p-3 rounded-xl ${
-              theme === "dark" ? "bg-white/5" : "bg-gray-100/50"
+              theme === "dark" ? "bg-white/5" : "bg-background/50"
             }`}>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-green-500/20 rounded-lg flex items-center justify-center">
-                  <span className="text-green-400 text-sm">🛒</span>
+                <div className="w-8 h-8 bg-chart-2/20 rounded-lg flex items-center justify-center">
+                  <span className="text-chart-2 text-sm">🛒</span>
                 </div>
                 <div>
                   <p className={`font-medium ${
-                    theme === "dark" ? "text-white" : "text-gray-900"
+                    theme === "dark" ? "text-foreground" : "text-foreground"
                   }`}>Winkels & Retail</p>
                   <p className={`text-sm ${
-                    theme === "dark" ? "text-gray-400" : "text-gray-600"
+                    theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                   }`}>18 bedrijven</p>
                 </div>
               </div>
               <span className="text-xs text-emerald-400">+2 deze week</span>
             </div>
             <div className={`flex items-center justify-between p-3 rounded-xl ${
-              theme === "dark" ? "bg-white/5" : "bg-gray-100/50"
+              theme === "dark" ? "bg-white/5" : "bg-background/50"
             }`}>
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center">
@@ -78,10 +78,10 @@ export default function OmgevingPage() {
                 </div>
                 <div>
                   <p className={`font-medium ${
-                    theme === "dark" ? "text-white" : "text-gray-900"
+                    theme === "dark" ? "text-foreground" : "text-foreground"
                   }`}>Diensten & Reparaties</p>
                   <p className={`text-sm ${
-                    theme === "dark" ? "text-gray-400" : "text-gray-600"
+                    theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                   }`}>31 bedrijven</p>
                 </div>
               </div>
@@ -97,61 +97,61 @@ export default function OmgevingPage() {
             : "bg-card/90 border-border shadow-md"
         }`}>
           <h2 className={`text-lg font-semibold mb-4 ${
-            theme === "dark" ? "text-white" : "text-gray-900"
+            theme === "dark" ? "text-foreground" : "text-foreground"
           }`}>Recent Toegevoegd</h2>
           <div className="space-y-3">
             <div className={`flex items-center justify-between p-3 rounded-xl ${
-              theme === "dark" ? "bg-white/5" : "bg-gray-100/50"
+              theme === "dark" ? "bg-white/5" : "bg-background/50"
             }`}>
               <div>
                 <p className={`font-medium ${
-                  theme === "dark" ? "text-white" : "text-gray-900"
+                  theme === "dark" ? "text-foreground" : "text-foreground"
                 }`}>Café de Hoek</p>
                 <p className={`text-sm ${
-                  theme === "dark" ? "text-gray-400" : "text-gray-600"
+                  theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                 }`}>Hoofdstraat 123 - Koffie & Lunch</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">⭐ 4.8</span>
                   <span className={`text-xs ${
-                    theme === "dark" ? "text-gray-500" : "text-gray-500"
+                    theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                   }`}>0.2 km</span>
                 </div>
               </div>
               <span className="text-xs text-emerald-400">2 dagen geleden</span>
             </div>
             <div className={`flex items-center justify-between p-3 rounded-xl ${
-              theme === "dark" ? "bg-white/5" : "bg-gray-100/50"
+              theme === "dark" ? "bg-white/5" : "bg-background/50"
             }`}>
               <div>
                 <p className={`font-medium ${
-                  theme === "dark" ? "text-white" : "text-gray-900"
+                  theme === "dark" ? "text-foreground" : "text-foreground"
                 }`}>Auto Service Jan</p>
                 <p className={`text-sm ${
-                  theme === "dark" ? "text-gray-400" : "text-gray-600"
+                  theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                 }`}>Industrieweg 45 - Auto Reparaties</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">⭐ 4.6</span>
                   <span className={`text-xs ${
-                    theme === "dark" ? "text-gray-500" : "text-gray-500"
+                    theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                   }`}>0.8 km</span>
                 </div>
               </div>
               <span className="text-xs text-emerald-400">5 dagen geleden</span>
             </div>
             <div className={`flex items-center justify-between p-3 rounded-xl ${
-              theme === "dark" ? "bg-white/5" : "bg-gray-100/50"
+              theme === "dark" ? "bg-white/5" : "bg-background/50"
             }`}>
               <div>
                 <p className={`font-medium ${
-                  theme === "dark" ? "text-white" : "text-gray-900"
+                  theme === "dark" ? "text-foreground" : "text-foreground"
                 }`}>Bloemenwinkel Bloem</p>
                 <p className={`text-sm ${
-                  theme === "dark" ? "text-gray-400" : "text-gray-600"
+                  theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                 }`}>Marktplein 7 - Bloemen & Planten</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">⭐ 4.9</span>
                   <span className={`text-xs ${
-                    theme === "dark" ? "text-gray-500" : "text-gray-500"
+                    theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
                   }`}>0.3 km</span>
                 </div>
               </div>
@@ -168,18 +168,18 @@ export default function OmgevingPage() {
           : "bg-card/90 border-border shadow-md"
       }`}>
         <h2 className={`text-lg font-semibold mb-4 ${
-          theme === "dark" ? "text-white" : "text-gray-900"
+          theme === "dark" ? "text-foreground" : "text-foreground"
         }`}>Kaart Overzicht</h2>
         <div className={`rounded-xl p-8 text-center ${
-          theme === "dark" ? "bg-gray-800/50" : "bg-gray-100/50"
+          theme === "dark" ? "bg-accent/50" : "bg-background/50"
         }`}>
-          <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span className="text-blue-400 text-2xl">🗺️</span>
+          <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-primary text-2xl">🗺️</span>
           </div>
           <p className={`${
-            theme === "dark" ? "text-gray-400" : "text-gray-600"
+            theme === "dark" ? "text-muted-foreground" : "text-muted-foreground"
           }`}>Interactieve kaart met alle lokale bedrijven</p>
-          <button className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          <button className="mt-4 px-4 py-2 bg-primary text-foreground rounded-lg hover:bg-primary/90 transition-colors">
             Bekijk op Kaart
           </button>
         </div>

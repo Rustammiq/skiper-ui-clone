@@ -1,0 +1,4 @@
+{
+  "summary": "Webpack runtime error opgelost door cache te wissen (.next en node_modules/.cache) en server opnieuw te starten. Dit lost de 'originalFactory is undefined' error op.",
+  "current_status": "Server opnieuw gestart met schone cache - webpack error zou opgelost moeten zijn. Applicatie zou nu correct moeten laden op localhost."
+}

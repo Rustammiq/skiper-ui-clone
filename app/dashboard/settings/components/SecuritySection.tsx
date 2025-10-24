@@ -129,7 +129,7 @@ export default function SecuritySection() {
   return (
     <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
       <CardHeader>
-        <CardTitle className="text-white flex items-center gap-2">
+        <CardTitle className="text-foreground flex items-center gap-2">
           <Shield className="h-5 w-5" />
           Beveiligings Instellingen
         </CardTitle>
@@ -137,13 +137,13 @@ export default function SecuritySection() {
       <CardContent className="space-y-6">
         {/* Standby Mode Settings */}
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-white">Sluimerstand Instellingen</h3>
+          <h3 className="text-lg font-semibold text-foreground">Sluimerstand Instellingen</h3>
 
           {/* Enable/Disable Standby */}
           <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg">
             <div>
-              <div className="text-white font-medium">Sluimerstand Activeren</div>
-              <div className="text-gray-400 text-sm">Automatisch vergrendelen na inactiviteit</div>
+              <div className="text-foreground font-medium">Sluimerstand Activeren</div>
+              <div className="text-muted-foreground text-sm">Automatisch vergrendelen na inactiviteit</div>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
               <input
@@ -156,14 +156,14 @@ export default function SecuritySection() {
                 className="sr-only peer"
                 aria-label="Toggle standby mode"
               />
-              <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-card peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
             </label>
           </div>
 
           {/* Inactivity Timeout */}
           {isStandbyEnabled && (
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-muted-foreground mb-2">
                 Inactiviteit Timeout
               </label>
               <select
@@ -172,7 +172,7 @@ export default function SecuritySection() {
                   setInactivityTimeout(parseInt(e.target.value) * 60 * 1000);
                   toast.success('Timeout bijgewerkt');
                 }}
-                className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500"
                 aria-label="Select inactivity timeout"
               >
                 {INACTIVITY_TIMEOUT_OPTIONS.map(option => (
@@ -187,24 +187,24 @@ export default function SecuritySection() {
           {/* PIN Code Settings */}
           {isStandbyEnabled && (
             <div className="space-y-4">
-              <h4 className="text-white font-medium">Pincode Instellingen</h4>
+              <h4 className="text-foreground font-medium">Pincode Instellingen</h4>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
                   Huidige Pincode
                 </label>
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1">
                     {currentPin.split('').map((_, index) => (
-                      <div key={index} className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                      <div key={index} className="w-3 h-3 bg-primary rounded-full"></div>
                     ))}
                   </div>
-                  <span className="text-gray-400 text-sm">4 cijfers</span>
+                  <span className="text-muted-foreground text-sm">4 cijfers</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
                   Nieuwe Pincode
                 </label>
                 <input
@@ -218,7 +218,7 @@ export default function SecuritySection() {
                   placeholder="Voer 4 cijfers in"
                   className={`w-full px-3 py-2 bg-white/10 border ${
                     pinErrors.newPin ? 'border-red-500' : 'border-white/20'
-                  } rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                  } rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
                 />
                 {pinErrors.newPin && (
                   <p className="mt-1 text-sm text-red-400">{pinErrors.newPin}</p>
@@ -226,7 +226,7 @@ export default function SecuritySection() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
                   Bevestig Nieuwe Pincode
                 </label>
                 <input
@@ -240,7 +240,7 @@ export default function SecuritySection() {
                   placeholder="Bevestig 4 cijfers"
                   className={`w-full px-3 py-2 bg-white/10 border ${
                     pinErrors.confirmPin ? 'border-red-500' : 'border-white/20'
-                  } rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                  } rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
                 />
                 {pinErrors.confirmPin && (
                   <p className="mt-1 text-sm text-red-400">{pinErrors.confirmPin}</p>
@@ -251,7 +251,7 @@ export default function SecuritySection() {
                 <button
                   onClick={handlePinUpdate}
                   disabled={savingPin}
-                  className="w-full px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors disabled:opacity-50"
+                  className="w-full px-4 py-2 bg-chart-2 hover:bg-chart-2 text-foreground rounded-lg transition-colors disabled:opacity-50"
                 >
                   {savingPin ? 'Bijwerken...' : 'Pincode Bijwerken'}
                 </button>
@@ -262,10 +262,10 @@ export default function SecuritySection() {
 
         {/* Password Settings */}
         <div className="border-t border-white/10 pt-6 space-y-4">
-          <h3 className="text-lg font-semibold text-white">Wachtwoord Wijzigen</h3>
+          <h3 className="text-lg font-semibold text-foreground">Wachtwoord Wijzigen</h3>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">
               Huidig Wachtwoord <span className="text-red-400">*</span>
             </label>
             <div className="relative">
@@ -279,12 +279,12 @@ export default function SecuritySection() {
                 placeholder="Voer huidig wachtwoord in"
                 className={`w-full px-3 py-2 pr-10 bg-white/10 border ${
                   passwordErrors.currentPassword ? 'border-red-500' : 'border-white/20'
-                } rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                } rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
               />
               <button
                 type="button"
                 onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
                 {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -295,7 +295,7 @@ export default function SecuritySection() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">
               Nieuw Wachtwoord <span className="text-red-400">*</span>
             </label>
             <div className="relative">
@@ -309,12 +309,12 @@ export default function SecuritySection() {
                 placeholder="Voer nieuw wachtwoord in"
                 className={`w-full px-3 py-2 pr-10 bg-white/10 border ${
                   passwordErrors.newPassword ? 'border-red-500' : 'border-white/20'
-                } rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                } rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
               />
               <button
                 type="button"
                 onClick={() => setShowNewPassword(!showNewPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
                 {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -327,16 +327,16 @@ export default function SecuritySection() {
             {passwordForm.newPassword && (
               <div className="mt-2">
                 <div className="flex items-center justify-between text-sm mb-1">
-                  <span className="text-gray-400">Wachtwoord Sterkte:</span>
+                  <span className="text-muted-foreground">Wachtwoord Sterkte:</span>
                   <span className={`font-medium ${
                     passwordStrength.label === 'Zwak' ? 'text-red-400' :
                     passwordStrength.label === 'Gemiddeld' ? 'text-yellow-400' :
-                    'text-green-400'
+                    'text-chart-2'
                   }`}>
                     {passwordStrength.label}
                   </span>
                 </div>
-                <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-card rounded-full overflow-hidden">
                   <div
                     className={`h-full transition-all duration-300 ${passwordStrength.color}`}
                     data-strength={passwordStrength.score}
@@ -356,7 +356,7 @@ export default function SecuritySection() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-muted-foreground mb-2">
               Bevestig Nieuw Wachtwoord <span className="text-red-400">*</span>
             </label>
             <div className="relative">
@@ -370,12 +370,12 @@ export default function SecuritySection() {
                 placeholder="Bevestig nieuw wachtwoord"
                 className={`w-full px-3 py-2 pr-10 bg-white/10 border ${
                   passwordErrors.confirmPassword ? 'border-red-500' : 'border-white/20'
-                } rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                } rounded-xl text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500`}
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
                 {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -388,7 +388,7 @@ export default function SecuritySection() {
           <button
             onClick={handlePasswordChange}
             disabled={savingPassword || !passwordForm.currentPassword || !passwordForm.newPassword || !passwordForm.confirmPassword}
-            className="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {savingPassword ? 'Wachtwoord Wijzigen...' : 'Wachtwoord Wijzigen'}
           </button>
@@ -398,11 +398,11 @@ export default function SecuritySection() {
         <div className="flex items-center justify-between p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
           <div>
             <h4 className="text-yellow-400 font-medium">Two-Factor Authentication</h4>
-            <p className="text-gray-300 text-sm">Voeg een extra beveiligingslaag toe aan je account</p>
+            <p className="text-muted-foreground text-sm">Voeg een extra beveiligingslaag toe aan je account</p>
           </div>
           <button
             onClick={handle2FAToggle}
-            className="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg transition-colors"
+            className="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-foreground rounded-lg transition-colors"
           >
             {enable2FA ? '2FA Uitschakelen' : '2FA Inschakelen'}
           </button>

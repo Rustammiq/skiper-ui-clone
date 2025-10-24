@@ -69,7 +69,7 @@ export default function AppearanceSection() {
     <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-foreground flex items-center gap-2">
             <Palette className="h-5 w-5" />
             Uiterlijk
           </CardTitle>
@@ -77,7 +77,7 @@ export default function AppearanceSection() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-lg transition-colors text-sm disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -97,7 +97,7 @@ export default function AppearanceSection() {
       <CardContent className="space-y-6">
         {/* Theme Selection */}
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-3">Thema</label>
+          <label className="block text-sm font-medium text-muted-foreground mb-3">Thema</label>
           <div className="grid grid-cols-3 gap-4">
             {THEME_OPTIONS.map((themeOption) => {
               const isSelected = localSettings.theme === themeOption.value;
@@ -108,7 +108,7 @@ export default function AppearanceSection() {
                   onClick={() => handleThemeChange(themeOption.value)}
                   className={`p-4 rounded-xl border-2 transition-all ${
                     isSelected
-                      ? 'border-blue-500 bg-blue-500/20'
+                      ? 'border-primary bg-primary/20'
                       : 'border-white/20 bg-white/5 hover:bg-white/10'
                   }`}
                 >
@@ -118,47 +118,47 @@ export default function AppearanceSection() {
                       themeOption.value === 'light' 
                         ? 'bg-white' 
                         : themeOption.value === 'dark' 
-                        ? 'bg-gray-900' 
+                        ? 'bg-card' 
                         : 'bg-gradient-to-br from-white to-gray-900'
                     }`}>
                       {themeOption.value === 'light' && (
                         <div className="w-6 h-6 rounded-full bg-yellow-400" />
                       )}
                       {themeOption.value === 'dark' && (
-                        <div className="w-6 h-6 rounded-full bg-blue-900" />
+                        <div className="w-6 h-6 rounded-full bg-primary" />
                       )}
                       {themeOption.value === 'system' && (
                         <div className="w-6 h-6 rounded-full bg-gradient-to-r from-yellow-400 to-blue-900" />
                       )}
                     </div>
                     <span className={`text-sm font-medium ${
-                      isSelected ? 'text-blue-300' : 'text-gray-300'
+                      isSelected ? 'text-primary' : 'text-muted-foreground'
                     }`}>
                       {themeOption.label}
                     </span>
                     {isSelected && (
-                      <div className="w-2 h-2 rounded-full bg-blue-500" />
+                      <div className="w-2 h-2 rounded-full bg-primary" />
                     )}
                   </div>
                 </button>
               );
             })}
           </div>
-          <p className="mt-2 text-sm text-gray-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             Het thema wordt direct toegepast
           </p>
         </div>
 
         {/* Language Selection */}
         <div>
-          <label htmlFor="language" className="block text-sm font-medium text-gray-300 mb-2">
+          <label htmlFor="language" className="block text-sm font-medium text-muted-foreground mb-2">
             Taal
           </label>
           <select
             id="language"
             value={localSettings.language}
             onChange={(e) => handleLanguageChange(e.target.value)}
-            className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500"
             aria-label="Selecteer taal"
           >
             {LANGUAGE_OPTIONS.map(option => (
@@ -167,21 +167,21 @@ export default function AppearanceSection() {
               </option>
             ))}
           </select>
-          <p className="mt-2 text-sm text-gray-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             De interface taal. Momenteel is alleen Nederlands volledig ondersteund.
           </p>
         </div>
 
         {/* Timezone Selection */}
         <div>
-          <label htmlFor="timezone" className="block text-sm font-medium text-gray-300 mb-2">
+          <label htmlFor="timezone" className="block text-sm font-medium text-muted-foreground mb-2">
             Tijdzone
           </label>
           <select
             id="timezone"
             value={localSettings.timezone}
             onChange={(e) => handleTimezoneChange(e.target.value)}
-            className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500"
             aria-label="Selecteer tijdzone"
           >
             {TIMEZONE_OPTIONS.map(option => (
@@ -190,30 +190,30 @@ export default function AppearanceSection() {
               </option>
             ))}
           </select>
-          <p className="mt-2 text-sm text-gray-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             Wordt gebruikt voor datums en tijden in de applicatie
           </p>
         </div>
 
         {/* Preview Section */}
         <div className="p-4 bg-white/5 border border-white/20 rounded-lg">
-          <h4 className="text-white font-medium mb-3">Preview</h4>
+          <h4 className="text-foreground font-medium mb-3">Preview</h4>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-400">Thema:</span>
-              <span className="text-white">{THEME_OPTIONS.find(t => t.value === localSettings.theme)?.label}</span>
+              <span className="text-muted-foreground">Thema:</span>
+              <span className="text-foreground">{THEME_OPTIONS.find(t => t.value === localSettings.theme)?.label}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">Taal:</span>
-              <span className="text-white">{LANGUAGE_OPTIONS.find(l => l.value === localSettings.language)?.label}</span>
+              <span className="text-muted-foreground">Taal:</span>
+              <span className="text-foreground">{LANGUAGE_OPTIONS.find(l => l.value === localSettings.language)?.label}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">Tijdzone:</span>
-              <span className="text-white">{TIMEZONE_OPTIONS.find(tz => tz.value === localSettings.timezone)?.label}</span>
+              <span className="text-muted-foreground">Tijdzone:</span>
+              <span className="text-foreground">{TIMEZONE_OPTIONS.find(tz => tz.value === localSettings.timezone)?.label}</span>
             </div>
             <div className="flex justify-between pt-2 border-t border-white/10">
-              <span className="text-gray-400">Huidige tijd:</span>
-              <span className="text-white">
+              <span className="text-muted-foreground">Huidige tijd:</span>
+              <span className="text-foreground">
                 {new Date().toLocaleTimeString('nl-NL', { 
                   timeZone: localSettings.timezone,
                   hour: '2-digit',

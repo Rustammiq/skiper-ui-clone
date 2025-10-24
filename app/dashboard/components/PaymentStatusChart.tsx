@@ -31,8 +31,8 @@ export default function PaymentStatusChart() {
       return (
         <div className={`p-3 rounded-lg shadow-lg border ${
           isDark 
-            ? 'bg-gray-800 border-gray-600 text-white' 
-            : 'bg-white border-gray-200 text-gray-900'
+            ? 'bg-card border-border text-foreground' 
+            : 'bg-white border-border text-muted-foreground'
         }`}>
           <div className="flex items-center gap-2 mb-2">
             <div 
@@ -62,7 +62,7 @@ export default function PaymentStatusChart() {
               className="w-3 h-3 rounded-full" 
               style={{ backgroundColor: entry.color }}
             ></div>
-            <span className={`text-sm ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+            <span className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               {entry.value}
             </span>
           </div>
@@ -86,29 +86,29 @@ export default function PaymentStatusChart() {
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
       isDark 
-        ? 'bg-gray-800/50 border-gray-700/30 hover:border-gray-600/50' 
-        : 'bg-white border-gray-200 hover:border-gray-300'
+        ? 'bg-card/50 border-border/30 hover:border-border/50' 
+        : 'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className={`p-2 rounded-lg ${
-            isDark ? 'bg-green-500/20' : 'bg-green-100'
+            isDark ? 'bg-chart-2/20' : 'bg-chart-2'
           }`}>
-            <CreditCard className={`w-5 h-5 ${isDark ? 'text-green-400' : 'text-green-600'}`} />
+            <CreditCard className={`w-5 h-5 ${isDark ? 'text-chart-2' : 'text-chart-2'}`} />
           </div>
           <div>
-            <h3 className={`text-lg font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h3 className={`text-lg font-semibold ${isDark ? 'text-foreground' : 'text-muted-foreground'}`}>
               Betaling Status
             </h3>
-            <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
               Verdeling van factuur betalingen
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <CheckCircle className={`w-4 h-4 ${isDark ? 'text-green-400' : 'text-green-600'}`} />
-          <span className={`text-2xl font-bold ${isDark ? 'text-green-400' : 'text-green-600'}`}>
+          <CheckCircle className={`w-4 h-4 ${isDark ? 'text-chart-2' : 'text-chart-2'}`} />
+          <span className={`text-2xl font-bold ${isDark ? 'text-chart-2' : 'text-chart-2'}`}>
             {getPaidPercentage()}%
           </span>
         </div>
@@ -138,24 +138,24 @@ export default function PaymentStatusChart() {
 
       {/* Chart Footer */}
       <div className={`mt-4 pt-4 border-t ${
-        isDark ? 'border-gray-700' : 'border-gray-200'
+        isDark ? 'border-border' : 'border-border'
       }`}>
         <div className="flex items-center justify-between text-sm">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Betaald</span>
+              <div className="w-3 h-3 bg-chart-2 rounded-full"></div>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Betaald</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Verzonden</span>
+              <div className="w-3 h-3 bg-primary rounded-full"></div>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Verzonden</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>Vervallen</span>
+              <span className={isDark ? 'text-muted-foreground' : 'text-muted-foreground'}>Vervallen</span>
             </div>
           </div>
-          <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+          <span className={`text-xs ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
             Betaald: {formatCurrency(getPaidAmount())} / {formatCurrency(getTotalAmount())}
           </span>
         </div>
@@ -164,15 +164,15 @@ export default function PaymentStatusChart() {
       {/* Status Icons */}
       <div className="mt-4 grid grid-cols-2 gap-4">
         <div className={`p-3 rounded-lg border ${
-          isDark ? 'bg-green-500/10 border-green-500/20' : 'bg-green-50 border-green-200'
+          isDark ? 'bg-chart-2/10 border-green-500/20' : 'bg-chart-2 border-green-200'
         }`}>
           <div className="flex items-center gap-2">
-            <CheckCircle className={`w-4 h-4 ${isDark ? 'text-green-400' : 'text-green-600'}`} />
-            <span className={`text-sm font-medium ${isDark ? 'text-green-400' : 'text-green-600'}`}>
+            <CheckCircle className={`w-4 h-4 ${isDark ? 'text-chart-2' : 'text-chart-2'}`} />
+            <span className={`text-sm font-medium ${isDark ? 'text-chart-2' : 'text-chart-2'}`}>
               Betaald
             </span>
           </div>
-          <p className={`text-xs mt-1 ${isDark ? 'text-green-300' : 'text-green-700'}`}>
+          <p className={`text-xs mt-1 ${isDark ? 'text-chart-2' : 'text-chart-2'}`}>
             {formatCurrency(getPaidAmount())}
           </p>
         </div>

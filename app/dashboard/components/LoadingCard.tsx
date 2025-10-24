@@ -1,6 +1,6 @@
 "use client";
 import { Card, CardContent, CardHeader } from "../../../components/ui/card";
-import { Skeleton } from "../../../components/ui/Skeleton";
+import { Skeleton } from "../../../components/ui/skeleton";
 import { useTheme } from "../../../contexts/ThemeContext";
 
 export default function LoadingCard() {
@@ -34,7 +34,7 @@ export default function LoadingCard() {
         </div>
         
         {/* Footer skeleton */}
-        <div className="pt-2 border-t border-gray-200 dark:border-white/10">
+        <div className="pt-2 border-t border-border dark:border-white/10">
           <Skeleton className="h-3 w-24" />
         </div>
       </CardContent>

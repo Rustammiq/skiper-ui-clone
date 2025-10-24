@@ -3,44 +3,45 @@
 import { motion } from "framer-motion"
 import { Check, Sparkles } from "lucide-react"
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 
 const pricingPlans = [
   {
     name: "Starter",
     price: "Free",
-    description: "Perfect for getting started with v0",
-    features: ["5 components per month", "Basic templates", "Community support", "Standard components"],
+    description: "Perfect voor kleine bedrijven die willen starten",
+    features: ["Tot 100 contacten", "Basis CRM functies", "Email integratie", "Mobiele app", "Community support"],
     popular: false,
-    cta: "Get Started",
+    cta: "Start Gratis",
   },
   {
-    name: "Pro",
-    monthlyPrice: 29,
-    annualPrice: 24,
-    description: "For professionals building serious projects",
+    name: "Professional",
+    monthlyPrice: 49,
+    annualPrice: 39,
+    description: "Voor groeiende bedrijven met geautomatiseerde verkoop",
     features: [
-      "Unlimited components",
-      "Premium templates",
-      "Priority support",
-      "Advanced animations",
-      "Custom themes",
-      "Export to GitHub",
+      "Tot 1000 contacten",
+      "AI-sales agents",
+      "Geautomatiseerde workflows",
+      "Customer intelligence",
+      "Alle integraties",
+      "24/7 support",
     ],
     popular: true,
-    cta: "Start Free Trial",
+    cta: "Start Gratis Trial",
   },
   {
-    name: "Team",
-    monthlyPrice: 99,
-    annualPrice: 79,
-    description: "For teams collaborating on projects",
+    name: "Enterprise",
+    monthlyPrice: 149,
+    annualPrice: 119,
+    description: "Voor grote organisaties met volledige automatisering",
     features: [
-      "Everything in Pro",
-      "Team collaboration",
-      "Shared component library",
-      "Advanced analytics",
-      "Custom integrations",
-      "Dedicated support",
+      "Onbeperkte contacten",
+      "Alle Professional features",
+      "Custom AI modellen",
+      "White-label oplossing",
+      "Dedicated account manager",
+      "API toegang",
     ],
     popular: false,
     cta: "Contact Sales",
@@ -49,6 +50,26 @@ const pricingPlans = [
 
 export function PricingSection() {
   const [isAnnual, setIsAnnual] = useState(false)
+  const router = useRouter()
+
+  const handlePlanClick = (planName: string, cta: string) => {
+    switch (planName) {
+      case "Starter":
+        // Redirect to signup page for free plan
+        router.push("/signup?plan=starter")
+        break
+      case "Professional":
+        // Redirect to signup page for professional plan with trial
+        router.push("/signup?plan=professional&trial=true")
+        break
+      case "Enterprise":
+        // Redirect to contact/sales page
+        router.push("/contact?plan=enterprise")
+        break
+      default:
+        console.log(`Clicked on ${planName}: ${cta}`)
+    }
+  }
 
   return (
     <section className="relative py-24 px-4">
@@ -73,11 +94,11 @@ export function PricingSection() {
           </motion.div>
 
           <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent mb-4">
-            Choose your plan
+            Kies je plan
           </h2>
 
           <p className="text-lg text-white/60 max-w-2xl mx-auto mb-8">
-            Start building beautiful components today. Upgrade anytime as your needs grow.
+            Start vandaag nog met geautomatiseerde CRM. Upgrade wanneer je bedrijf groeit.
           </p>
 
           {/* Monthly/Annual Toggle */}
@@ -163,6 +184,7 @@ export function PricingSection() {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
+                onClick={() => handlePlanClick(plan.name, plan.cta)}
                 className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 ${
                   plan.popular
                     ? "bg-gradient-to-r from-[#e78a53] to-[#e78a53]/80 text-white shadow-lg shadow-[#e78a53]/25 hover:shadow-[#e78a53]/40"
@@ -187,6 +209,7 @@ export function PricingSection() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => router.push("/contact")}
             className="text-[#e78a53] hover:text-[#e78a53]/80 font-medium transition-colors"
           >
             Contact our sales team →

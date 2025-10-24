@@ -1,0 +1,4 @@
+{
+  "summary": "Server draait succesvol op poort 3001 (3000 was bezet). Homepage laadt volledig met alle componenten en styling. Gebruiker moet naar http://localhost:3001 gaan in plaats van localhost:3000.",
+  "current_status": "Server operationeel op http://localhost:3001 - alle functionaliteiten werken correct, gebruiker moet juiste URL gebruiken."
+}

@@ -102,7 +102,7 @@ export default function SystemSection() {
         {/* Account Statistics */}
         <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
+            <CardTitle className="text-foreground flex items-center gap-2">
               <Activity className="h-5 w-5" />
               Account Statistieken
             </CardTitle>
@@ -110,20 +110,20 @@ export default function SystemSection() {
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="p-4 bg-white/5 rounded-lg">
-                <div className="text-gray-400 text-sm mb-1">Account Aangemaakt</div>
-                <div className="text-white text-lg font-semibold">{stats.accountCreated}</div>
+                <div className="text-muted-foreground text-sm mb-1">Account Aangemaakt</div>
+                <div className="text-foreground text-lg font-semibold">{stats.accountCreated}</div>
               </div>
               <div className="p-4 bg-white/5 rounded-lg">
-                <div className="text-gray-400 text-sm mb-1">Laatst Ingelogd</div>
-                <div className="text-white text-lg font-semibold">{stats.lastLogin}</div>
+                <div className="text-muted-foreground text-sm mb-1">Laatst Ingelogd</div>
+                <div className="text-foreground text-lg font-semibold">{stats.lastLogin}</div>
               </div>
               <div className="p-4 bg-white/5 rounded-lg">
-                <div className="text-gray-400 text-sm mb-1">Totaal Logins</div>
-                <div className="text-white text-lg font-semibold">{stats.totalLogins}</div>
+                <div className="text-muted-foreground text-sm mb-1">Totaal Logins</div>
+                <div className="text-foreground text-lg font-semibold">{stats.totalLogins}</div>
               </div>
               <div className="p-4 bg-white/5 rounded-lg">
-                <div className="text-gray-400 text-sm mb-1">Actieve Sessies</div>
-                <div className="text-white text-lg font-semibold">{stats.activeSessions}</div>
+                <div className="text-muted-foreground text-sm mb-1">Actieve Sessies</div>
+                <div className="text-foreground text-lg font-semibold">{stats.activeSessions}</div>
               </div>
             </div>
           </CardContent>
@@ -132,7 +132,7 @@ export default function SystemSection() {
         {/* Active Sessions */}
         <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
+            <CardTitle className="text-foreground flex items-center gap-2">
               <Settings className="h-5 w-5" />
               Actieve Sessies
             </CardTitle>
@@ -145,15 +145,15 @@ export default function SystemSection() {
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <h5 className="text-white font-medium">{session.device}</h5>
+                    <h5 className="text-foreground font-medium">{session.device}</h5>
                     {session.current && (
-                      <span className="px-2 py-0.5 bg-green-500/20 text-green-400 text-xs rounded-full">
+                      <span className="px-2 py-0.5 bg-chart-2/20 text-chart-2 text-xs rounded-full">
                         Huidige sessie
                       </span>
                     )}
                   </div>
-                  <p className="text-gray-400 text-sm">{session.browser}</p>
-                  <p className="text-gray-500 text-xs">
+                  <p className="text-muted-foreground text-sm">{session.browser}</p>
+                  <p className="text-muted-foreground text-xs">
                     {session.location} • Laatst actief {session.lastActive}
                   </p>
                 </div>
@@ -164,7 +164,7 @@ export default function SystemSection() {
                     aria-label="Logout sessie"
                     title="Logout sessie"
                   >
-                    <LogOut className="h-4 w-4 text-gray-400 hover:text-red-400" />
+                    <LogOut className="h-4 w-4 text-muted-foreground hover:text-red-400" />
                   </button>
                 )}
               </div>
@@ -175,7 +175,7 @@ export default function SystemSection() {
         {/* Data Management */}
         <Card className="bg-white/10 backdrop-blur-xl border border-white/20">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
+            <CardTitle className="text-foreground flex items-center gap-2">
               <Download className="h-5 w-5" />
               Data Management
             </CardTitle>
@@ -183,13 +183,13 @@ export default function SystemSection() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg">
               <div className="flex-1">
-                <h5 className="text-white font-medium">Exporteer Gegevens</h5>
-                <p className="text-gray-400 text-sm">Download al je account gegevens in JSON formaat (GDPR)</p>
+                <h5 className="text-foreground font-medium">Exporteer Gegevens</h5>
+                <p className="text-muted-foreground text-sm">Download al je account gegevens in JSON formaat (GDPR)</p>
               </div>
               <button
                 onClick={handleExportData}
                 disabled={exporting}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary text-foreground rounded-lg transition-colors disabled:opacity-50"
               >
                 {exporting ? (
                   <>
@@ -205,8 +205,8 @@ export default function SystemSection() {
               </button>
             </div>
 
-            <div className="p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-              <p className="text-blue-300 text-sm">
+            <div className="p-4 bg-primary/10 border border-primary/20 rounded-lg">
+              <p className="text-primary text-sm">
                 ℹ️ <strong>Privacy:</strong> Je hebt recht op een kopie van al je gegevens. 
                 De export bevat je profiel, instellingen en activiteit.
               </p>
@@ -226,13 +226,13 @@ export default function SystemSection() {
             <div className="flex items-center justify-between p-4 bg-red-500/10 rounded-lg border border-red-500/20">
               <div className="flex-1">
                 <h5 className="text-red-400 font-medium">Verwijder Account</h5>
-                <p className="text-gray-300 text-sm">
+                <p className="text-muted-foreground text-sm">
                   Permanent verwijderen van je account en alle gegevens. Deze actie kan niet ongedaan worden gemaakt.
                 </p>
               </div>
               <button
                 onClick={() => setShowDeleteModal(true)}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-foreground rounded-lg transition-colors"
               >
                 Verwijder Account
               </button>
@@ -250,14 +250,14 @@ export default function SystemSection() {
 
       {/* Delete Account Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-900 border border-red-500/30 rounded-2xl p-6 max-w-md w-full shadow-2xl">
+        <div className="fixed inset-0 bg-background/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-card border border-red-500/30 rounded-2xl p-6 max-w-md w-full shadow-2xl">
             <h3 className="text-xl font-bold text-red-400 mb-4">Account Verwijderen?</h3>
             <div className="space-y-4">
-              <p className="text-gray-300">
+              <p className="text-muted-foreground">
                 Weet je zeker dat je je account wilt verwijderen? Dit zal:
               </p>
-              <ul className="list-disc list-inside text-gray-400 text-sm space-y-1">
+              <ul className="list-disc list-inside text-muted-foreground text-sm space-y-1">
                 <li>Al je gegevens permanent verwijderen</li>
                 <li>Je toegang tot alle projecten verwijderen</li>
                 <li>Al je instellingen en voorkeuren wissen</li>
@@ -271,13 +271,13 @@ export default function SystemSection() {
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowDeleteModal(false)}
-                  className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors"
+                  className="flex-1 px-4 py-2 bg-card hover:bg-card text-foreground rounded-lg transition-colors"
                 >
                   Annuleren
                 </button>
                 <button
                   onClick={handleDeleteAccount}
-                  className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
+                  className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-foreground rounded-lg transition-colors"
                 >
                   Ja, Verwijder Account
                 </button>

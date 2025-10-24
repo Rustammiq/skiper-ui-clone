@@ -8,11 +8,11 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-screen bg-black">
+    <div className="flex h-screen bg-background">
       <SideNav />
       <div className="flex-1 flex flex-col">
         <Header />
-        <main className="flex-1 p-8 overflow-y-auto bg-black">
+        <main className="flex-1 p-8 overflow-y-auto bg-background">
           {children}
         </main>
       </div>

@@ -31,18 +31,44 @@ export async function PUT(
 ) {
   try {
     const body = await request.json()
-    const { customer_id, description, amount, due_date, status } = body
+    const { 
+      customer_id, 
+      title,
+      description, 
+      amount, 
+      subtotal,
+      vat_rate,
+      vat_amount,
+      due_date, 
+      status,
+      items,
+      ai_generated,
+      confidence,
+      template
+    } = body
+
+    const updateData: any = {
+      updated_at: new Date().toISOString()
+    }
+
+    // Only update fields that are provided
+    if (customer_id !== undefined) updateData.customer_id = customer_id
+    if (title !== undefined) updateData.title = title
+    if (description !== undefined) updateData.description = description
+    if (amount !== undefined) updateData.amount = parseFloat(amount)
+    if (subtotal !== undefined) updateData.subtotal = parseFloat(subtotal)
+    if (vat_rate !== undefined) updateData.vat_rate = parseFloat(vat_rate)
+    if (vat_amount !== undefined) updateData.vat_amount = parseFloat(vat_amount)
+    if (due_date !== undefined) updateData.due_date = due_date
+    if (status !== undefined) updateData.status = status
+    if (items !== undefined) updateData.items = JSON.stringify(items)
+    if (ai_generated !== undefined) updateData.ai_generated = ai_generated
+    if (confidence !== undefined) updateData.confidence = parseFloat(confidence)
+    if (template !== undefined) updateData.template = template
 
     const { data: invoice, error } = await supabase
       .from('invoices')
-      .update({
-        customer_id,
-        description,
-        amount: parseFloat(amount),
-        status,
-        due_date,
-        updated_at: new Date().toISOString()
-      })
+      .update(updateData)
       .eq('id', params.id)
       .select(`
         *,
