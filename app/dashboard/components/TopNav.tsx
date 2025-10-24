@@ -1,71 +1,72 @@
-"use client";
-import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import Link from 'next/link'
-import { useTheme  } from '../../../contexts/ThemeContext'
-import { Bell, Settings, User, LogOut, ChevronDown, Sun, Moon } from 'lucide-react'
-import { toast } from 'sonner'
-import { logger } from '@/lib/logger'
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useTheme } from '../../../contexts/ThemeContext';
+import { Bell, ChevronDown, LogOut, Moon, Settings, Sun, User } from 'lucide-react';
+import { toast } from 'sonner';
+import { logger } from '@/lib/logger';
 
 // Mock auth function for now (replace with real auth later)
 const mockSignOut = () => {
-  localStorage.removeItem('user')
-  localStorage.removeItem('auth_token')
-}
+  localStorage.removeItem('user');
+  localStorage.removeItem('auth_token');
+};
 
 export default function TopNav() {
-  const router = useRouter()
-  const { theme, toggleTheme } = useTheme()
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  
+  const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
 
   // Navigation click handler
   const handleNavClick = (label: string) => {
     // Add analytics tracking here later
-    logger.info(`Nav clicked: ${label}`, 'topnav')
-  }
+    logger.info(`Nav clicked: ${label}`, 'topnav');
+  };
 
   // Sign out handler
   const handleSignOut = () => {
     try {
-      mockSignOut()
-      toast.success('Je bent succesvol uitgelogd')
-      router.push('/login')
+      mockSignOut();
+      toast.success('Je bent succesvol uitgelogd');
+      router.push('/login');
     } catch (error) {
-      console.error('Sign out error:', error)
-      toast.error('Er is een fout opgetreden bij het uitloggen')
+      console.error('Sign out error:', error);
+      toast.error('Er is een fout opgetreden bij het uitloggen');
     }
-  }
+  };
 
   // Toggle mobile menu
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen)
-  }
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
 
   // Toggle user menu
   const toggleUserMenu = () => {
-    setIsUserMenuOpen(!isUserMenuOpen)
-  }
+    setIsUserMenuOpen(!isUserMenuOpen);
+  };
 
   // Close menus on route change
   useEffect(() => {
     const handleRouteChange = () => {
-      setIsUserMenuOpen(false)
-      setIsMobileMenuOpen(false)
-    }
+      setIsUserMenuOpen(false);
+      setIsMobileMenuOpen(false);
+    };
 
     // For Next.js App Router, we can use a simple effect
     const handleStart = () => {
-      setIsUserMenuOpen(false)
-      setIsMobileMenuOpen(false)
-    }
+      setIsUserMenuOpen(false);
+      setIsMobileMenuOpen(false);
+    };
 
     // Since we don't have router.events in App Router, use a simple timeout
-    const timeoutId = setTimeout(handleStart, 100)
-    return () => clearTimeout(timeoutId)
-  }, [router])
-  
+    const timeoutId = setTimeout(handleStart, 100);
+    return () => clearTimeout(timeoutId);
+  }, [router]);
+
   return (
     <>
       {/* Desktop Navigation */}
@@ -73,8 +74,8 @@ export default function TopNav() {
         <div className="container-app px-4">
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
-            <Link 
-              href="/dashboard" 
+            <Link
+              href="/dashboard"
               className="flex items-center gap-2 text-xl font-bold text-foreground hover:scale-105 transition-transform"
               onClick={() => handleNavClick('logo')}
             >
@@ -120,14 +121,14 @@ export default function TopNav() {
                 Settings
               </Link>
             </div>
-        
+
             {/* Right side - Actions */}
             <div className="flex items-center gap-3">
-          {/* Notifications */}
-              <button 
+              {/* Notifications */}
+              <button
                 className="relative p-2 text-foreground/70 hover:text-foreground rounded-lg transition-colors"
                 onClick={() => {
-                  logger.info('Notifications clicked', 'topnav')
+                  logger.info('Notifications clicked', 'topnav');
                 }}
                 aria-label="Meldingen"
               >
@@ -139,11 +140,11 @@ export default function TopNav() {
               </button>
 
               {/* Theme Toggle */}
-              <button 
+              <button
                 className="p-2 text-foreground/70 hover:text-foreground rounded-lg transition-colors"
                 onClick={() => {
-                  toggleTheme()
-                  logger.info(`Theme toggled to: ${theme === 'dark' ? 'light' : 'dark'}`, 'topnav')
+                  toggleTheme();
+                  logger.info(`Theme toggled to: ${theme === 'dark' ? 'light' : 'dark'}`, 'topnav');
                 }}
                 aria-label="Thema wisselen"
               >
@@ -170,20 +171,20 @@ export default function TopNav() {
 
                 {/* User Menu Dropdown */}
                 {isUserMenuOpen && (
-                  <div 
+                  <div
                     className="absolute right-0 mt-2 w-48 bg-background/90 backdrop-blur-sm border border-white/10 rounded-lg shadow-lg py-1"
                     role="menu"
                     aria-orientation="vertical"
                     aria-labelledby="user-menu-button"
                   >
-                    <Link 
-                      href="/dashboard/profile" 
+                    <Link
+                      href="/dashboard/profile"
                       className="block px-4 py-2 text-sm text-foreground hover:bg-white/10 rounded"
                       role="menuitem"
                       tabIndex={-1}
                       onClick={() => {
-                        setIsUserMenuOpen(false)
-                        handleNavClick('profile')
+                        setIsUserMenuOpen(false);
+                        handleNavClick('profile');
                       }}
                     >
                       Mijn Profiel
@@ -194,14 +195,14 @@ export default function TopNav() {
                       role="menuitem"
                       tabIndex={-1}
                       onClick={() => {
-                        setIsUserMenuOpen(false)
-                        handleNavClick('settings')
+                        setIsUserMenuOpen(false);
+                        handleNavClick('settings');
                       }}
                     >
                       Instellingen
                     </Link>
                     <div className="border-t border-white/10">
-                      <button 
+                      <button
                         className="block w-full text-left px-4 py-2 text-sm text-destructive hover:bg-destructive/10 rounded"
                         role="menuitem"
                         onClick={handleSignOut}
@@ -222,8 +223,8 @@ export default function TopNav() {
         <div className="container-app px-4">
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
-            <Link 
-              href="/dashboard" 
+            <Link
+              href="/dashboard"
               className="flex items-center gap-2 text-xl font-bold text-foreground"
               onClick={() => handleNavClick('logo')}
             >
@@ -232,7 +233,7 @@ export default function TopNav() {
             </Link>
 
             {/* Mobile Menu Toggle */}
-            <button 
+            <button
               className="p-2 text-foreground/70 hover:text-foreground rounded-lg transition-colors"
               onClick={toggleMobileMenu}
               aria-label="Open mobile menu"
@@ -251,8 +252,8 @@ export default function TopNav() {
                   href="/dashboard"
                   className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
-                    setIsMobileMenuOpen(false)
-                    handleNavClick('dashboard')
+                    setIsMobileMenuOpen(false);
+                    handleNavClick('dashboard');
                   }}
                 >
                   Dashboard
@@ -261,8 +262,8 @@ export default function TopNav() {
                   href="/dashboard/offertes"
                   className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
-                    setIsMobileMenuOpen(false)
-                    handleNavClick('offertes')
+                    setIsMobileMenuOpen(false);
+                    handleNavClick('offertes');
                   }}
                 >
                   Offertes
@@ -271,8 +272,8 @@ export default function TopNav() {
                   href="/dashboard/klanten"
                   className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
-                    setIsMobileMenuOpen(false)
-                    handleNavClick('klanten')
+                    setIsMobileMenuOpen(false);
+                    handleNavClick('klanten');
                   }}
                 >
                   Klanten
@@ -281,8 +282,8 @@ export default function TopNav() {
                   href="/dashboard/team"
                   className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
-                    setIsMobileMenuOpen(false)
-                    handleNavClick('team')
+                    setIsMobileMenuOpen(false);
+                    handleNavClick('team');
                   }}
                 >
                   Team
@@ -291,8 +292,8 @@ export default function TopNav() {
                   href="/dashboard/settings"
                   className="block px-3 py-2 rounded-md text-sm font-medium text-foreground hover:bg-white/10 w-full text-center"
                   onClick={() => {
-                    setIsMobileMenuOpen(false)
-                    handleNavClick('settings')
+                    setIsMobileMenuOpen(false);
+                    handleNavClick('settings');
                   }}
                 >
                   Settings
@@ -303,5 +304,5 @@ export default function TopNav() {
         </div>
       </nav>
     </>
-  )
+  );
 }

@@ -38,29 +38,29 @@ export class QuoteTemplateService {
           category: 'development',
           unitPrice: 85,
           quantity: 8,
-          notes: 'Inclusief responsive design'
+          notes: 'Inclusief responsive design',
         },
         {
           description: 'Content Management Systeem',
           category: 'development',
           unitPrice: 75,
           quantity: 4,
-          notes: 'WordPress of custom CMS'
+          notes: 'WordPress of custom CMS',
         },
         {
           description: 'SEO optimalisatie',
           category: 'marketing',
           unitPrice: 150,
           quantity: 1,
-          notes: 'Basis SEO setup'
+          notes: 'Basis SEO setup',
         },
         {
           description: 'Hosting setup (12 maanden)',
           category: 'hosting',
           unitPrice: 25,
           quantity: 12,
-          notes: 'Inclusief SSL certificaat'
-        }
+          notes: 'Inclusief SSL certificaat',
+        },
       ],
       terms: [
         'Offerte is 30 dagen geldig',
@@ -68,15 +68,15 @@ export class QuoteTemplateService {
         'Wijzigingen worden apart gefactureerd',
         'Intellectueel eigendom blijft bij opdrachtgever na betaling',
         'Hosting wordt jaarlijks verlengd tenzij opgezegd',
-        'Algemene voorwaarden van toepassing'
+        'Algemene voorwaarden van toepassing',
       ],
       styling: {
         primaryColor: '#e78a53',
         secondaryColor: '#f8f9fa',
-        fontFamily: 'Arial, sans-serif'
+        fontFamily: 'Arial, sans-serif',
       },
       isDefault: true,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     },
     {
       id: 'mobile-app',
@@ -89,29 +89,29 @@ export class QuoteTemplateService {
           category: 'development',
           unitPrice: 120,
           quantity: 20,
-          notes: 'React Native of Flutter'
+          notes: 'React Native of Flutter',
         },
         {
           description: 'Backend API ontwikkeling',
           category: 'development',
           unitPrice: 100,
           quantity: 12,
-          notes: 'RESTful API met database'
+          notes: 'RESTful API met database',
         },
         {
           description: 'App Store publicatie',
           category: 'deployment',
           unitPrice: 200,
           quantity: 1,
-          notes: 'iOS en Android stores'
+          notes: 'iOS en Android stores',
         },
         {
           description: 'Push notificaties',
           category: 'features',
           unitPrice: 150,
           quantity: 1,
-          notes: 'Firebase integratie'
-        }
+          notes: 'Firebase integratie',
+        },
       ],
       terms: [
         'Offerte is 30 dagen geldig',
@@ -119,15 +119,15 @@ export class QuoteTemplateService {
         'App Store fees zijn niet inbegrepen',
         'Onderhoud en updates worden apart gefactureerd',
         'Intellectueel eigendom blijft bij opdrachtgever na betaling',
-        'Algemene voorwaarden van toepassing'
+        'Algemene voorwaarden van toepassing',
       ],
       styling: {
         primaryColor: '#007AFF',
         secondaryColor: '#f0f8ff',
-        fontFamily: 'Arial, sans-serif'
+        fontFamily: 'Arial, sans-serif',
       },
       isDefault: true,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     },
     {
       id: 'e-commerce',
@@ -140,36 +140,36 @@ export class QuoteTemplateService {
           category: 'development',
           unitPrice: 95,
           quantity: 15,
-          notes: 'WooCommerce of Shopify'
+          notes: 'WooCommerce of Shopify',
         },
         {
           description: 'Betaling integratie',
           category: 'integration',
           unitPrice: 200,
           quantity: 1,
-          notes: 'Mollie, Stripe of iDEAL'
+          notes: 'Mollie, Stripe of iDEAL',
         },
         {
           description: 'Product catalogus setup',
           category: 'content',
           unitPrice: 50,
           quantity: 1,
-          notes: 'Tot 100 producten'
+          notes: 'Tot 100 producten',
         },
         {
           description: 'SEO optimalisatie',
           category: 'marketing',
           unitPrice: 200,
           quantity: 1,
-          notes: 'E-commerce SEO'
+          notes: 'E-commerce SEO',
         },
         {
           description: 'SSL certificaat',
           category: 'security',
           unitPrice: 50,
           quantity: 1,
-          notes: '1 jaar geldig'
-        }
+          notes: '1 jaar geldig',
+        },
       ],
       terms: [
         'Offerte is 30 dagen geldig',
@@ -177,15 +177,15 @@ export class QuoteTemplateService {
         'Transactiekosten zijn niet inbegrepen',
         'Wijzigingen worden apart gefactureerd',
         'Intellectueel eigendom blijft bij opdrachtgever na betaling',
-        'Algemene voorwaarden van toepassing'
+        'Algemene voorwaarden van toepassing',
       ],
       styling: {
         primaryColor: '#28a745',
         secondaryColor: '#f8fff8',
-        fontFamily: 'Arial, sans-serif'
+        fontFamily: 'Arial, sans-serif',
       },
       isDefault: true,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     },
     {
       id: 'consulting',
@@ -198,22 +198,22 @@ export class QuoteTemplateService {
           category: 'consulting',
           unitPrice: 150,
           quantity: 8,
-          notes: 'Inclusief rapportage'
+          notes: 'Inclusief rapportage',
         },
         {
           description: 'Marktonderzoek',
           category: 'research',
           unitPrice: 100,
           quantity: 4,
-          notes: 'Competitor analyse'
+          notes: 'Competitor analyse',
         },
         {
           description: 'Implementatie begeleiding',
           category: 'consulting',
           unitPrice: 120,
           quantity: 6,
-          notes: 'Project management'
-        }
+          notes: 'Project management',
+        },
       ],
       terms: [
         'Offerte is 30 dagen geldig',
@@ -221,16 +221,16 @@ export class QuoteTemplateService {
         'Reiskosten worden apart gefactureerd',
         'Wijzigingen worden apart gefactureerd',
         'Intellectueel eigendom blijft bij opdrachtgever na betaling',
-        'Algemene voorwaarden van toepassing'
+        'Algemene voorwaarden van toepassing',
       ],
       styling: {
         primaryColor: '#6f42c1',
         secondaryColor: '#f8f5ff',
-        fontFamily: 'Arial, sans-serif'
+        fontFamily: 'Arial, sans-serif',
       },
       isDefault: true,
-      createdAt: new Date().toISOString()
-    }
+      createdAt: new Date().toISOString(),
+    },
   ];
 
   getTemplates(): QuoteTemplate[] {
@@ -249,7 +249,7 @@ export class QuoteTemplateService {
     const newTemplate: QuoteTemplate = {
       ...template,
       id: `custom-${Date.now()}`,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     };
 
     this.templates.push(newTemplate);
@@ -258,7 +258,7 @@ export class QuoteTemplateService {
 
   updateTemplate(id: string, updates: Partial<QuoteTemplate>): boolean {
     const index = this.templates.findIndex(template => template.id === id);
-    if (index === -1) return false;
+    if (index === -1) {return false;}
 
     this.templates[index] = { ...this.templates[index], ...updates };
     return true;
@@ -272,7 +272,7 @@ export class QuoteTemplateService {
 
   applyTemplateToQuote(quote: GeneratedQuote, templateId: string): GeneratedQuote {
     const template = this.getTemplateById(templateId);
-    if (!template) return quote;
+    if (!template) {return quote;}
 
     // Apply template items
     const templateItems = template.baseItems.map(item => ({
@@ -282,7 +282,7 @@ export class QuoteTemplateService {
       unitPrice: item.unitPrice,
       totalPrice: item.quantity * item.unitPrice,
       category: item.category,
-      notes: item.notes
+      notes: item.notes,
     }));
 
     // Calculate new totals
@@ -296,7 +296,7 @@ export class QuoteTemplateService {
       subtotal,
       vatAmount,
       total,
-      terms: template.terms
+      terms: template.terms,
     };
   }
 
@@ -307,14 +307,14 @@ export class QuoteTemplateService {
 
   duplicateTemplate(id: string, newName: string): QuoteTemplate | null {
     const originalTemplate = this.getTemplateById(id);
-    if (!originalTemplate) return null;
+    if (!originalTemplate) {return null;}
 
     const duplicatedTemplate: QuoteTemplate = {
       ...originalTemplate,
       id: `custom-${Date.now()}`,
       name: newName,
       isDefault: false,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     };
 
     this.templates.push(duplicatedTemplate);

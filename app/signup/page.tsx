@@ -1,108 +1,108 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { authService } from "@/lib/auth"
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { authService } from '@/lib/auth';
 
 export default function SignupPage() {
-  const router = useRouter()
-  const searchParams = useSearchParams()
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    plan: "starter",
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    plan: 'starter',
     trial: false,
-  })
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState("")
-  const [success, setSuccess] = useState("")
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   // Get plan and trial from URL parameters
   useEffect(() => {
-    const plan = searchParams.get("plan") || "starter"
-    const trial = searchParams.get("trial") === "true"
-    setFormData(prev => ({ ...prev, plan, trial }))
-  }, [searchParams])
+    const plan = searchParams.get('plan') || 'starter';
+    const trial = searchParams.get('trial') === 'true';
+    setFormData(prev => ({ ...prev, plan, trial }));
+  }, [searchParams]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
-    }))
-  }
+    }));
+  };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
-    setSuccess("")
+  const handleSubmit = async(e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
 
     // Validate form
     if (!formData.name.trim()) {
-      setError("Naam is verplicht")
-      return
+      setError('Naam is verplicht');
+      return;
     }
 
     if (!formData.email.trim()) {
-      setError("E-mailadres is verplicht")
-      return
+      setError('E-mailadres is verplicht');
+      return;
     }
 
     if (!formData.password) {
-      setError("Wachtwoord is verplicht")
-      return
+      setError('Wachtwoord is verplicht');
+      return;
     }
 
     if (formData.password.length < 6) {
-      setError("Wachtwoord moet minimaal 6 karakters lang zijn")
-      return
+      setError('Wachtwoord moet minimaal 6 karakters lang zijn');
+      return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError("Wachtwoorden komen niet overeen")
-      return
+      setError('Wachtwoorden komen niet overeen');
+      return;
     }
 
-    setIsLoading(true)
+    setIsLoading(true);
 
     try {
       const result = await authService.register(
         formData.name.trim(),
         formData.email.trim(),
-        formData.password
-      )
+        formData.password,
+      );
 
       if (result.success) {
         // Show success message with plan info
-        const planMessage = formData.plan === "starter" 
-          ? "Gratis Starter account aangemaakt!"
-          : formData.trial 
-            ? "Professional trial account aangemaakt! Je hebt 14 dagen gratis toegang."
-            : "Professional account aangemaakt!"
-        
-        setSuccess(planMessage)
-        
+        const planMessage = formData.plan === 'starter' ?
+          'Gratis Starter account aangemaakt!' :
+          formData.trial ?
+            'Professional trial account aangemaakt! Je hebt 14 dagen gratis toegang.' :
+            'Professional account aangemaakt!';
+
+        setSuccess(planMessage);
+
         // Redirect to dashboard after successful registration
         setTimeout(() => {
-          router.push("/dashboard")
-        }, 2000)
+          router.push('/dashboard');
+        }, 2000);
       } else {
-        setError(result.message)
+        setError(result.message);
       }
     } catch (error) {
-      setError("Er is een onverwachte fout opgetreden")
+      setError('Er is een onverwachte fout opgetreden');
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
@@ -147,7 +147,7 @@ export default function SignupPage() {
           </Link>
           <h1 className="text-3xl font-bold text-white mb-2">Create account</h1>
           <p className="text-zinc-400">Join thousands of developers building with v0</p>
-          
+
           {/* Plan Indicator */}
           {formData.plan && (
             <motion.div
@@ -156,9 +156,9 @@ export default function SignupPage() {
               className="mt-4 p-3 bg-[#e78a53]/10 border border-[#e78a53]/20 rounded-lg"
             >
               <p className="text-sm text-[#e78a53] font-medium">
-                {formData.plan === "starter" && "🎉 Gratis Starter Plan"}
-                {formData.plan === "professional" && formData.trial && "🚀 Professional Plan - 14 dagen gratis trial"}
-                {formData.plan === "professional" && !formData.trial && "💼 Professional Plan"}
+                {formData.plan === 'starter' && '🎉 Gratis Starter Plan'}
+                {formData.plan === 'professional' && formData.trial && '🚀 Professional Plan - 14 dagen gratis trial'}
+                {formData.plan === 'professional' && !formData.trial && '💼 Professional Plan'}
               </p>
             </motion.div>
           )}
@@ -258,11 +258,11 @@ export default function SignupPage() {
                 required
               />
               <label htmlFor="terms" className="text-sm text-zinc-300">
-                I agree to the{" "}
+                I agree to the{' '}
                 <Link href="#" className="text-[#e78a53] hover:text-[#e78a53]/80">
                   Terms of Service
-                </Link>{" "}
-                and{" "}
+                </Link>{' '}
+                and{' '}
                 <Link href="#" className="text-[#e78a53] hover:text-[#e78a53]/80">
                   Privacy Policy
                 </Link>
@@ -274,13 +274,13 @@ export default function SignupPage() {
               disabled={isLoading}
               className="w-full bg-[#e78a53] hover:bg-[#e78a53]/90 text-white font-medium py-3 rounded-xl transition-colors"
             >
-              {isLoading ? "Creating account..." : "Create account"}
+              {isLoading ? 'Creating account...' : 'Create account'}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-zinc-400">
-              Already have an account?{" "}
+              Already have an account?{' '}
               <Link href="/login" className="text-[#e78a53] hover:text-[#e78a53]/80 font-medium">
                 Sign in
               </Link>
@@ -349,5 +349,5 @@ export default function SignupPage() {
         </motion.div>
       </motion.div>
     </div>
-  )
+  );
 }

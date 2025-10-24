@@ -1,8 +1,9 @@
-"use client";
+'use client';
+
 import { memo } from 'react';
-import { Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
+import { Area, AreaChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTheme } from '../../../contexts/ThemeContext';
-import { TrendingUp, Euro } from 'lucide-react';
+import { Euro, TrendingUp } from 'lucide-react';
 import { CustomTooltip } from './ChartUtils';
 
 // TODO: Replace with actual data from your API
@@ -18,11 +19,11 @@ const data = [
   { month: 'Sep', revenue: 52000, offers: 142 },
   { month: 'Oct', revenue: 48000, offers: 118 },
   { month: 'Nov', revenue: 55000, offers: 156 },
-  { month: 'Dec', revenue: 62000, offers: 178 }
+  { month: 'Dec', revenue: 62000, offers: 178 },
 ];
 
-const REVENUE_COLOR = "#3b82f6";
-const OFFERS_COLOR = "#10b981";
+const REVENUE_COLOR = '#3b82f6';
+const OFFERS_COLOR = '#10b981';
 
 const formatCurrency = (value: number) => {
   return new Intl.NumberFormat('nl-NL', {
@@ -39,9 +40,9 @@ function RevenueChart() {
 
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
@@ -82,16 +83,16 @@ function RevenueChart() {
                 <stop offset="95%" stopColor={OFFERS_COLOR} stopOpacity={0}/>
               </linearGradient>
             </defs>
-            <CartesianGrid 
-              strokeDasharray="3 3" 
-              stroke={isDark ? '#374151' : '#e5e7eb'} 
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={isDark ? '#374151' : '#e5e7eb'}
             />
-            <XAxis 
-              dataKey="month" 
+            <XAxis
+              dataKey="month"
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />
-            <YAxis 
+            <YAxis
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
               tickFormatter={(value) => formatCurrency(value)}

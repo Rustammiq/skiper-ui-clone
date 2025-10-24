@@ -11,21 +11,21 @@ export const optimizeImage = (src: string, width: number, height?: number) => {
     q: '75', // Quality
     f: 'webp', // Format
   });
-  
+
   if (height) {
     params.set('h', height.toString());
   }
-  
+
   return `${src}?${params.toString()}`;
 };
 
 // Lazy loading utility
 export const createIntersectionObserver = (
   callback: (entries: IntersectionObserverEntry[]) => void,
-  options?: IntersectionObserverInit
+  options?: IntersectionObserverInit,
 ) => {
-  if (typeof window === 'undefined') return null;
-  
+  if (typeof window === 'undefined') {return null;}
+
   return new IntersectionObserver(callback, {
     rootMargin: '50px',
     threshold: 0.1,
@@ -36,10 +36,10 @@ export const createIntersectionObserver = (
 // Debounce utility for search and input handlers
 export const debounce = <T extends (...args: any[]) => any>(
   func: T,
-  wait: number
+  wait: number,
 ): ((...args: Parameters<T>) => void) => {
   let timeout: NodeJS.Timeout;
-  
+
   return (...args: Parameters<T>) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => func(...args), wait);
@@ -49,10 +49,10 @@ export const debounce = <T extends (...args: any[]) => any>(
 // Throttle utility for scroll and resize handlers
 export const throttle = <T extends (...args: any[]) => any>(
   func: T,
-  limit: number
+  limit: number,
 ): ((...args: Parameters<T>) => void) => {
   let inThrottle: boolean;
-  
+
   return (...args: Parameters<T>) => {
     if (!inThrottle) {
       func(...args);
@@ -67,8 +67,8 @@ export const getMemoryUsage = () => {
   if (typeof window === 'undefined' || !(performance as any).memory) {
     return null;
   }
-  
-  const memory = (performance as any).memory;
+
+  const { memory } = (performance as any);
   return {
     used: Math.round(memory.usedJSHeapSize / 1024 / 1024),
     total: Math.round(memory.totalJSHeapSize / 1024 / 1024),
@@ -78,11 +78,11 @@ export const getMemoryUsage = () => {
 
 // Performance metrics collection
 export const collectPerformanceMetrics = () => {
-  if (typeof window === 'undefined') return null;
-  
+  if (typeof window === 'undefined') {return null;}
+
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
   const paint = performance.getEntriesByType('paint');
-  
+
   return {
     loadTime: navigation ? navigation.loadEventEnd - navigation.loadEventStart : 0,
     domContentLoaded: navigation ? navigation.domContentLoadedEventEnd - navigation.domContentLoadedEventStart : 0,
@@ -94,11 +94,11 @@ export const collectPerformanceMetrics = () => {
 
 // Bundle size analyzer
 export const analyzeBundleSize = () => {
-  if (typeof window === 'undefined') return null;
-  
+  if (typeof window === 'undefined') {return null;}
+
   const scripts = Array.from(document.querySelectorAll('script[src]'));
   const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
-  
+
   return {
     scripts: scripts.length,
     styles: styles.length,
@@ -110,30 +110,30 @@ export const analyzeBundleSize = () => {
 };
 
 // Cache management
-export const clearCaches = async () => {
+export const clearCaches = async() => {
   if ('caches' in window) {
     const cacheNames = await caches.keys();
     await Promise.all(
-      cacheNames.map(cacheName => caches.delete(cacheName))
+      cacheNames.map(cacheName => caches.delete(cacheName)),
     );
   }
 };
 
 // Preload critical resources
 export const preloadCriticalResources = () => {
-  if (typeof window === 'undefined') return;
-  
+  if (typeof window === 'undefined') {return;}
+
   const criticalResources = [
     '/fonts/inter.woff2',
     '/images/hero-bg.webp',
     '/api/health',
   ];
-  
+
   criticalResources.forEach(resource => {
     const link = document.createElement('link');
     link.rel = 'preload';
     link.href = resource;
-    
+
     if (resource.endsWith('.woff2')) {
       link.as = 'font';
       link.type = 'font/woff2';
@@ -143,17 +143,17 @@ export const preloadCriticalResources = () => {
     } else {
       link.as = 'fetch';
     }
-    
+
     document.head.appendChild(link);
   });
 };
 
 // Service Worker registration
-export const registerServiceWorker = async () => {
+export const registerServiceWorker = async() => {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
     return;
   }
-  
+
   try {
     const registration = await navigator.serviceWorker.register('/sw.js');
     logger.info('Service Worker registered:', 'PerformanceOptimizer', { registration });
@@ -164,8 +164,8 @@ export const registerServiceWorker = async () => {
 
 // Performance monitoring
 export const startPerformanceMonitoring = () => {
-  if (typeof window === 'undefined') return;
-  
+  if (typeof window === 'undefined') {return;}
+
   // Monitor Core Web Vitals
   const observer = new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
@@ -180,9 +180,9 @@ export const startPerformanceMonitoring = () => {
       }
     }
   });
-  
+
   observer.observe({ entryTypes: ['largest-contentful-paint', 'first-input', 'layout-shift'] });
-  
+
   // Monitor memory usage
   setInterval(() => {
     const memory = getMemoryUsage();

@@ -1,60 +1,60 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { authService } from "@/lib/auth"
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { authService } from '@/lib/auth';
 
 export default function LoginPage() {
-  const router = useRouter()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState("")
-  const [success, setSuccess] = useState("")
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
-    setSuccess("")
+  const handleSubmit = async(e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
 
     // Validate form
     if (!email.trim()) {
-      setError("E-mailadres is verplicht")
-      return
+      setError('E-mailadres is verplicht');
+      return;
     }
 
     if (!password) {
-      setError("Wachtwoord is verplicht")
-      return
+      setError('Wachtwoord is verplicht');
+      return;
     }
 
-    setIsLoading(true)
+    setIsLoading(true);
 
     try {
-      const result = await authService.login(email.trim(), password)
+      const result = await authService.login(email.trim(), password);
 
       if (result.success) {
-        setSuccess(result.message)
+        setSuccess(result.message);
         // Redirect to dashboard after successful login
         setTimeout(() => {
-          router.push("/dashboard")
-        }, 1500)
+          router.push('/dashboard');
+        }, 1500);
       } else {
-        setError(result.message)
+        setError(result.message);
       }
     } catch (error) {
-      setError("Er is een onverwachte fout opgetreden")
+      setError('Er is een onverwachte fout opgetreden');
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
@@ -171,13 +171,13 @@ export default function LoginPage() {
               disabled={isLoading}
               className="w-full bg-[#e78a53] hover:bg-[#e78a53]/90 text-white font-medium py-3 rounded-xl transition-colors"
             >
-              {isLoading ? "Signing in..." : "Sign in"}
+              {isLoading ? 'Signing in...' : 'Sign in'}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-zinc-400">
-              Don't have an account?{" "}
+              Don't have an account?{' '}
               <Link href="/signup" className="text-[#e78a53] hover:text-[#e78a53]/80 font-medium">
                 Sign up
               </Link>
@@ -246,5 +246,5 @@ export default function LoginPage() {
         </motion.div>
       </motion.div>
     </div>
-  )
+  );
 }

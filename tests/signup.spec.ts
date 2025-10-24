@@ -1,12 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('Signup Page', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     // Ga naar de signup pagina
     await page.goto('/signup');
   });
 
-  test('should load signup page correctly', async ({ page }) => {
+  test('should load signup page correctly', async({ page }) => {
     // Controleer of de pagina correct geladen is
     await expect(page).toHaveTitle(/QuoteFast|Signup/);
 
@@ -19,7 +19,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('button[type="submit"]')).toContainText('Create account');
   });
 
-  test('should show errors for empty required fields', async ({ page }) => {
+  test('should show errors for empty required fields', async({ page }) => {
     // Klik op de signup knop zonder velden in te vullen
     await page.locator('button[type="submit"]').click();
 
@@ -29,7 +29,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('text=Wachtwoord is verplicht')).toBeVisible();
   });
 
-  test('should validate password length', async ({ page }) => {
+  test('should validate password length', async({ page }) => {
     // Vul alle velden in met een te kort wachtwoord
     await page.locator('input[id="name"]').fill('Test User');
     await page.locator('input[id="email"]').fill('test@example.com');
@@ -43,7 +43,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('text=minimaal 6 karakters')).toBeVisible();
   });
 
-  test('should validate password confirmation', async ({ page }) => {
+  test('should validate password confirmation', async({ page }) => {
     // Vul alle velden in met niet-overeenkomende wachtwoorden
     await page.locator('input[id="name"]').fill('Test User');
     await page.locator('input[id="email"]').fill('test@example.com');
@@ -57,7 +57,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('text=overeenkomen')).toBeVisible();
   });
 
-  test('should require terms acceptance', async ({ page }) => {
+  test('should require terms acceptance', async({ page }) => {
     // Vul alle velden correct in maar vink terms niet aan
     await page.locator('input[id="name"]').fill('Test User');
     await page.locator('input[id="email"]').fill('test@example.com');
@@ -75,7 +75,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('h1')).toContainText('Create account');
   });
 
-  test('should successfully signup with valid data', async ({ page }) => {
+  test('should successfully signup with valid data', async({ page }) => {
     // Genereer een uniek email adres voor deze test
     const uniqueEmail = `test${Date.now()}@example.com`;
 
@@ -98,7 +98,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('h2')).toContainText('Dashboard');
   });
 
-  test('should navigate to login page', async ({ page }) => {
+  test('should navigate to login page', async({ page }) => {
     // Klik op de "Sign in" link
     await page.locator('text=Sign in').click();
 
@@ -107,7 +107,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('h1')).toContainText('Welcome back');
   });
 
-  test('should handle back to home navigation', async ({ page }) => {
+  test('should handle back to home navigation', async({ page }) => {
     // Klik op de "Back to Home" link
     await page.locator('text=Back to Home').click();
 
@@ -116,7 +116,7 @@ test.describe('Signup Page', () => {
     await expect(page.locator('h1')).toBeVisible();
   });
 
-  test('should show error for existing email', async ({ page }) => {
+  test('should show error for existing email', async({ page }) => {
     // Probeer te registreren met een email die al bestaat (de demo gebruiker)
     await page.locator('input[id="name"]').fill('Test User');
     await page.locator('input[id="email"]').fill('test@quotefast.nl'); // Deze bestaat al
@@ -133,11 +133,11 @@ test.describe('Signup Page', () => {
 });
 
 test.describe('Signup Form UX', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     await page.goto('/signup');
   });
 
-  test('should show password strength feedback', async ({ page }) => {
+  test('should show password strength feedback', async({ page }) => {
     // Dit is een optionele test - afhankelijk van of je frontend wachtwoord sterkte validatie heeft
     // Vul een zwak wachtwoord in
     await page.locator('input[id="password"]').fill('123');
@@ -146,7 +146,7 @@ test.describe('Signup Form UX', () => {
     // await expect(page.locator('text=password strength')).toBeVisible();
   });
 
-  test('should toggle terms checkbox', async ({ page }) => {
+  test('should toggle terms checkbox', async({ page }) => {
     const termsCheckbox = page.locator('input[id="terms"]');
 
     // Controleer of de checkbox aanvankelijk niet aangevinkt is

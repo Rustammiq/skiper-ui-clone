@@ -34,7 +34,7 @@ export const SUPABASE_CONFIG = {
   RLS_POLICIES: {
     ENABLED: true,
     USER_ISOLATION: true, // Users can only access their own data
-    TEAM_ISOLATION: true,  // Team members can access team data
+    TEAM_ISOLATION: true, // Team members can access team data
   },
 
   // Realtime subscriptions

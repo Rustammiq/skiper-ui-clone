@@ -56,19 +56,19 @@ export interface GeneratedQuote {
 class QuoteGenerator {
   private baseRates = {
     'web-development': { hourly: 85, daily: 600 },
-    'design': { hourly: 65, daily: 450 },
-    'consulting': { hourly: 95, daily: 700 },
-    'maintenance': { hourly: 55, daily: 400 },
-    'hosting': { monthly: 25 },
-    'domain': { yearly: 15 }
+    design: { hourly: 65, daily: 450 },
+    consulting: { hourly: 95, daily: 700 },
+    maintenance: { hourly: 55, daily: 400 },
+    hosting: { monthly: 25 },
+    domain: { yearly: 15 },
   };
 
   async generateQuote(request: QuoteRequest): Promise<GeneratedQuote> {
     try {
-      logger.info('Generating AI quote', 'quote-generator', { 
-        hasAudio: !!request.audioTranscript,
-        hasImages: !!request.images?.length,
-        hasTitle: !!request.title
+      logger.info('Generating AI quote', 'quote-generator', {
+        hasAudio: Boolean(request.audioTranscript),
+        hasImages: Boolean(request.images?.length),
+        hasTitle: Boolean(request.title),
       });
 
       // Analyze input and generate quote content
@@ -90,17 +90,16 @@ class QuoteGenerator {
         terms: this.getDefaultTerms(),
         notes: analysis.notes,
         generatedAt: new Date().toISOString(),
-        confidence: analysis.confidence
+        confidence: analysis.confidence,
       };
 
       logger.info('Quote generated successfully', 'quote-generator', {
         quoteId: quote.id,
         itemCount: quoteItems.length,
-        total: quote.total
+        total: quote.total,
       });
 
       return quote;
-
     } catch (error) {
       logger.error('Quote generation failed', 'quote-generator', error);
       throw new Error('Failed to generate quote');
@@ -118,12 +117,12 @@ class QuoteGenerator {
   }> {
     // Simulate AI analysis of the input
     const text = [request.title, request.description, request.audioTranscript].filter(Boolean).join(' ');
-    
+
     // Basic keyword analysis
     const keywords = this.extractKeywords(text);
     const category = this.determineCategory(keywords);
     const requirements = this.extractRequirements(text);
-    
+
     // Generate description based on input
     let description = request.description || '';
     if (request.audioTranscript && !description) {
@@ -140,7 +139,7 @@ class QuoteGenerator {
       category,
       estimatedHours: this.estimateHours(requirements, category),
       confidence: this.calculateConfidence(request),
-      notes: this.generateNotes(request)
+      notes: this.generateNotes(request),
     };
   }
 
@@ -155,21 +154,20 @@ class QuoteGenerator {
   private determineCategory(keywords: string[]): string {
     const categories = {
       'web-development': ['website', 'web', 'frontend', 'backend', 'react', 'nextjs', 'javascript', 'typescript'],
-      'design': ['design', 'ui', 'ux', 'logo', 'branding', 'visueel', 'grafisch'],
-      'consulting': ['advies', 'consulting', 'strategie', 'planning', 'optimalisatie'],
-      'maintenance': ['onderhoud', 'maintenance', 'support', 'updates', 'beheer'],
-      'hosting': ['hosting', 'server', 'cloud', 'domein', 'ssl'],
-      'domain': ['domein', 'domain', 'dns']
+      design: ['design', 'ui', 'ux', 'logo', 'branding', 'visueel', 'grafisch'],
+      consulting: ['advies', 'consulting', 'strategie', 'planning', 'optimalisatie'],
+      maintenance: ['onderhoud', 'maintenance', 'support', 'updates', 'beheer'],
+      hosting: ['hosting', 'server', 'cloud', 'domein', 'ssl'],
+      domain: ['domein', 'domain', 'dns'],
     };
 
     let bestMatch = 'web-development';
     let maxMatches = 0;
 
     for (const [category, terms] of Object.entries(categories)) {
-      const matches = keywords.filter(keyword => 
-        terms.some(term => keyword.includes(term) || term.includes(keyword))
+      const matches = keywords.filter(keyword => terms.some(term => keyword.includes(term) || term.includes(keyword)),
       ).length;
-      
+
       if (matches > maxMatches) {
         maxMatches = matches;
         bestMatch = category;
@@ -181,7 +179,7 @@ class QuoteGenerator {
 
   private extractRequirements(text: string): string[] {
     const requirements: string[] = [];
-    
+
     // Look for specific requirements in the text
     const patterns = [
       /responsive/i,
@@ -193,7 +191,7 @@ class QuoteGenerator {
       /betaling/i,
       /login/i,
       /admin/i,
-      /cms/i
+      /cms/i,
     ];
 
     patterns.forEach(pattern => {
@@ -208,16 +206,16 @@ class QuoteGenerator {
   private generateDescriptionFromTranscript(transcript: string): string {
     // Simulate AI processing of voice transcript
     const sentences = transcript.split(/[.!?]+/).filter(s => s.trim().length > 10);
-    return sentences.slice(0, 3).join('. ').trim() + '.';
+    return `${sentences.slice(0, 3).join('. ').trim()}.`;
   }
 
   private generateDescriptionFromTitle(title: string): string {
     const templates = {
-      'website': `Professionele website ontwikkeling voor ${title}`,
-      'app': `Moderne applicatie ontwikkeling: ${title}`,
-      'design': `Creatief design project: ${title}`,
-      'consulting': `Strategisch advies project: ${title}`,
-      'default': `Project: ${title}`
+      website: `Professionele website ontwikkeling voor ${title}`,
+      app: `Moderne applicatie ontwikkeling: ${title}`,
+      design: `Creatief design project: ${title}`,
+      consulting: `Strategisch advies project: ${title}`,
+      default: `Project: ${title}`,
     };
 
     const category = this.determineCategory([title.toLowerCase()]);
@@ -225,13 +223,13 @@ class QuoteGenerator {
   }
 
   private generateTitle(keywords: string[]): string {
-    if (keywords.length === 0) return 'Nieuw Project';
-    
+    if (keywords.length === 0) {return 'Nieuw Project';}
+
     const mainKeyword = keywords[0];
     const templates = [
       `${mainKeyword.charAt(0).toUpperCase() + mainKeyword.slice(1)} Project`,
       `${mainKeyword.charAt(0).toUpperCase() + mainKeyword.slice(1)} Ontwikkeling`,
-      `${mainKeyword.charAt(0).toUpperCase() + mainKeyword.slice(1)} Oplossing`
+      `${mainKeyword.charAt(0).toUpperCase() + mainKeyword.slice(1)} Oplossing`,
     ];
 
     return templates[Math.floor(Math.random() * templates.length)];
@@ -259,11 +257,11 @@ class QuoteGenerator {
     // Adjust based on category
     const multipliers = {
       'web-development': 1.0,
-      'design': 0.8,
-      'consulting': 0.5,
-      'maintenance': 0.3,
-      'hosting': 0.1,
-      'domain': 0.05
+      design: 0.8,
+      consulting: 0.5,
+      maintenance: 0.3,
+      hosting: 0.1,
+      domain: 0.05,
     };
 
     return Math.ceil(baseHours * (multipliers[category as keyof typeof multipliers] || 1.0));
@@ -272,11 +270,11 @@ class QuoteGenerator {
   private calculateConfidence(request: QuoteRequest): number {
     let confidence = 0.5; // Base confidence
 
-    if (request.title) confidence += 0.2;
-    if (request.description) confidence += 0.2;
-    if (request.audioTranscript) confidence += 0.15;
-    if (request.images?.length) confidence += 0.1;
-    if (request.customerInfo?.name) confidence += 0.05;
+    if (request.title) {confidence += 0.2;}
+    if (request.description) {confidence += 0.2;}
+    if (request.audioTranscript) {confidence += 0.15;}
+    if (request.images?.length) {confidence += 0.1;}
+    if (request.customerInfo?.name) {confidence += 0.05;}
 
     return Math.min(confidence, 1.0);
   }
@@ -302,7 +300,7 @@ class QuoteGenerator {
 
   private async generateQuoteItems(analysis: any): Promise<QuoteItem[]> {
     const items: QuoteItem[] = [];
-    const category = analysis.category;
+    const { category } = analysis;
     const hours = analysis.estimatedHours;
 
     // Main development item
@@ -313,7 +311,7 @@ class QuoteGenerator {
       unitPrice: this.baseRates[category as keyof typeof this.baseRates]?.hourly || 75,
       totalPrice: hours * (this.baseRates[category as keyof typeof this.baseRates]?.hourly || 75),
       category: 'development',
-      notes: analysis.requirements.length > 0 ? `Inclusief: ${analysis.requirements.join(', ')}` : undefined
+      notes: analysis.requirements.length > 0 ? `Inclusief: ${analysis.requirements.join(', ')}` : undefined,
     });
 
     // Add additional items based on requirements
@@ -324,7 +322,7 @@ class QuoteGenerator {
         quantity: 1,
         unitPrice: 200,
         totalPrice: 200,
-        category: 'design'
+        category: 'design',
       });
     }
 
@@ -335,7 +333,7 @@ class QuoteGenerator {
         quantity: 1,
         unitPrice: 150,
         totalPrice: 150,
-        category: 'marketing'
+        category: 'marketing',
       });
     }
 
@@ -346,7 +344,7 @@ class QuoteGenerator {
         quantity: 12,
         unitPrice: 25,
         totalPrice: 300,
-        category: 'hosting'
+        category: 'hosting',
       });
     }
 
@@ -356,11 +354,11 @@ class QuoteGenerator {
   private getCategoryDescription(category: string): string {
     const descriptions = {
       'web-development': 'Website ontwikkeling',
-      'design': 'Design en branding',
-      'consulting': 'Strategisch advies',
-      'maintenance': 'Onderhoud en support',
-      'hosting': 'Hosting en infrastructuur',
-      'domain': 'Domein registratie'
+      design: 'Design en branding',
+      consulting: 'Strategisch advies',
+      maintenance: 'Onderhoud en support',
+      hosting: 'Hosting en infrastructuur',
+      domain: 'Domein registratie',
     };
 
     return descriptions[category as keyof typeof descriptions] || 'Project ontwikkeling';
@@ -390,7 +388,7 @@ class QuoteGenerator {
       'Betaling binnen 14 dagen na factuur',
       'Wijzigingen worden apart gefactureerd',
       'Intellectueel eigendom blijft bij opdrachtgever na betaling',
-      'Algemene voorwaarden van toepassing'
+      'Algemene voorwaarden van toepassing',
     ];
   }
 }

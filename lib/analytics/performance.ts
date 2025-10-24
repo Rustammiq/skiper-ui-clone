@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { logger } from '../logger';
 
 export interface PerformanceMetrics {
@@ -17,11 +17,11 @@ export const usePerformanceMonitoring = (): PerformanceMetrics | null => {
     cls: 0,
     ttfb: 0,
     fcp: 0,
-    tti: 0
+    tti: 0,
   });
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     // Largest Contentful Paint
     const observer = new PerformanceObserver((list) => {
@@ -40,9 +40,9 @@ export const usePerformanceMonitoring = (): PerformanceMetrics | null => {
     const fidObserver = new PerformanceObserver((list) => {
       const entries = list.getEntries();
       entries.forEach((entry: any) => {
-        setMetrics(prev => ({ 
-          ...prev, 
-          fid: entry.processingStart - entry.startTime 
+        setMetrics(prev => ({
+          ...prev,
+          fid: entry.processingStart - entry.startTime,
         }));
       });
     });
@@ -90,9 +90,9 @@ export const usePerformanceMonitoring = (): PerformanceMetrics | null => {
     const navigationEntries = performance.getEntriesByType('navigation');
     if (navigationEntries.length > 0) {
       const navEntry = navigationEntries[0] as PerformanceNavigationTiming;
-      setMetrics(prev => ({ 
-        ...prev, 
-        ttfb: navEntry.responseStart - navEntry.requestStart 
+      setMetrics(prev => ({
+        ...prev,
+        ttfb: navEntry.responseStart - navEntry.requestStart,
       }));
     }
 
@@ -115,7 +115,7 @@ export const logPerformanceMetrics = (metrics: PerformanceMetrics) => {
       fid: `${metrics.fid.toFixed(0)}ms ${metrics.fid > 100 ? '❌' : '✅'}`,
       cls: `${metrics.cls.toFixed(3)} ${metrics.cls > 0.1 ? '❌' : '✅'}`,
       fcp: `${metrics.fcp.toFixed(0)}ms ${metrics.fcp > 1800 ? '❌' : '✅'}`,
-      ttfb: `${metrics.ttfb.toFixed(0)}ms ${metrics.ttfb > 800 ? '❌' : '✅'}`
+      ttfb: `${metrics.ttfb.toFixed(0)}ms ${metrics.ttfb > 800 ? '❌' : '✅'}`,
     });
   }
 };
@@ -127,7 +127,7 @@ export const checkPerformanceBudget = (metrics: PerformanceMetrics) => {
     fid: 100,
     cls: 0.1,
     fcp: 1800,
-    ttfb: 800
+    ttfb: 800,
   };
 
   const results = {
@@ -135,15 +135,15 @@ export const checkPerformanceBudget = (metrics: PerformanceMetrics) => {
     fid: metrics.fid <= budgets.fid,
     cls: metrics.cls <= budgets.cls,
     fcp: metrics.fcp <= budgets.fcp,
-    ttfb: metrics.ttfb <= budgets.ttfb
+    ttfb: metrics.ttfb <= budgets.ttfb,
   };
 
   const allPassed = Object.values(results).every(Boolean);
-  
+
   return {
     results,
     allPassed,
-    score: Object.values(results).filter(Boolean).length / Object.keys(results).length * 100
+    score: Object.values(results).filter(Boolean).length / Object.keys(results).length * 100,
   };
 };
 
@@ -156,14 +156,14 @@ export const useMemoryMonitoring = () => {
   } | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !(performance as any).memory) return;
+    if (typeof window === 'undefined' || !(performance as any).memory) {return;}
 
     const updateMemoryInfo = () => {
-      const memory = (performance as any).memory;
+      const { memory } = (performance as any);
       setMemoryInfo({
         usedJSHeapSize: memory.usedJSHeapSize,
         totalJSHeapSize: memory.totalJSHeapSize,
-        jsHeapSizeLimit: memory.jsHeapSizeLimit
+        jsHeapSizeLimit: memory.jsHeapSizeLimit,
       });
     };
 
@@ -186,16 +186,16 @@ export const useNetworkMonitoring = () => {
   } | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !(navigator as any).connection) return;
+    if (typeof window === 'undefined' || !(navigator as any).connection) {return;}
 
-    const connection = (navigator as any).connection;
-    
+    const { connection } = (navigator as any);
+
     const updateNetworkInfo = () => {
       setNetworkInfo({
         effectiveType: connection.effectiveType,
         downlink: connection.downlink,
         rtt: connection.rtt,
-        saveData: connection.saveData
+        saveData: connection.saveData,
       });
     };
 
@@ -216,12 +216,12 @@ export const usePerformanceMode = () => {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     // Detect low-end devices
-    const connection = (navigator as any).connection;
+    const { connection } = (navigator as any);
     const isSlowConnection = connection && (
-      connection.saveData || 
+      connection.saveData ||
       connection.effectiveType === 'slow-2g' ||
       connection.effectiveType === '2g'
     );
@@ -233,7 +233,7 @@ export const usePerformanceMode = () => {
     const isLowEndCPU = navigator.hardwareConcurrency <= 2;
 
     // Detect memory constraints
-    const isLowMemory = (performance as any).memory && 
+    const isLowMemory = (performance as any).memory &&
       (performance as any).memory.jsHeapSizeLimit < 1073741824; // 1GB
 
     setIsLowEnd(isSlowConnection || isLowEndCPU || isLowMemory);
@@ -246,15 +246,15 @@ export const usePerformanceMode = () => {
 // Performance tracking utility
 export const trackPerformance = (name: string, fn: () => void | Promise<void>) => {
   const start = performance.now();
-  
+
   const result = fn();
-  
+
   if (result instanceof Promise) {
     return result.finally(() => {
       const end = performance.now();
       const duration = end - start;
       logger.debug(`${name}: ${duration.toFixed(2)}ms`, 'performance');
-      
+
       // Send to analytics in production
       if (process.env.NODE_ENV === 'production') {
         // gtag('event', 'performance_metric', {
@@ -267,7 +267,7 @@ export const trackPerformance = (name: string, fn: () => void | Promise<void>) =
     const end = performance.now();
     const duration = end - start;
     logger.debug(`${name}: ${duration.toFixed(2)}ms`, 'performance');
-    
+
     // Send to analytics in production
     if (process.env.NODE_ENV === 'production') {
       // gtag('event', 'performance_metric', {
@@ -281,10 +281,10 @@ export const trackPerformance = (name: string, fn: () => void | Promise<void>) =
 // Debounce utility for performance
 export const debounce = <T extends (...args: any[]) => void>(
   func: T,
-  wait: number
+  wait: number,
 ): ((...args: Parameters<T>) => void) => {
   let timeout: NodeJS.Timeout;
-  
+
   return (...args: Parameters<T>) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => func(...args), wait);
@@ -294,10 +294,10 @@ export const debounce = <T extends (...args: any[]) => void>(
 // Throttle utility for performance
 export const throttle = <T extends (...args: any[]) => void>(
   func: T,
-  limit: number
+  limit: number,
 ): ((...args: Parameters<T>) => void) => {
   let inThrottle: boolean;
-  
+
   return (...args: Parameters<T>) => {
     if (!inThrottle) {
       func(...args);

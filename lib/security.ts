@@ -34,19 +34,19 @@ export enum Permission {
   INVOICE_UPDATE = 'invoice:update',
   INVOICE_DELETE = 'invoice:delete',
   INVOICE_SEND = 'invoice:send',
-  
+
   // Project permissions
   PROJECT_CREATE = 'project:create',
   PROJECT_READ = 'project:read',
   PROJECT_UPDATE = 'project:update',
   PROJECT_DELETE = 'project:delete',
-  
+
   // User management permissions
   USER_CREATE = 'user:create',
   USER_READ = 'user:read',
   USER_UPDATE = 'user:update',
   USER_DELETE = 'user:delete',
-  
+
   // Admin permissions
   ADMIN_ACCESS = 'admin:access',
   SYSTEM_SETTINGS = 'system:settings',
@@ -113,19 +113,19 @@ export class SecurityUtils {
       errors.push(`Password must be at least ${SECURITY_CONFIG.PASSWORD_MIN_LENGTH} characters long`);
     }
 
-    if (!/[A-Z]/.test(password)) {
+    if (!(/[A-Z]/).test(password)) {
       errors.push('Password must contain at least one uppercase letter');
     }
 
-    if (!/[a-z]/.test(password)) {
+    if (!(/[a-z]/).test(password)) {
       errors.push('Password must contain at least one lowercase letter');
     }
 
-    if (!/\d/.test(password)) {
+    if (!(/\d/).test(password)) {
       errors.push('Password must contain at least one number');
     }
 
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+    if (!(/[!@#$%^&*(),.?":{}|<>]/).test(password)) {
       errors.push('Password must contain at least one special character');
     }
 
@@ -143,11 +143,11 @@ export class SecurityUtils {
     let result = '';
     const array = new Uint8Array(length);
     crypto.getRandomValues(array);
-    
+
     for (let i = 0; i < length; i++) {
       result += chars[array[i] % chars.length];
     }
-    
+
     return result;
   }
 
@@ -177,7 +177,7 @@ export class SecurityUtils {
     // Check for rapid successive actions
     const now = Date.now();
     const recentActivities = activities.filter(
-      activity => now - new Date(activity.created_at).getTime() < 60000 // Last minute
+      activity => now - new Date(activity.created_at).getTime() < 60000, // Last minute
     );
 
     return recentActivities.length > 10; // More than 10 actions per minute
@@ -297,7 +297,7 @@ export class SessionManager {
    */
   public validateSession(sessionId: string): { valid: boolean; userId?: string } {
     const session = this.activeSessions.get(sessionId);
-    
+
     if (!session) {
       return { valid: false };
     }
@@ -322,9 +322,9 @@ export class SessionManager {
     const session = this.activeSessions.get(sessionId);
     if (session) {
       this.activeSessions.delete(sessionId);
-      logger.info('Session destroyed', 'session-manager', { 
-        sessionId, 
-        userId: session.userId 
+      logger.info('Session destroyed', 'session-manager', {
+        sessionId,
+        userId: session.userId,
       });
     }
   }
@@ -334,13 +334,13 @@ export class SessionManager {
    */
   public getUserSessions(userId: string): string[] {
     const sessions: string[] = [];
-    
+
     for (const [sessionId, session] of this.activeSessions.entries()) {
       if (session.userId === userId) {
         sessions.push(sessionId);
       }
     }
-    
+
     return sessions;
   }
 
@@ -423,8 +423,8 @@ export class RateLimiter {
    */
   public getRemainingAttempts(identifier: string): number {
     const attempt = this.attempts.get(identifier);
-    if (!attempt) return SECURITY_CONFIG.MAX_LOGIN_ATTEMPTS;
-    
+    if (!attempt) {return SECURITY_CONFIG.MAX_LOGIN_ATTEMPTS;}
+
     return Math.max(0, SECURITY_CONFIG.MAX_LOGIN_ATTEMPTS - attempt.count);
   }
 
@@ -452,10 +452,10 @@ export const sessionManager = SessionManager.getInstance();
 export const rateLimiter = RateLimiter.getInstance();
 
 // Utility functions
-export const getCurrentUser = async () => {
+export const getCurrentUser = async() => {
   const supabase = await createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
-  
+
   if (error || !user) {
     return null;
   }
@@ -463,7 +463,7 @@ export const getCurrentUser = async () => {
   return user;
 };
 
-export const getUserProfile = async (userId: string) => {
+export const getUserProfile = async(userId: string) => {
   const supabase = await createClient();
   const { data: profile, error } = await supabase
     .from('profiles')
@@ -479,9 +479,9 @@ export const getUserProfile = async (userId: string) => {
   return profile;
 };
 
-export const checkUserPermission = async (userId: string, permission: Permission): Promise<boolean> => {
+export const checkUserPermission = async(userId: string, permission: Permission): Promise<boolean> => {
   const profile = await getUserProfile(userId);
-  if (!profile) return false;
+  if (!profile) {return false;}
 
   const userRole = profile.role as UserRole;
   return SecurityUtils.hasPermission(userRole, permission);

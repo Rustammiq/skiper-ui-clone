@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "../../../../components/ui/card";
-import { Palette, Save } from "lucide-react";
-import { useTheme } from "../../../../contexts/ThemeContext";
-import { useSettingsForm } from "../hooks/useSettingsForm";
-import { LANGUAGE_OPTIONS, TIMEZONE_OPTIONS, THEME_OPTIONS } from "../utils/constants";
-import { AppearanceSettings } from "@/types/settings";
+import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Palette, Save } from 'lucide-react';
+import { useTheme } from '../../../../contexts/ThemeContext';
+import { useSettingsForm } from '../hooks/useSettingsForm';
+import { LANGUAGE_OPTIONS, THEME_OPTIONS, TIMEZONE_OPTIONS } from '../utils/constants';
+import { AppearanceSettings } from '@/types/settings';
 
 export default function AppearanceSection() {
   const { theme, setTheme } = useTheme();
@@ -23,7 +23,7 @@ export default function AppearanceSection() {
   useEffect(() => {
     setLocalSettings({
       ...appearanceSettings,
-      theme: theme,
+      theme,
     });
   }, [appearanceSettings, theme]);
 
@@ -58,7 +58,7 @@ export default function AppearanceSection() {
     });
   };
 
-  const handleSave = async () => {
+  const handleSave = async() => {
     const success = await saveAppearanceSettings(localSettings);
     if (success) {
       setHasChanges(false);
@@ -101,25 +101,25 @@ export default function AppearanceSection() {
           <div className="grid grid-cols-3 gap-4">
             {THEME_OPTIONS.map((themeOption) => {
               const isSelected = localSettings.theme === themeOption.value;
-              
+
               return (
                 <button
                   key={themeOption.value}
                   onClick={() => handleThemeChange(themeOption.value)}
                   className={`p-4 rounded-xl border-2 transition-all ${
-                    isSelected
-                      ? 'border-primary bg-primary/20'
-                      : 'border-white/20 bg-white/5 hover:bg-white/10'
+                    isSelected ?
+                      'border-primary bg-primary/20' :
+                      'border-white/20 bg-white/5 hover:bg-white/10'
                   }`}
                 >
                   <div className="flex flex-col items-center gap-2">
                     {/* Theme Icon */}
                     <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
-                      themeOption.value === 'light' 
-                        ? 'bg-white' 
-                        : themeOption.value === 'dark' 
-                        ? 'bg-card' 
-                        : 'bg-gradient-to-br from-white to-gray-900'
+                      themeOption.value === 'light' ?
+                        'bg-white' :
+                        themeOption.value === 'dark' ?
+                          'bg-card' :
+                          'bg-gradient-to-br from-white to-gray-900'
                     }`}>
                       {themeOption.value === 'light' && (
                         <div className="w-6 h-6 rounded-full bg-yellow-400" />
@@ -214,10 +214,10 @@ export default function AppearanceSection() {
             <div className="flex justify-between pt-2 border-t border-white/10">
               <span className="text-muted-foreground">Huidige tijd:</span>
               <span className="text-foreground">
-                {new Date().toLocaleTimeString('nl-NL', { 
+                {new Date().toLocaleTimeString('nl-NL', {
                   timeZone: localSettings.timezone,
                   hour: '2-digit',
-                  minute: '2-digit'
+                  minute: '2-digit',
                 })}
               </span>
             </div>

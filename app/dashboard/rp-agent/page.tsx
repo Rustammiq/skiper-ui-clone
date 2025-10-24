@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -10,7 +10,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Loader2, MessageSquare, Brain, Zap, CheckCircle, AlertCircle } from 'lucide-react';
+import { AlertCircle, Brain, CheckCircle, Loader2, MessageSquare, Zap } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface CustomerContext {
@@ -71,7 +71,7 @@ export default function RPAgentPage() {
     checkConfiguration();
   }, []);
 
-  const checkConfiguration = async () => {
+  const checkConfiguration = async() => {
     try {
       const response = await fetch('/api/ai/rp-agent');
       const data = await response.json();
@@ -82,7 +82,7 @@ export default function RPAgentPage() {
     }
   };
 
-  const generateResponse = async () => {
+  const generateResponse = async() => {
     if (!customerName || !customerEmail) {
       toast.error('Vul minimaal naam en email van de klant in');
       return;
@@ -123,18 +123,18 @@ export default function RPAgentPage() {
         toast.success('Response succesvol gegenereerd!');
       } else {
         console.error('API Error:', data.error);
-        toast.error('Fout bij het genereren van response: ' + (data.error || 'Onbekende fout'));
+        toast.error(`Fout bij het genereren van response: ${data.error || 'Onbekende fout'}`);
       }
     } catch (error) {
       console.error('Failed to generate response:', error);
       const errorMessage = error instanceof Error ? error.message : 'Onbekende fout opgetreden';
-      toast.error('Fout bij het genereren van response: ' + errorMessage);
+      toast.error(`Fout bij het genereren van response: ${errorMessage}`);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const analyzeMessage = async () => {
+  const analyzeMessage = async() => {
     if (!messageToAnalyze.trim()) {
       toast.error('Voer een bericht in om te analyseren');
       return;
@@ -165,7 +165,7 @@ export default function RPAgentPage() {
       }
     } catch (error) {
       console.error('Failed to analyze message:', error);
-      toast.error('Fout bij het analyseren van bericht: ' + (error as Error).message);
+      toast.error(`Fout bij het analyseren van bericht: ${(error as Error).message}`);
     } finally {
       setIsLoading(false);
     }
@@ -362,11 +362,11 @@ export default function RPAgentPage() {
                 </CardTitle>
                 <CardDescription>
                   Gegeneerd op {new Date(generatedResponse.generatedAt).toLocaleString('nl-NL')}
-                  <Badge 
-                    variant={generatedResponse.confidence > 0.5 ? "default" : "destructive"} 
+                  <Badge
+                    variant={generatedResponse.confidence > 0.5 ? 'default' : 'destructive'}
                     className="ml-2"
                   >
-                    {generatedResponse.confidence > 0.5 ? 'AI Generated' : 'Fallback Response'} 
+                    {generatedResponse.confidence > 0.5 ? 'AI Generated' : 'Fallback Response'}
                     ({(generatedResponse.confidence * 100).toFixed(0)}%)
                   </Badge>
                 </CardDescription>
@@ -472,24 +472,24 @@ export default function RPAgentPage() {
                     <Label className="text-sm font-medium">Sentiment</Label>
                     <Badge className={`mt-1 ${getSentimentColor(analysisResult.sentiment)}`}>
                       {analysisResult.sentiment === 'positive' ? 'Positief' :
-                       analysisResult.sentiment === 'negative' ? 'Negatief' : 'Neutraal'}
+                        analysisResult.sentiment === 'negative' ? 'Negatief' : 'Neutraal'}
                     </Badge>
                   </div>
                   <div>
                     <Label className="text-sm font-medium">Urgentie</Label>
                     <Badge className={`mt-1 ${getUrgencyColor(analysisResult.urgency)}`}>
                       {analysisResult.urgency === 'high' ? 'Hoog' :
-                       analysisResult.urgency === 'medium' ? 'Gemiddeld' : 'Laag'}
+                        analysisResult.urgency === 'medium' ? 'Gemiddeld' : 'Laag'}
                     </Badge>
                   </div>
                   <div>
                     <Label className="text-sm font-medium">Intentie</Label>
                     <Badge variant="outline" className="mt-1">
                       {analysisResult.intent === 'question' ? 'Vraag' :
-                       analysisResult.intent === 'complaint' ? 'Klacht' :
-                       analysisResult.intent === 'purchase' ? 'Aankoop' :
-                       analysisResult.intent === 'support' ? 'Support' :
-                       analysisResult.intent === 'feedback' ? 'Feedback' : 'Informeren'}
+                        analysisResult.intent === 'complaint' ? 'Klacht' :
+                          analysisResult.intent === 'purchase' ? 'Aankoop' :
+                            analysisResult.intent === 'support' ? 'Support' :
+                              analysisResult.intent === 'feedback' ? 'Feedback' : 'Informeren'}
                     </Badge>
                   </div>
                 </div>

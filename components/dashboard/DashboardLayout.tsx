@@ -5,27 +5,27 @@
 
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Menu, 
-  X, 
-  Home, 
-  FileText, 
-  Users, 
-  Settings, 
-  BarChart3, 
-  Calendar,
-  MessageSquare,
-  Zap,
-  ChevronRight,
+import {
+  BarChart3,
   Bell,
+  Calendar,
+  ChevronRight,
+  FileText,
+  Home,
+  Menu,
+  MessageSquare,
   Search,
-  User
+  Settings,
+  User,
+  Users,
+  X,
+  Zap,
 } from 'lucide-react';
 import { cardVariants } from '@/lib/theme';
 
@@ -104,14 +104,14 @@ const navigation: NavigationItem[] = [
 const generateBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
   const segments = pathname.split('/').filter(Boolean);
   const breadcrumbs: BreadcrumbItem[] = [
-    { name: 'Home', href: '/' }
+    { name: 'Home', href: '/' },
   ];
 
   let currentPath = '';
   segments.forEach((segment, index) => {
     currentPath += `/${segment}`;
     const isLast = index === segments.length - 1;
-    
+
     // Convert segment to readable name
     const name = segment
       .split('-')
@@ -146,7 +146,7 @@ const Sidebar: React.FC<{
   return (
     <div className={cn(
       'flex flex-col h-full bg-card border-r transition-all duration-300',
-      isCollapsed ? 'w-16' : 'w-64'
+      isCollapsed ? 'w-16' : 'w-64',
     )}>
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b">
@@ -194,7 +194,7 @@ const Sidebar: React.FC<{
               variant={isActive ? 'secondary' : 'ghost'}
               className={cn(
                 'w-full justify-start',
-                isCollapsed ? 'px-2' : 'px-3'
+                isCollapsed ? 'px-2' : 'px-3',
               )}
               onClick={() => router.push(item.href)}
             >
@@ -259,7 +259,7 @@ const TopBar: React.FC<{
   return (
     <div className="flex items-center justify-between p-4 bg-background border-b">
       <Breadcrumbs items={breadcrumbs} />
-      
+
       <div className="flex items-center space-x-4">
         {/* Search */}
         <div className="relative">
@@ -275,8 +275,8 @@ const TopBar: React.FC<{
         <Button variant="ghost" size="icon" className="relative">
           <Bell className="h-5 w-5" />
           {notifications > 0 && (
-            <Badge 
-              variant="destructive" 
+            <Badge
+              variant="destructive"
               className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
             >
               {notifications}
@@ -298,9 +298,9 @@ const TopBar: React.FC<{
   );
 };
 
-export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ 
-  children, 
-  user 
+export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
+  children,
+  user,
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -336,8 +336,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   return (
     <div className="flex h-screen bg-background">
       {/* Sidebar */}
-      <Sidebar 
-        isCollapsed={isCollapsed} 
+      <Sidebar
+        isCollapsed={isCollapsed}
         onToggle={toggleSidebar}
         user={user}
       />

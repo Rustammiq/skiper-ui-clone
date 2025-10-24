@@ -12,27 +12,27 @@ export async function POST(request: NextRequest) {
     switch (action) {
       case 'generate_quote':
         const quoteRequest = params;
-        
+
         if (!quoteRequest.title && !quoteRequest.audioTranscript && !quoteRequest.description) {
           return NextResponse.json(
             { error: 'At least one of: title, audioTranscript, or description is required' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
         const quote = await quoteGenerator.generateQuote(quoteRequest);
         return NextResponse.json({
           success: true,
-          data: quote
+          data: quote,
         });
 
       case 'analyze_audio':
         const { audioTranscript } = params;
-        
+
         if (!audioTranscript) {
           return NextResponse.json(
             { error: 'audioTranscript is required' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -42,21 +42,21 @@ export async function POST(request: NextRequest) {
           description: audioTranscript,
           requirements: ['responsive', 'mobiel'],
           category: 'web-development',
-          confidence: 0.8
+          confidence: 0.8,
         };
 
         return NextResponse.json({
           success: true,
-          data: analysis
+          data: analysis,
         });
 
       case 'analyze_images':
         const { images } = params;
-        
+
         if (!images || !Array.isArray(images)) {
           return NextResponse.json(
             { error: 'images array is required' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -64,30 +64,29 @@ export async function POST(request: NextRequest) {
         const imageAnalysis = {
           detectedElements: ['website', 'design', 'layout'],
           suggestedRequirements: ['responsive', 'modern-design'],
-          confidence: 0.7
+          confidence: 0.7,
         };
 
         return NextResponse.json({
           success: true,
-          data: imageAnalysis
+          data: imageAnalysis,
         });
 
       default:
         return NextResponse.json(
           { error: 'Invalid action. Supported actions: generate_quote, analyze_audio, analyze_images' },
-          { status: 400 }
+          { status: 400 },
         );
     }
-
   } catch (error) {
     logger.error('Quote generator API error', 'quote-generator-api', error);
 
     return NextResponse.json(
       {
         error: 'Internal server error',
-        message: error instanceof Error ? error.message : 'Unknown error'
+        message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -102,14 +101,14 @@ export async function GET() {
         'Image analysis for requirements',
         'AI-powered pricing calculation',
         'Automatic quote formatting',
-        'PDF generation ready'
+        'PDF generation ready',
       ],
       supportedInputs: [
         'Audio transcripts',
         'Images (base64 encoded)',
         'Text descriptions',
-        'Customer information'
-      ]
-    }
+        'Customer information',
+      ],
+    },
   });
 }

@@ -1,8 +1,9 @@
-"use client";
-import { useState, useEffect } from 'react';
-import { useTheme } from "../../../contexts/ThemeContext";
-import { BookOpen, Download, Plus, Search, FileText, Image, Video, Bot, Sparkles, FolderOpen, Tag, Eye, Brain, Zap, Star, AlertTriangle, CheckCircle, Clock, Filter, SortAsc, Grid, List } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useTheme } from '../../../contexts/ThemeContext';
+import { AlertTriangle, BookOpen, Bot, Brain, CheckCircle, Clock, Download, Eye, FileText, Filter, FolderOpen, Grid, Image, List, Plus, Search, SortAsc, Sparkles, Star, Tag, Video, Zap } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { toast } from 'sonner';
 
 export default function LibraryPage() {
@@ -30,8 +31,8 @@ export default function LibraryPage() {
         duplicateRisk: 0.15,
         optimizationSuggestions: ['Compress images', 'Minify CSS'],
         relatedFiles: ['LIB004', 'LIB007'],
-        aiGenerated: true
-      }
+        aiGenerated: true,
+      },
     },
     {
       id: 'LIB002',
@@ -47,8 +48,8 @@ export default function LibraryPage() {
         duplicateRisk: 0.05,
         optimizationSuggestions: ['Convert to SVG', 'Reduce file size'],
         relatedFiles: ['LIB005', 'LIB008'],
-        aiGenerated: false
-      }
+        aiGenerated: false,
+      },
     },
     {
       id: 'LIB003',
@@ -64,8 +65,8 @@ export default function LibraryPage() {
         duplicateRisk: 0.25,
         optimizationSuggestions: ['Compress video', 'Add subtitles'],
         relatedFiles: ['LIB006', 'LIB009'],
-        aiGenerated: true
-      }
+        aiGenerated: true,
+      },
     },
     {
       id: 'LIB004',
@@ -81,8 +82,8 @@ export default function LibraryPage() {
         duplicateRisk: 0.08,
         optimizationSuggestions: ['Update dependencies', 'Add TypeScript definitions'],
         relatedFiles: ['LIB001', 'LIB007'],
-        aiGenerated: true
-      }
+        aiGenerated: true,
+      },
     },
     {
       id: 'LIB005',
@@ -98,16 +99,16 @@ export default function LibraryPage() {
         duplicateRisk: 0.02,
         optimizationSuggestions: ['Add interactive elements', 'Update color codes'],
         relatedFiles: ['LIB002', 'LIB008'],
-        aiGenerated: false
-      }
-    }
+        aiGenerated: false,
+      },
+    },
   ];
 
   const categories = [
     { name: 'Templates', count: 12, icon: <FileText className="h-5 w-5" />, aiOptimized: true },
     { name: 'Images', count: 45, icon: <Image className="h-5 w-5" />, aiOptimized: false },
     { name: 'Videos', count: 8, icon: <Video className="h-5 w-5" />, aiOptimized: true },
-    { name: 'Documents', count: 23, icon: <BookOpen className="h-5 w-5" />, aiOptimized: false }
+    { name: 'Documents', count: 23, icon: <BookOpen className="h-5 w-5" />, aiOptimized: false },
   ];
 
   // AI-powered search suggestions
@@ -119,21 +120,20 @@ export default function LibraryPage() {
     'Find related files',
     'Show recent uploads',
     'Find large files',
-    'Show brand assets'
+    'Show brand assets',
   ];
 
   // Filter and sort items based on current settings
   const filteredItems = libraryItems
     .filter(item => {
-      const matchesSearch = !searchTerm || 
+      const matchesSearch = !searchTerm ||
         item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         item.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (aiMode && item.aiInsights?.suggestedTags?.some(tag => 
-          tag.toLowerCase().includes(searchTerm.toLowerCase())
+        (aiMode && item.aiInsights?.suggestedTags?.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()),
         ));
-      
+
       const matchesCategory = filterCategory === 'all' || item.category === filterCategory;
-      
+
       return matchesSearch && matchesCategory;
     })
     .sort((a, b) => {
@@ -154,8 +154,7 @@ export default function LibraryPage() {
   // Generate AI suggestions based on search term
   useEffect(() => {
     if (aiMode && searchTerm) {
-      const suggestions = aiSearchSuggestions.filter(suggestion =>
-        suggestion.toLowerCase().includes(searchTerm.toLowerCase())
+      const suggestions = aiSearchSuggestions.filter(suggestion => suggestion.toLowerCase().includes(searchTerm.toLowerCase()),
       );
       setAiSuggestions(suggestions.slice(0, 3));
     } else if (aiMode && !searchTerm) {
@@ -165,7 +164,7 @@ export default function LibraryPage() {
     }
   }, [searchTerm, aiMode]);
 
-  const handleAiAnalysis = async () => {
+  const handleAiAnalysis = async() => {
     setIsAnalyzing(true);
     // Simulate AI analysis
     await new Promise(resolve => setTimeout(resolve, 2000));
@@ -195,9 +194,9 @@ export default function LibraryPage() {
               whileTap={{ scale: 0.95 }}
               onClick={() => setAiMode(!aiMode)}
               className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium transition-all ${
-                aiMode 
-                  ? 'bg-primary text-primary-foreground' 
-                  : 'bg-accent text-muted-foreground hover:bg-accent/80'
+                aiMode ?
+                  'bg-primary text-primary-foreground' :
+                  'bg-accent text-muted-foreground hover:bg-accent/80'
               }`}
             >
               <Bot className="h-4 w-4" />
@@ -205,9 +204,9 @@ export default function LibraryPage() {
             </motion.button>
           </div>
           <p className="text-muted-foreground dark:text-muted-foreground">
-            {aiMode 
-              ? 'AI-powered file management and content analysis' 
-              : 'Beheer je bestanden en media assets'
+            {aiMode ?
+              'AI-powered file management and content analysis' :
+              'Beheer je bestanden en media assets'
             }
           </p>
         </div>
@@ -217,7 +216,7 @@ export default function LibraryPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
-              placeholder={aiMode ? "AI-powered search..." : "Zoek bestanden..."}
+              placeholder={aiMode ? 'AI-powered search...' : 'Zoek bestanden...'}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-border dark:border-border rounded-lg bg-white dark:bg-accent focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
@@ -238,7 +237,7 @@ export default function LibraryPage() {
               {isAnalyzing ? (
                 <motion.div
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                  transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                 >
                   <Brain className="h-4 w-4" />
                 </motion.div>
@@ -384,7 +383,7 @@ export default function LibraryPage() {
                 </div>
               </div>
             )}
-            
+
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-primary dark:bg-primary rounded-lg">
                 {category.icon}
@@ -422,7 +421,7 @@ export default function LibraryPage() {
             )}
           </div>
         </div>
-        
+
         {viewMode === 'grid' ? (
           <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item) => (
@@ -614,7 +613,7 @@ export default function LibraryPage() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                       <div className="flex items-center gap-2">
-                        <button 
+                        <button
                           className="text-primary dark:text-primary hover:text-primary dark:hover:text-primary"
                           aria-label="Download file"
                           title="Download file"
@@ -622,7 +621,7 @@ export default function LibraryPage() {
                           <Download className="h-4 w-4" />
                         </button>
                         {aiMode && item.aiInsights && (
-                          <button 
+                          <button
                             onClick={() => handleOptimizeFile(item.id)}
                             className="text-orange-400 hover:text-orange-400"
                             aria-label="Optimize file"

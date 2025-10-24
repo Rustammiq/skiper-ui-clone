@@ -21,7 +21,7 @@ class PerformanceMonitor {
   }
 
   private initializeObservers() {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     // Navigation timing
     const navObserver = new PerformanceObserver((list) => {
@@ -32,7 +32,7 @@ class PerformanceMonitor {
             name: 'page_load_time',
             value: navEntry.loadEventEnd - navEntry.loadEventStart,
             timestamp: Date.now(),
-            type: 'navigation'
+            type: 'navigation',
           });
         }
       }
@@ -49,7 +49,7 @@ class PerformanceMonitor {
             name: `resource_${entry.name.split('/').pop()}`,
             value: resourceEntry.responseEnd - resourceEntry.requestStart,
             timestamp: Date.now(),
-            type: 'resource'
+            type: 'resource',
           });
         }
       }
@@ -65,7 +65,7 @@ class PerformanceMonitor {
             name: entry.name,
             value: entry.startTime,
             timestamp: Date.now(),
-            type: 'paint'
+            type: 'paint',
           });
         }
       }
@@ -76,7 +76,7 @@ class PerformanceMonitor {
 
   private recordMetric(metric: PerformanceMetric) {
     this.metrics.push(metric);
-    
+
     // Keep only last 100 metrics
     if (this.metrics.length > 100) {
       this.metrics = this.metrics.slice(-100);
@@ -93,7 +93,7 @@ class PerformanceMonitor {
       name,
       value: duration,
       timestamp: Date.now(),
-      type: 'measure'
+      type: 'measure',
     });
 
     return duration;
@@ -109,7 +109,7 @@ class PerformanceMonitor {
       name,
       value: duration,
       timestamp: Date.now(),
-      type: 'measure'
+      type: 'measure',
     });
 
     return result;
@@ -125,8 +125,8 @@ class PerformanceMonitor {
 
   public getAverageMetric(name: string): number {
     const metrics = this.getMetricsByName(name);
-    if (metrics.length === 0) return 0;
-    
+    if (metrics.length === 0) {return 0;}
+
     const sum = metrics.reduce((acc, m) => acc + m.value, 0);
     return sum / metrics.length;
   }
@@ -141,20 +141,20 @@ class PerformanceMonitor {
       fcp: fcp?.value || 0,
       lcp: lcp?.value || 0,
       fid: fid?.value || 0,
-      cls: cls?.value || 0
+      cls: cls?.value || 0,
     };
   }
 
   public reportMetrics() {
     const coreWebVitals = this.getCoreWebVitals();
     const avgPageLoad = this.getAverageMetric('page_load_time');
-    
+
     // Only log in development
     if (process.env.NODE_ENV === 'development') {
       logger.info('📊 Performance Metrics:', 'PerformanceMonitor', {
         coreWebVitals,
         averagePageLoad: avgPageLoad,
-        totalMetrics: this.metrics.length
+        totalMetrics: this.metrics.length,
       });
     }
 
@@ -162,7 +162,7 @@ class PerformanceMonitor {
       coreWebVitals,
       averagePageLoad: avgPageLoad,
       totalMetrics: this.metrics.length,
-      allMetrics: this.metrics
+      allMetrics: this.metrics,
     };
   }
 
@@ -183,6 +183,6 @@ export function usePerformanceMonitor() {
     measureAsync: performanceMonitor.measureAsync.bind(performanceMonitor),
     getMetrics: performanceMonitor.getMetrics.bind(performanceMonitor),
     getCoreWebVitals: performanceMonitor.getCoreWebVitals.bind(performanceMonitor),
-    reportMetrics: performanceMonitor.reportMetrics.bind(performanceMonitor)
+    reportMetrics: performanceMonitor.reportMetrics.bind(performanceMonitor),
   };
 }

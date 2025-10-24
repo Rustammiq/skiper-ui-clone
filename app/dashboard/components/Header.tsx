@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Bell, User, Settings, LogOut } from 'lucide-react';
+import { Bell, LogOut, Settings, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -27,8 +27,8 @@ export default function Header() {
         <Button variant="ghost" size="icon" className="relative">
           <Bell className="h-5 w-5" />
           {notifications > 0 && (
-            <Badge 
-              variant="destructive" 
+            <Badge
+              variant="destructive"
               className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center text-xs"
             >
               {notifications}

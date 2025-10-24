@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { NextRequest, NextResponse } from 'next/server';
+import { supabase } from '@/lib/supabase';
 
 export async function GET(request: NextRequest) {
   try {
@@ -9,28 +9,28 @@ export async function GET(request: NextRequest) {
         *,
         customer:customers(*)
       `)
-      .order('created_at', { ascending: false })
+      .order('created_at', { ascending: false });
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    return NextResponse.json({ quotes })
+    return NextResponse.json({ quotes });
   } catch (error) {
-    return NextResponse.json({ error: 'Failed to fetch quotes' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to fetch quotes' }, { status: 500 });
   }
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { customer_id, title, description, amount, due_date, status } = body
+    const body = await request.json();
+    const { customer_id, title, description, amount, due_date, status } = body;
 
     // In a real app, you'd get the user ID from the session
-    const userId = 'temp-user-id' // This should come from authentication
+    const userId = 'temp-user-id'; // This should come from authentication
 
     // Generate quote number
-    const quoteNumber = `QUO-${Date.now()}`
+    const quoteNumber = `QUO-${Date.now()}`;
 
     const { data: quote, error } = await supabase
       .from('quotes')
@@ -42,20 +42,20 @@ export async function POST(request: NextRequest) {
         description,
         amount: parseFloat(amount),
         status: status || 'draft',
-        due_date
+        due_date,
       })
       .select(`
         *,
         customer:customers(*)
       `)
-      .single()
+      .single();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    return NextResponse.json({ quote }, { status: 201 })
+    return NextResponse.json({ quote }, { status: 201 });
   } catch (error) {
-    return NextResponse.json({ error: 'Failed to create quote' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to create quote' }, { status: 500 });
   }
 }

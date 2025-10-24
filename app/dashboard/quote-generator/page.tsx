@@ -1,42 +1,42 @@
-"use client"
+'use client';
 
-import { useState, useRef, useCallback, useEffect } from "react"
-import { motion } from "framer-motion"
-import { 
-  Mic, 
-  MicOff, 
-  Camera, 
-  Upload, 
-  FileText, 
-  Send, 
-  Download,
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
   Brain,
-  Zap,
+  Camera,
   CheckCircle,
-  XCircle,
-  Loader2,
-  Volume2,
-  Image as ImageIcon,
-  Type,
   DollarSign,
-  MessageCircle
-} from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Progress } from "@/components/ui/progress"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { toast } from "sonner"
-import { advancedPDFGenerator } from "@/lib/pdf/advanced-pdf-generator"
-import { speechRecognitionService } from "@/lib/speech/speech-recognition"
-import { quoteEmailService } from "@/lib/email/quote-email-service"
-import { whatsappService } from "@/lib/whatsapp/whatsapp-service"
-import { quoteTemplateService } from "@/lib/templates/quote-templates"
-import { customerDatabaseService } from "@/lib/database/customer-database"
+  Download,
+  FileText,
+  Image as ImageIcon,
+  Loader2,
+  MessageCircle,
+  Mic,
+  MicOff,
+  Send,
+  Type,
+  Upload,
+  Volume2,
+  XCircle,
+  Zap,
+} from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Progress } from '@/components/ui/progress';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { toast } from 'sonner';
+import { advancedPDFGenerator } from '@/lib/pdf/advanced-pdf-generator';
+import { speechRecognitionService } from '@/lib/speech/speech-recognition';
+import { quoteEmailService } from '@/lib/email/quote-email-service';
+import { whatsappService } from '@/lib/whatsapp/whatsapp-service';
+import { quoteTemplateService } from '@/lib/templates/quote-templates';
+import { customerDatabaseService } from '@/lib/database/customer-database';
 
 interface GeneratedQuote {
   id: string;
@@ -69,128 +69,128 @@ interface GeneratedQuote {
 }
 
 export default function QuoteGenerator() {
-  const [isRecording, setIsRecording] = useState(false)
-  const [isProcessing, setIsProcessing] = useState(false)
-  const [audioTranscript, setAudioTranscript] = useState("")
-  const [images, setImages] = useState<string[]>([])
-  const [title, setTitle] = useState("")
-  const [description, setDescription] = useState("")
+  const [isRecording, setIsRecording] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [audioTranscript, setAudioTranscript] = useState('');
+  const [images, setImages] = useState<string[]>([]);
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
   const [customerInfo, setCustomerInfo] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: ""
-  })
-  const [generatedQuote, setGeneratedQuote] = useState<GeneratedQuote | null>(null)
-  const [activeTab, setActiveTab] = useState("input")
-  const [recordingTime, setRecordingTime] = useState(0)
-  const [availableTemplates, setAvailableTemplates] = useState<any[]>([])
-  const [selectedTemplate, setSelectedTemplate] = useState<string>("")
-  const [customers, setCustomers] = useState<any[]>([])
-  const [selectedCustomer, setSelectedCustomer] = useState<string>("")
-  const [speechSupported, setSpeechSupported] = useState<boolean>(false)
-  
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const audioChunksRef = useRef<Blob[]>([])
-  const recordingIntervalRef = useRef<NodeJS.Timeout | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+  });
+  const [generatedQuote, setGeneratedQuote] = useState<GeneratedQuote | null>(null);
+  const [activeTab, setActiveTab] = useState('input');
+  const [recordingTime, setRecordingTime] = useState(0);
+  const [availableTemplates, setAvailableTemplates] = useState<any[]>([]);
+  const [selectedTemplate, setSelectedTemplate] = useState<string>('');
+  const [customers, setCustomers] = useState<any[]>([]);
+  const [selectedCustomer, setSelectedCustomer] = useState<string>('');
+  const [speechSupported, setSpeechSupported] = useState<boolean>(false);
+
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const recordingIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Check speech recognition support on component mount
   useEffect(() => {
-    setSpeechSupported(speechRecognitionService.isSpeechRecognitionSupported())
-  }, [])
+    setSpeechSupported(speechRecognitionService.isSpeechRecognitionSupported());
+  }, []);
 
-  const startRecording = async () => {
+  const startRecording = async() => {
     try {
       if (!speechRecognitionService.isSpeechRecognitionSupported()) {
-        toast.error("Spraakherkenning wordt niet ondersteund in deze browser. Gebruik de tekst invoer als alternatief.", {
+        toast.error('Spraakherkenning wordt niet ondersteund in deze browser. Gebruik de tekst invoer als alternatief.', {
           duration: 5000,
           action: {
-            label: "Tekst invoer",
+            label: 'Tekst invoer',
             onClick: () => {
               // Focus on the text input field
               const titleInput = document.querySelector('input[placeholder*="Project titel"]') as HTMLInputElement;
-              if (titleInput) titleInput.focus();
-            }
-          }
-        })
-        return
+              if (titleInput) {titleInput.focus();}
+            },
+          },
+        });
+        return;
       }
 
-      setIsRecording(true)
-      setRecordingTime(0)
+      setIsRecording(true);
+      setRecordingTime(0);
 
       // Start timer
       recordingIntervalRef.current = setInterval(() => {
-        setRecordingTime(prev => prev + 1)
-      }, 1000)
+        setRecordingTime(prev => prev + 1);
+      }, 1000);
 
-      const transcript = await speechRecognitionService.startListening()
-      setAudioTranscript(transcript)
-      toast.success("Spraakopname verwerkt")
+      const transcript = await speechRecognitionService.startListening();
+      setAudioTranscript(transcript);
+      toast.success('Spraakopname verwerkt');
     } catch (error) {
-      console.error('Error with speech recognition:', error)
-      toast.error("Fout bij spraakherkenning. Probeer de tekst invoer als alternatief.")
+      console.error('Error with speech recognition:', error);
+      toast.error('Fout bij spraakherkenning. Probeer de tekst invoer als alternatief.');
     } finally {
-      setIsRecording(false)
+      setIsRecording(false);
       if (recordingIntervalRef.current) {
-        clearInterval(recordingIntervalRef.current)
+        clearInterval(recordingIntervalRef.current);
       }
     }
-  }
+  };
 
   const stopRecording = () => {
     if (isRecording) {
-      speechRecognitionService.stopListening()
-      setIsRecording(false)
-      
-      if (recordingIntervalRef.current) {
-        clearInterval(recordingIntervalRef.current)
-      }
-      
-      toast.success("Opname gestopt")
-    }
-  }
+      speechRecognitionService.stopListening();
+      setIsRecording(false);
 
-  const processAudio = async (audioBlob: Blob) => {
-    setIsProcessing(true)
+      if (recordingIntervalRef.current) {
+        clearInterval(recordingIntervalRef.current);
+      }
+
+      toast.success('Opname gestopt');
+    }
+  };
+
+  const processAudio = async(audioBlob: Blob) => {
+    setIsProcessing(true);
     try {
       // In a real implementation, you would send the audio to a speech-to-text service
       // For now, we'll simulate the transcription
-      const simulatedTranscript = "Ik wil een website laten maken voor mijn bedrijf. Het moet responsive zijn, een contactformulier hebben, en geïntegreerd worden met mijn bestaande CRM systeem. Ook wil ik dat het SEO geoptimaliseerd is.";
-      
-      setAudioTranscript(simulatedTranscript)
-      toast.success("Spraakopname verwerkt")
+      const simulatedTranscript = 'Ik wil een website laten maken voor mijn bedrijf. Het moet responsive zijn, een contactformulier hebben, en geïntegreerd worden met mijn bestaande CRM systeem. Ook wil ik dat het SEO geoptimaliseerd is.';
+
+      setAudioTranscript(simulatedTranscript);
+      toast.success('Spraakopname verwerkt');
     } catch (error) {
-      console.error('Error processing audio:', error)
-      toast.error("Fout bij verwerken van spraakopname")
+      console.error('Error processing audio:', error);
+      toast.error('Fout bij verwerken van spraakopname');
     } finally {
-      setIsProcessing(false)
+      setIsProcessing(false);
     }
-  }
+  };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files
+    const { files } = event.target;
     if (files) {
       Array.from(files).forEach(file => {
-        const reader = new FileReader()
+        const reader = new FileReader();
         reader.onload = (e) => {
-          const result = e.target?.result as string
-          setImages(prev => [...prev, result])
-        }
-        reader.readAsDataURL(file)
-      })
-      toast.success(`${files.length} afbeelding(en) geüpload`)
+          const result = e.target?.result as string;
+          setImages(prev => [...prev, result]);
+        };
+        reader.readAsDataURL(file);
+      });
+      toast.success(`${files.length} afbeelding(en) geüpload`);
     }
-  }
+  };
 
-  const generateQuote = async () => {
+  const generateQuote = async() => {
     if (!title && !audioTranscript && !description) {
-      toast.error("Voer minimaal een titel, spraakopname of beschrijving in")
-      return
+      toast.error('Voer minimaal een titel, spraakopname of beschrijving in');
+      return;
     }
 
-    setIsProcessing(true)
+    setIsProcessing(true);
     try {
       const response = await fetch('/api/ai/quote-generator', {
         method: 'POST',
@@ -201,132 +201,132 @@ export default function QuoteGenerator() {
           description: description || undefined,
           audioTranscript: audioTranscript || undefined,
           images: images.length > 0 ? images : undefined,
-          customerInfo: customerInfo.name ? customerInfo : undefined
-        })
-      })
+          customerInfo: customerInfo.name ? customerInfo : undefined,
+        }),
+      });
 
-      const data = await response.json()
+      const data = await response.json();
       if (data.success) {
-        setGeneratedQuote(data.data)
-        setActiveTab("preview")
-        toast.success("Offerte gegenereerd!")
+        setGeneratedQuote(data.data);
+        setActiveTab('preview');
+        toast.success('Offerte gegenereerd!');
       } else {
-        toast.error(data.error || "Fout bij genereren van offerte")
+        toast.error(data.error || 'Fout bij genereren van offerte');
       }
     } catch (error) {
-      console.error('Error generating quote:', error)
-      toast.error("Fout bij genereren van offerte")
+      console.error('Error generating quote:', error);
+      toast.error('Fout bij genereren van offerte');
     } finally {
-      setIsProcessing(false)
+      setIsProcessing(false);
     }
-  }
+  };
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('nl-NL', {
       style: 'currency',
-      currency: 'EUR'
-    }).format(price)
-  }
+      currency: 'EUR',
+    }).format(price);
+  };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('nl-NL')
-  }
+    return new Date(dateString).toLocaleDateString('nl-NL');
+  };
 
-  const handleDownloadPDF = async () => {
-    if (!generatedQuote) return
-    
+  const handleDownloadPDF = async() => {
+    if (!generatedQuote) {return;}
+
     try {
-      await advancedPDFGenerator.downloadPDF(generatedQuote, `offerte-${generatedQuote.id}.pdf`)
-      toast.success("PDF gedownload!")
+      await advancedPDFGenerator.downloadPDF(generatedQuote, `offerte-${generatedQuote.id}.pdf`);
+      toast.success('PDF gedownload!');
     } catch (error) {
-      console.error('Error downloading PDF:', error)
-      toast.error("Fout bij downloaden van PDF")
+      console.error('Error downloading PDF:', error);
+      toast.error('Fout bij downloaden van PDF');
     }
-  }
+  };
 
-  const handleOpenPDF = async () => {
-    if (!generatedQuote) return
-    
+  const handleOpenPDF = async() => {
+    if (!generatedQuote) {return;}
+
     try {
-      await advancedPDFGenerator.openPDFInNewTab(generatedQuote)
-      toast.success("PDF geopend in nieuw tabblad")
+      await advancedPDFGenerator.openPDFInNewTab(generatedQuote);
+      toast.success('PDF geopend in nieuw tabblad');
     } catch (error) {
-      console.error('Error opening PDF:', error)
-      toast.error("Fout bij openen van PDF")
+      console.error('Error opening PDF:', error);
+      toast.error('Fout bij openen van PDF');
     }
-  }
+  };
 
-  const handleSendEmail = async () => {
-    if (!generatedQuote) return
-    
+  const handleSendEmail = async() => {
+    if (!generatedQuote) {return;}
+
     try {
-      const success = await quoteEmailService.sendQuoteEmail(generatedQuote)
+      const success = await quoteEmailService.sendQuoteEmail(generatedQuote);
       if (success) {
-        toast.success("Email verzonden!")
+        toast.success('Email verzonden!');
       } else {
-        toast.error("Fout bij verzenden van email")
+        toast.error('Fout bij verzenden van email');
       }
     } catch (error) {
-      console.error('Error sending email:', error)
-      toast.error("Fout bij verzenden van email")
+      console.error('Error sending email:', error);
+      toast.error('Fout bij verzenden van email');
     }
-  }
+  };
 
-  const handleSendWhatsApp = async () => {
-    if (!generatedQuote) return
-    
+  const handleSendWhatsApp = async() => {
+    if (!generatedQuote) {return;}
+
     try {
-      const success = await whatsappService.sendQuoteMessage(generatedQuote)
+      const success = await whatsappService.sendQuoteMessage(generatedQuote);
       if (success) {
-        toast.success("WhatsApp bericht verzonden!")
+        toast.success('WhatsApp bericht verzonden!');
       } else {
-        toast.error("Fout bij verzenden van WhatsApp")
+        toast.error('Fout bij verzenden van WhatsApp');
       }
     } catch (error) {
-      console.error('Error sending WhatsApp:', error)
-      toast.error("Fout bij verzenden van WhatsApp")
+      console.error('Error sending WhatsApp:', error);
+      toast.error('Fout bij verzenden van WhatsApp');
     }
-  }
+  };
 
   // Load templates and customers on component mount
   useEffect(() => {
-    const loadData = async () => {
+    const loadData = async() => {
       try {
-        const templates = quoteTemplateService.getTemplates()
-        const customers = await customerDatabaseService.getCustomers()
-        
-        setAvailableTemplates(templates)
-        setCustomers(customers)
+        const templates = quoteTemplateService.getTemplates();
+        const customers = await customerDatabaseService.getCustomers();
+
+        setAvailableTemplates(templates);
+        setCustomers(customers);
       } catch (error) {
-        console.error('Error loading data:', error)
+        console.error('Error loading data:', error);
       }
-    }
-    
-    loadData()
-  }, [])
+    };
+
+    loadData();
+  }, []);
 
   const handleTemplateChange = (templateId: string) => {
-    setSelectedTemplate(templateId)
+    setSelectedTemplate(templateId);
     if (generatedQuote && templateId) {
-      const updatedQuote = quoteTemplateService.applyTemplateToQuote(generatedQuote, templateId)
-      setGeneratedQuote(updatedQuote)
-      toast.success("Template toegepast!")
+      const updatedQuote = quoteTemplateService.applyTemplateToQuote(generatedQuote, templateId);
+      setGeneratedQuote(updatedQuote);
+      toast.success('Template toegepast!');
     }
-  }
+  };
 
   const handleCustomerChange = (customerId: string) => {
-    setSelectedCustomer(customerId)
-    const customer = customers.find(c => c.id === customerId)
+    setSelectedCustomer(customerId);
+    const customer = customers.find(c => c.id === customerId);
     if (customer) {
       setCustomerInfo({
         name: customer.name,
-        email: customer.email || "",
-        phone: customer.phone || "",
-        company: customer.company || ""
-      })
-      toast.success("Klant geselecteerd!")
+        email: customer.email || '',
+        phone: customer.phone || '',
+        company: customer.company || '',
+      });
+      toast.success('Klant geselecteerd!');
     }
-  }
+  };
 
   return (
     <div className="container mx-auto p-6">
@@ -364,12 +364,12 @@ export default function QuoteGenerator() {
                 {!speechSupported && (
                   <Alert className="border-orange-200 bg-orange-50">
                     <AlertDescription className="text-orange-800">
-                      <strong>Spraakherkenning niet beschikbaar:</strong> Je browser ondersteunt geen spraakherkenning. 
+                      <strong>Spraakherkenning niet beschikbaar:</strong> Je browser ondersteunt geen spraakherkenning.
                       Gebruik de tekst invoer hieronder als alternatief.
                     </AlertDescription>
                   </Alert>
                 )}
-                
+
                 <div className="flex items-center gap-4">
                   <Button
                     onClick={isRecording ? stopRecording : startRecording}
@@ -426,7 +426,7 @@ export default function QuoteGenerator() {
                   className="hidden"
                   aria-label="Upload afbeeldingen"
                 />
-                
+
                 <Button
                   onClick={() => fileInputRef.current?.click()}
                   variant="outline"
@@ -619,7 +619,7 @@ export default function QuoteGenerator() {
                       Offerte #{generatedQuote.id} • Gegenereerd op {formatDate(generatedQuote.generatedAt)}
                     </CardDescription>
                   </div>
-                  <Badge variant={generatedQuote.confidence > 0.7 ? "default" : "secondary"}>
+                  <Badge variant={generatedQuote.confidence > 0.7 ? 'default' : 'secondary'}>
                     AI Confidence: {(generatedQuote.confidence * 100).toFixed(0)}%
                   </Badge>
                 </div>
@@ -788,5 +788,5 @@ export default function QuoteGenerator() {
         </TabsContent>
       </Tabs>
     </div>
-  )
+  );
 }

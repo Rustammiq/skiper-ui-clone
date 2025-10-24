@@ -1,8 +1,8 @@
-'use client'
+'use client';
 
-import React, { useState, useEffect } from 'react'
-import { X, Plus, Save, Loader, Euro, FileText, User, Calendar } from 'lucide-react'
-import { useTheme } from '../../../contexts/ThemeContext'
+import React, { useEffect, useState } from 'react';
+import { Calendar, Euro, FileText, Loader, Plus, Save, User, X } from 'lucide-react';
+import { useTheme } from '../../../contexts/ThemeContext';
 
 interface InvoiceItem {
   name: string
@@ -20,14 +20,14 @@ interface InvoiceFormProps {
 }
 
 const Modal = ({ isOpen, onClose, children }: { isOpen: boolean; onClose: () => void; children: React.ReactNode }) => {
-  if (!isOpen) return null
-  
+  if (!isOpen) {return null;}
+
   return (
     <div className="fixed inset-0 bg-background/60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
       <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         {children}
-        <button 
-          onClick={onClose} 
+        <button
+          onClick={onClose}
           className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Sluiten"
         >
@@ -35,11 +35,11 @@ const Modal = ({ isOpen, onClose, children }: { isOpen: boolean; onClose: () => 
         </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: InvoiceFormProps) {
-  const { theme } = useTheme()
+  const { theme } = useTheme();
   const [formData, setFormData] = useState({
     customer_id: '',
     title: '',
@@ -50,16 +50,16 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
     vat_amount: 0,
     status: 'draft',
     due_date: '',
-    items: [] as InvoiceItem[]
-  })
-  const [isLoading, setIsLoading] = useState(false)
-  const [customers, setCustomers] = useState([])
+    items: [] as InvoiceItem[],
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [customers, setCustomers] = useState([]);
 
   useEffect(() => {
     if (isOpen) {
-      fetchCustomers()
+      fetchCustomers();
     }
-  }, [isOpen])
+  }, [isOpen]);
 
   useEffect(() => {
     if (invoice) {
@@ -73,8 +73,8 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
         vat_amount: invoice.vat_amount || 0,
         status: invoice.status || 'draft',
         due_date: invoice.due_date ? new Date(invoice.due_date).toISOString().split('T')[0] : '',
-        items: invoice.items ? (typeof invoice.items === 'string' ? JSON.parse(invoice.items) : invoice.items) : []
-      })
+        items: invoice.items ? (typeof invoice.items === 'string' ? JSON.parse(invoice.items) : invoice.items) : [],
+      });
     } else {
       // Reset for new invoice
       setFormData({
@@ -87,94 +87,94 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
         vat_amount: 0,
         status: 'draft',
         due_date: '',
-        items: []
-      })
+        items: [],
+      });
     }
-  }, [invoice, isOpen])
+  }, [invoice, isOpen]);
 
-  const fetchCustomers = async () => {
+  const fetchCustomers = async() => {
     try {
-      const response = await fetch('/api/customers')
+      const response = await fetch('/api/customers');
       if (response.ok) {
-        const data = await response.json()
-        setCustomers(data.customers || [])
+        const data = await response.json();
+        setCustomers(data.customers || []);
       }
     } catch (error) {
-      console.error('Error fetching customers:', error)
+      console.error('Error fetching customers:', error);
     }
-  }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
-  }
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
 
   const addItem = () => {
     setFormData(prev => ({
       ...prev,
-      items: [...prev.items, { name: '', description: '', quantity: 1, price: 0, total: 0 }]
-    }))
-  }
+      items: [...prev.items, { name: '', description: '', quantity: 1, price: 0, total: 0 }],
+    }));
+  };
 
   const updateItem = (index: number, field: keyof InvoiceItem, value: string | number) => {
     setFormData(prev => {
-      const newItems = [...prev.items]
-      newItems[index] = { ...newItems[index], [field]: value }
-      
+      const newItems = [...prev.items];
+      newItems[index] = { ...newItems[index], [field]: value };
+
       // Calculate total for this item
       if (field === 'quantity' || field === 'price') {
-        newItems[index].total = newItems[index].quantity * newItems[index].price
+        newItems[index].total = newItems[index].quantity * newItems[index].price;
       }
-      
+
       // Calculate amounts for entire invoice
-      const subtotal = newItems.reduce((sum, item) => sum + item.total, 0)
-      const vatAmount = subtotal * prev.vat_rate
-      const totalAmount = subtotal + vatAmount
-      
-      return { 
-        ...prev, 
-        items: newItems, 
+      const subtotal = newItems.reduce((sum, item) => sum + item.total, 0);
+      const vatAmount = subtotal * prev.vat_rate;
+      const totalAmount = subtotal + vatAmount;
+
+      return {
+        ...prev,
+        items: newItems,
         subtotal,
         vat_amount: vatAmount,
-        amount: totalAmount 
-      }
-    })
-  }
+        amount: totalAmount,
+      };
+    });
+  };
 
   const removeItem = (index: number) => {
     setFormData(prev => {
-      const newItems = prev.items.filter((_, i) => i !== index)
-      const subtotal = newItems.reduce((sum, item) => sum + item.total, 0)
-      const vatAmount = subtotal * prev.vat_rate
-      const totalAmount = subtotal + vatAmount
-      return { 
-        ...prev, 
-        items: newItems, 
+      const newItems = prev.items.filter((_, i) => i !== index);
+      const subtotal = newItems.reduce((sum, item) => sum + item.total, 0);
+      const vatAmount = subtotal * prev.vat_rate;
+      const totalAmount = subtotal + vatAmount;
+      return {
+        ...prev,
+        items: newItems,
         subtotal,
         vat_amount: vatAmount,
-        amount: totalAmount 
-      }
-    })
-  }
+        amount: totalAmount,
+      };
+    });
+  };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-    
+  const handleSubmit = async(e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
     try {
-      await onSave(formData)
-      onClose()
+      await onSave(formData);
+      onClose();
     } catch (error) {
-      console.error('Failed to save invoice:', error)
+      console.error('Failed to save invoice:', error);
       // You can add error state handling here
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
-  const cardClass = theme === 'dark' 
-    ? 'bg-card border-border text-foreground' 
-    : 'bg-white border-border text-black'
+  const cardClass = theme === 'dark' ?
+    'bg-card border-border text-foreground' :
+    'bg-white border-border text-black';
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
@@ -183,7 +183,7 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
           <FileText className="w-6 h-6" />
           {invoice ? 'Factuur Bewerken' : 'Nieuwe Factuur Aanmaken'}
         </h2>
-        
+
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Basic Information */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -195,9 +195,9 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                 value={formData.customer_id}
                 onChange={handleChange}
                 className={`w-full p-3 rounded-lg border ${
-                  theme === 'dark' 
-                    ? 'bg-card border-border text-foreground' 
-                    : 'bg-card border-border text-black'
+                  theme === 'dark' ?
+                    'bg-card border-border text-foreground' :
+                    'bg-card border-border text-black'
                 } focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
                 required
                 aria-label="Selecteer een klant"
@@ -210,7 +210,7 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                 ))}
               </select>
             </div>
-            
+
             <div>
               <label htmlFor="vat_rate" className="block text-sm font-medium mb-1">BTW Tarief (%)</label>
               <input
@@ -223,9 +223,9 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                 value={formData.vat_rate}
                 onChange={handleChange}
                 className={`w-full p-3 rounded-lg border ${
-                  theme === 'dark' 
-                    ? 'bg-card border-border text-foreground' 
-                    : 'bg-card border-border text-black'
+                  theme === 'dark' ?
+                    'bg-card border-border text-foreground' :
+                    'bg-card border-border text-black'
                 } focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
                 placeholder="0.21"
               />
@@ -241,9 +241,9 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
               value={formData.title}
               onChange={handleChange}
               className={`w-full p-3 rounded-lg border ${
-                theme === 'dark' 
-                  ? 'bg-card border-border text-foreground' 
-                  : 'bg-card border-border text-black'
+                theme === 'dark' ?
+                  'bg-card border-border text-foreground' :
+                  'bg-card border-border text-black'
               } focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
               required
               placeholder="Factuur voor website ontwikkeling"
@@ -259,9 +259,9 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
               onChange={handleChange}
               rows={3}
               className={`w-full p-3 rounded-lg border ${
-                theme === 'dark' 
-                  ? 'bg-card border-border text-foreground' 
-                  : 'bg-card border-border text-black'
+                theme === 'dark' ?
+                  'bg-card border-border text-foreground' :
+                  'bg-card border-border text-black'
               } focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
               placeholder="Beschrijving van de geleverde diensten..."
             />
@@ -276,9 +276,9 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                 value={formData.status}
                 onChange={handleChange}
                 className={`w-full p-3 rounded-lg border ${
-                  theme === 'dark' 
-                    ? 'bg-card border-border text-foreground' 
-                    : 'bg-card border-border text-black'
+                  theme === 'dark' ?
+                    'bg-card border-border text-foreground' :
+                    'bg-card border-border text-black'
                 } focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
                 aria-label="Status selecteren"
               >
@@ -288,7 +288,7 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                 <option value="overdue">Achterstallig</option>
               </select>
             </div>
-            
+
             <div>
               <label htmlFor="due_date" className="block text-sm font-medium mb-1">Vervaldatum</label>
               <input
@@ -298,13 +298,13 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                 value={formData.due_date}
                 onChange={handleChange}
                 className={`w-full p-3 rounded-lg border ${
-                  theme === 'dark' 
-                    ? 'bg-card border-border text-foreground' 
-                    : 'bg-card border-border text-black'
+                  theme === 'dark' ?
+                    'bg-card border-border text-foreground' :
+                    'bg-card border-border text-black'
                 } focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
               />
             </div>
-            
+
             <div>
               <label htmlFor="amount" className="block text-sm font-medium mb-1">Totaalbedrag</label>
               <div className="relative">
@@ -316,9 +316,9 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                   value={formData.amount}
                   readOnly
                   className={`w-full pl-10 pr-3 py-3 rounded-lg border ${
-                    theme === 'dark' 
-                      ? 'bg-card border-border text-foreground' 
-                      : 'bg-card border-border text-black'
+                    theme === 'dark' ?
+                      'bg-card border-border text-foreground' :
+                      'bg-card border-border text-black'
                   } focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
                 />
               </div>
@@ -356,14 +356,14 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                           value={item.name}
                           onChange={(e) => updateItem(index, 'name', e.target.value)}
                           className={`w-full p-2 rounded border ${
-                            theme === 'dark' 
-                              ? 'bg-card border-border text-foreground' 
-                              : 'bg-white border-border text-black'
+                            theme === 'dark' ?
+                              'bg-card border-border text-foreground' :
+                              'bg-white border-border text-black'
                           }`}
                           placeholder="Item naam"
                         />
                       </div>
-                      
+
                       <div>
                         <label htmlFor={`item-quantity-${index}`} className="block text-sm font-medium mb-1">Aantal</label>
                         <input
@@ -373,13 +373,13 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                           value={item.quantity}
                           onChange={(e) => updateItem(index, 'quantity', parseInt(e.target.value) || 0)}
                           className={`w-full p-2 rounded border ${
-                            theme === 'dark' 
-                              ? 'bg-card border-border text-foreground' 
-                              : 'bg-white border-border text-black'
+                            theme === 'dark' ?
+                              'bg-card border-border text-foreground' :
+                              'bg-white border-border text-black'
                           }`}
                         />
                       </div>
-                      
+
                       <div>
                         <label htmlFor={`item-price-${index}`} className="block text-sm font-medium mb-1">Prijs</label>
                         <input
@@ -389,13 +389,13 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                           value={item.price}
                           onChange={(e) => updateItem(index, 'price', parseFloat(e.target.value) || 0)}
                           className={`w-full p-2 rounded border ${
-                            theme === 'dark' 
-                              ? 'bg-card border-border text-foreground' 
-                              : 'bg-white border-border text-black'
+                            theme === 'dark' ?
+                              'bg-card border-border text-foreground' :
+                              'bg-white border-border text-black'
                           }`}
                         />
                       </div>
-                      
+
                       <div>
                         <label htmlFor={`item-total-${index}`} className="block text-sm font-medium mb-1">Totaal</label>
                         <div className="relative">
@@ -407,14 +407,14 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
                             value={item.total}
                             readOnly
                             className={`w-full pl-8 pr-2 py-2 rounded border ${
-                              theme === 'dark' 
-                                ? 'bg-card border-border text-foreground' 
-                                : 'bg-white border-border text-black'
+                              theme === 'dark' ?
+                                'bg-card border-border text-foreground' :
+                                'bg-white border-border text-black'
                             }`}
                           />
                         </div>
                       </div>
-                      
+
                       <div>
                         <button
                           type="button"
@@ -462,6 +462,6 @@ export default function InvoiceForm({ isOpen, onClose, invoice, onSave }: Invoic
         </form>
       </div>
     </Modal>
-  )
+  );
 }
 

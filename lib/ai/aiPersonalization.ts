@@ -1,6 +1,6 @@
 // lib/aiPersonalization.ts
 
-import { OnboardingData } from '../onboarding'
+import { OnboardingData } from '../onboarding';
 
 export interface PersonalizedTemplate {
   id: string
@@ -42,7 +42,7 @@ export function getPersonalizedTemplates(onboardingData: OnboardingData): Person
       industry: 'it',
       category: 'development',
       estimatedTime: '15 min',
-      complexity: 'intermediate'
+      complexity: 'intermediate',
     },
     {
       id: 'it-consulting',
@@ -51,7 +51,7 @@ export function getPersonalizedTemplates(onboardingData: OnboardingData): Person
       industry: 'it',
       category: 'consulting',
       estimatedTime: '10 min',
-      complexity: 'beginner'
+      complexity: 'beginner',
     },
     // Bouw Templates
     {
@@ -61,7 +61,7 @@ export function getPersonalizedTemplates(onboardingData: OnboardingData): Person
       industry: 'bouw',
       category: 'renovation',
       estimatedTime: '25 min',
-      complexity: 'advanced'
+      complexity: 'advanced',
     },
     {
       id: 'bouw-nieuwbouw',
@@ -70,7 +70,7 @@ export function getPersonalizedTemplates(onboardingData: OnboardingData): Person
       industry: 'bouw',
       category: 'construction',
       estimatedTime: '30 min',
-      complexity: 'advanced'
+      complexity: 'advanced',
     },
     // Consultancy Templates
     {
@@ -80,7 +80,7 @@ export function getPersonalizedTemplates(onboardingData: OnboardingData): Person
       industry: 'consultancy',
       category: 'strategy',
       estimatedTime: '20 min',
-      complexity: 'intermediate'
+      complexity: 'intermediate',
     },
     // E-commerce Templates
     {
@@ -90,21 +90,21 @@ export function getPersonalizedTemplates(onboardingData: OnboardingData): Person
       industry: 'ecommerce',
       category: 'development',
       estimatedTime: '35 min',
-      complexity: 'advanced'
-    }
-  ]
+      complexity: 'advanced',
+    },
+  ];
 
   // Filter templates based on industry and team size
   return allTemplates.filter(template => {
-    const industryMatch = template.industry === onboardingData.industry
-    const teamSizeMatch = onboardingData.teamSize === '1-5' ? 
-      template.complexity === 'beginner' : 
-      onboardingData.teamSize === '6-20' ? 
+    const industryMatch = template.industry === onboardingData.industry;
+    const teamSizeMatch = onboardingData.teamSize === '1-5' ?
+      template.complexity === 'beginner' :
+      onboardingData.teamSize === '6-20' ?
         ['beginner', 'intermediate'].includes(template.complexity) :
-        true // For larger teams, show all templates
-    
-    return industryMatch && teamSizeMatch
-  })
+        true; // For larger teams, show all templates
+
+    return industryMatch && teamSizeMatch;
+  });
 }
 
 export function getSuggestedWorkflows(onboardingData: OnboardingData): SuggestedWorkflow[] {
@@ -116,7 +116,7 @@ export function getSuggestedWorkflows(onboardingData: OnboardingData): Suggested
       triggers: ['Offerte goedgekeurd', 'Project voltooid'],
       actions: ['Factuur genereren', 'E-mail versturen', 'Boekhouding updaten'],
       estimatedSavings: '2-3 uur per week',
-      setupTime: '15 min'
+      setupTime: '15 min',
     },
     {
       id: 'follow-up-reminder',
@@ -125,7 +125,7 @@ export function getSuggestedWorkflows(onboardingData: OnboardingData): Suggested
       triggers: ['Offerte verstuurd', 'Geen reactie na 3 dagen'],
       actions: ['Herinnering e-mail', 'Telefoon reminder', 'Status update'],
       estimatedSavings: '1-2 uur per week',
-      setupTime: '10 min'
+      setupTime: '10 min',
     },
     {
       id: 'client-onboarding',
@@ -134,7 +134,7 @@ export function getSuggestedWorkflows(onboardingData: OnboardingData): Suggested
       triggers: ['Nieuwe klant toegevoegd', 'Eerste project gestart'],
       actions: ['Welkomst e-mail', 'Contract genereren', 'Project setup'],
       estimatedSavings: '3-4 uur per klant',
-      setupTime: '20 min'
+      setupTime: '20 min',
     },
     {
       id: 'project-status-updates',
@@ -143,28 +143,28 @@ export function getSuggestedWorkflows(onboardingData: OnboardingData): Suggested
       triggers: ['Project milestone bereikt', 'Wekelijkse update'],
       actions: ['Status rapport genereren', 'Klant notificatie', 'Dashboard update'],
       estimatedSavings: '1 uur per project',
-      setupTime: '12 min'
-    }
-  ]
+      setupTime: '12 min',
+    },
+  ];
 
   // Filter workflows based on automation level and usage goals
   return allWorkflows.filter(workflow => {
     const automationMatch = onboardingData.workflowPreferences.automationLevel === 'maximum' ||
-      (onboardingData.workflowPreferences.automationLevel === 'gemiddeld' && 
+      (onboardingData.workflowPreferences.automationLevel === 'gemiddeld' &&
        ['auto-invoice', 'follow-up-reminder'].includes(workflow.id)) ||
-      (onboardingData.workflowPreferences.automationLevel === 'minimaal' && 
-       workflow.id === 'follow-up-reminder')
-    
+      (onboardingData.workflowPreferences.automationLevel === 'minimaal' &&
+       workflow.id === 'follow-up-reminder');
+
     const usageMatch = onboardingData.usageGoals.some((goal: string) => {
-      if (goal === 'offertes' && workflow.id === 'follow-up-reminder') return true
-      if (goal === 'factureren' && workflow.id === 'auto-invoice') return true
-      if (goal === 'projectmanagement' && workflow.id === 'project-status-updates') return true
-      if (goal === 'klantbeheer' && workflow.id === 'client-onboarding') return true
-      return false
-    })
-    
-    return automationMatch && usageMatch
-  })
+      if (goal === 'offertes' && workflow.id === 'follow-up-reminder') {return true;}
+      if (goal === 'factureren' && workflow.id === 'auto-invoice') {return true;}
+      if (goal === 'projectmanagement' && workflow.id === 'project-status-updates') {return true;}
+      if (goal === 'klantbeheer' && workflow.id === 'client-onboarding') {return true;}
+      return false;
+    });
+
+    return automationMatch && usageMatch;
+  });
 }
 
 export function getRelevantIntegrations(onboardingData: OnboardingData): IntegrationSuggestion[] {
@@ -176,7 +176,7 @@ export function getRelevantIntegrations(onboardingData: OnboardingData): Integra
       category: 'email',
       popularity: 95,
       setupComplexity: 'easy',
-      benefits: ['E-mail campagnes', 'Automatisering', 'Analytics']
+      benefits: ['E-mail campagnes', 'Automatisering', 'Analytics'],
     },
     {
       id: 'exact-online',
@@ -185,7 +185,7 @@ export function getRelevantIntegrations(onboardingData: OnboardingData): Integra
       category: 'boekhouding',
       popularity: 85,
       setupComplexity: 'medium',
-      benefits: ['Automatische facturen', 'Debiteuren beheer', 'Rapportage']
+      benefits: ['Automatische facturen', 'Debiteuren beheer', 'Rapportage'],
     },
     {
       id: 'hubspot',
@@ -194,7 +194,7 @@ export function getRelevantIntegrations(onboardingData: OnboardingData): Integra
       category: 'crm',
       popularity: 90,
       setupComplexity: 'medium',
-      benefits: ['Lead management', 'Sales pipeline', 'Marketing automation']
+      benefits: ['Lead management', 'Sales pipeline', 'Marketing automation'],
     },
     {
       id: 'monday',
@@ -203,7 +203,7 @@ export function getRelevantIntegrations(onboardingData: OnboardingData): Integra
       category: 'projectmanagement',
       popularity: 80,
       setupComplexity: 'easy',
-      benefits: ['Project tracking', 'Team collaboration', 'Workflow automation']
+      benefits: ['Project tracking', 'Team collaboration', 'Workflow automation'],
     },
     {
       id: 'mollie',
@@ -212,7 +212,7 @@ export function getRelevantIntegrations(onboardingData: OnboardingData): Integra
       category: 'betalingen',
       popularity: 75,
       setupComplexity: 'easy',
-      benefits: ['Online betalingen', 'Factuur betalingen', 'Multi-currency']
+      benefits: ['Online betalingen', 'Factuur betalingen', 'Multi-currency'],
     },
     {
       id: 'google-calendar',
@@ -221,43 +221,43 @@ export function getRelevantIntegrations(onboardingData: OnboardingData): Integra
       category: 'calendar',
       popularity: 98,
       setupComplexity: 'easy',
-      benefits: ['Afspraken synchronisatie', 'Automatische reminders', 'Team planning']
-    }
-  ]
+      benefits: ['Afspraken synchronisatie', 'Automatische reminders', 'Team planning'],
+    },
+  ];
 
   // Filter integrations based on integration needs and industry
   return allIntegrations.filter(integration => {
-    const needsMatch = onboardingData.workflowPreferences.integrationNeeds.includes(integration.category)
-    const industryRelevance = onboardingData.industry === 'it' ? 
+    const needsMatch = onboardingData.workflowPreferences.integrationNeeds.includes(integration.category);
+    const industryRelevance = onboardingData.industry === 'it' ?
       ['email', 'crm', 'projectmanagement'].includes(integration.category) :
       onboardingData.industry === 'bouw' ?
         ['boekhouding', 'betalingen', 'calendar'].includes(integration.category) :
-        true // For other industries, show all relevant integrations
-    
-    return needsMatch && industryRelevance
-  }).sort((a, b) => b.popularity - a.popularity)
+        true; // For other industries, show all relevant integrations
+
+    return needsMatch && industryRelevance;
+  }).sort((a, b) => b.popularity - a.popularity);
 }
 
 export function generateContextualHelp(feature: string, onboardingData: OnboardingData): string {
   const helpTexts: Record<string, Record<string, string>> = {
-    'offertes': {
-      'it': `Voor ${onboardingData.companyName} in de IT sector raden we aan om te beginnen met onze software development templates. Deze zijn geoptimaliseerd voor ${onboardingData.teamSize} teams.`,
-      'bouw': `Als bouwbedrijf met ${onboardingData.teamSize} medewerkers kun je profiteren van onze gespecialiseerde renovatie en nieuwbouw templates.`,
-      'consultancy': `Voor consultancy werk hebben we strategische advies templates die perfect passen bij je ${onboardingData.workflowPreferences.automationLevel} automatisering niveau.`,
-      'default': `Gebaseerd op je ${onboardingData.industry} branche hebben we templates die passen bij je ${onboardingData.teamSize} team.`
+    offertes: {
+      it: `Voor ${onboardingData.companyName} in de IT sector raden we aan om te beginnen met onze software development templates. Deze zijn geoptimaliseerd voor ${onboardingData.teamSize} teams.`,
+      bouw: `Als bouwbedrijf met ${onboardingData.teamSize} medewerkers kun je profiteren van onze gespecialiseerde renovatie en nieuwbouw templates.`,
+      consultancy: `Voor consultancy werk hebben we strategische advies templates die perfect passen bij je ${onboardingData.workflowPreferences.automationLevel} automatisering niveau.`,
+      default: `Gebaseerd op je ${onboardingData.industry} branche hebben we templates die passen bij je ${onboardingData.teamSize} team.`,
     },
-    'factureren': {
-      'it': `IT projecten hebben vaak complexe facturatie. Met je ${onboardingData.workflowPreferences.automationLevel} automatisering kun je tijd besparen op herhalende facturen.`,
-      'bouw': `Bouwprojecten hebben specifieke facturatie behoeften. Onze templates ondersteunen progressie facturen en materiaal kosten.`,
-      'default': `Voor ${onboardingData.companyName} hebben we factuur workflows die passen bij je ${onboardingData.workflowPreferences.reportingFrequency} rapportage voorkeur.`
+    factureren: {
+      it: `IT projecten hebben vaak complexe facturatie. Met je ${onboardingData.workflowPreferences.automationLevel} automatisering kun je tijd besparen op herhalende facturen.`,
+      bouw: 'Bouwprojecten hebben specifieke facturatie behoeften. Onze templates ondersteunen progressie facturen en materiaal kosten.',
+      default: `Voor ${onboardingData.companyName} hebben we factuur workflows die passen bij je ${onboardingData.workflowPreferences.reportingFrequency} rapportage voorkeur.`,
     },
-    'dashboard': {
-      'default': `Welkom ${onboardingData.companyName}! Je dashboard is geoptimaliseerd voor ${onboardingData.industry} bedrijven. We tonen metrics die relevant zijn voor je ${onboardingData.teamSize} team.`
-    }
-  }
+    dashboard: {
+      default: `Welkom ${onboardingData.companyName}! Je dashboard is geoptimaliseerd voor ${onboardingData.industry} bedrijven. We tonen metrics die relevant zijn voor je ${onboardingData.teamSize} team.`,
+    },
+  };
 
-  const featureHelp = helpTexts[feature] || helpTexts['dashboard']
-  return featureHelp[onboardingData.industry] || featureHelp['default'] || ''
+  const featureHelp = helpTexts[feature] || helpTexts.dashboard;
+  return featureHelp[onboardingData.industry] || featureHelp.default || '';
 }
 
 export function getPersonalizedQuickActions(onboardingData: OnboardingData): Array<{
@@ -273,53 +273,53 @@ export function getPersonalizedQuickActions(onboardingData: OnboardingData): Arr
       label: 'Nieuwe Offerte',
       description: 'Maak een nieuwe offerte aan',
       href: '/dashboard/offertes/new',
-      icon: 'FileText'
+      icon: 'FileText',
     },
     {
       id: 'create-invoice',
       label: 'Nieuwe Factuur',
       description: 'Genereer een nieuwe factuur',
       href: '/dashboard/facturatie/new',
-      icon: 'Receipt'
+      icon: 'Receipt',
     },
     {
       id: 'add-client',
       label: 'Nieuwe Klant',
       description: 'Voeg een nieuwe klant toe',
       href: '/dashboard/klanten/new',
-      icon: 'UserPlus'
+      icon: 'UserPlus',
     },
     {
       id: 'create-project',
       label: 'Nieuw Project',
       description: 'Start een nieuw project',
       href: '/dashboard/projects/new',
-      icon: 'FolderPlus'
+      icon: 'FolderPlus',
     },
     {
       id: 'ai-generate',
       label: 'AI Offerte Generator',
       description: 'Laat AI een offerte genereren',
       href: '/dashboard/ai/offerte',
-      icon: 'Zap'
+      icon: 'Zap',
     },
     {
       id: 'reports',
       label: 'Rapportages',
       description: 'Bekijk je bedrijfsrapportages',
       href: '/dashboard/rapportages',
-      icon: 'BarChart'
-    }
-  ]
+      icon: 'BarChart',
+    },
+  ];
 
   // Filter actions based on usage goals
   return allActions.filter(action => {
-    if (action.id === 'create-offer' && onboardingData.usageGoals.includes('offertes')) return true
-    if (action.id === 'create-invoice' && onboardingData.usageGoals.includes('factureren')) return true
-    if (action.id === 'add-client' && onboardingData.usageGoals.includes('crm')) return true
-    if (action.id === 'create-project' && onboardingData.usageGoals.includes('projectmanagement')) return true
-    if (action.id === 'ai-generate' && onboardingData.aiFeatureInterests.includes('ai-offerte-generator')) return true
-    if (action.id === 'reports' && onboardingData.usageGoals.includes('rapportage')) return true
-    return false
-  }).slice(0, 4) // Limit to 4 actions
+    if (action.id === 'create-offer' && onboardingData.usageGoals.includes('offertes')) {return true;}
+    if (action.id === 'create-invoice' && onboardingData.usageGoals.includes('factureren')) {return true;}
+    if (action.id === 'add-client' && onboardingData.usageGoals.includes('crm')) {return true;}
+    if (action.id === 'create-project' && onboardingData.usageGoals.includes('projectmanagement')) {return true;}
+    if (action.id === 'ai-generate' && onboardingData.aiFeatureInterests.includes('ai-offerte-generator')) {return true;}
+    if (action.id === 'reports' && onboardingData.usageGoals.includes('rapportage')) {return true;}
+    return false;
+  }).slice(0, 4); // Limit to 4 actions
 }

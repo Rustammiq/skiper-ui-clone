@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "../../../../components/ui/card";
-import { Brain, Zap, Edit, Save } from "lucide-react";
-import { useAIPersonalization } from "../../../../contexts/AIPersonalizationContext";
-import { useSettingsForm } from "../hooks/useSettingsForm";
-import { AIPersonalizationSettings } from "@/types/settings";
+import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Brain, Edit, Save, Zap } from 'lucide-react';
+import { useAIPersonalization } from '../../../../contexts/AIPersonalizationContext';
+import { useSettingsForm } from '../hooks/useSettingsForm';
+import { AIPersonalizationSettings } from '@/types/settings';
 
 export default function AIPersonalizationSection() {
   const { onboardingData } = useAIPersonalization();
@@ -32,7 +32,7 @@ export default function AIPersonalizationSection() {
     });
   };
 
-  const handleSave = async () => {
+  const handleSave = async() => {
     const success = await saveAISettings(localSettings);
     if (success) {
       setHasChanges(false);

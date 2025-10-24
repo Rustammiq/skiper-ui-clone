@@ -52,12 +52,11 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true });
-
   } catch (error) {
     logger.error('GitHub webhook error', 'github-webhook', error);
     return NextResponse.json(
       { error: 'Internal server error' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -126,8 +125,9 @@ async function handlePROpened(context: PRContext) {
       const description = await prAgent.describePR(context);
 
       // Update PR with generated description
-      if (prAgent['octokit']) {
-        await prAgent['octokit'].pulls.update({
+      const octokit = prAgent.getOctokit();
+      if (octokit) {
+        await octokit.pulls.update({
           owner: context.owner,
           repo: context.repo,
           pull_number: context.pull_number,
@@ -144,7 +144,6 @@ async function handlePROpened(context: PRContext) {
 
     const review = await prAgent.generateReview(context);
     await prAgent.postReview(context, review);
-
   } catch (error) {
     logger.error('Failed to handle PR opened event', 'github-webhook', error);
   }
@@ -166,8 +165,9 @@ async function handlePRUpdated(context: PRContext) {
       });
 
       // Post a comment about quality concerns
-      if (prAgent['octokit']) {
-        await prAgent['octokit'].issues.createComment({
+      const octokit = prAgent.getOctokit();
+      if (octokit) {
+        await octokit.issues.createComment({
           owner: context.owner,
           repo: context.repo,
           issue_number: context.pull_number,
@@ -181,7 +181,6 @@ Bekijk de volledige analyse voor meer details.`,
         });
       }
     }
-
   } catch (error) {
     logger.error('Failed to handle PR updated event', 'github-webhook', error);
   }
@@ -195,7 +194,6 @@ async function handlePRClosed(context: PRContext) {
       repo: `${context.owner}/${context.repo}`,
       merged: context.head?.sha === context.base?.sha, // This is a simplification
     });
-
   } catch (error) {
     logger.error('Failed to handle PR closed event', 'github-webhook', error);
   }
@@ -238,6 +236,8 @@ async function handleIssueCommentEvent(payload: any) {
         pull_number: issue.number,
         title: issue.title,
         user: issue.user,
+        head: issue.head?.ref || 'main',
+        base: issue.base?.ref || 'main',
       };
 
       try {
@@ -247,8 +247,9 @@ async function handleIssueCommentEvent(payload: any) {
         } else if (commentBody.includes('/analyze')) {
           const analysis = await prAgent.analyzePR(context);
 
-          if (prAgent['octokit']) {
-            await prAgent['octokit'].issues.createComment({
+          const octokit = prAgent.getOctokit();
+          if (octokit) {
+            await octokit.issues.createComment({
               owner: context.owner,
               repo: context.repo,
               issue_number: context.pull_number,

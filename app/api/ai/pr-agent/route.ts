@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
     if (!prAgent.isConfigured()) {
       return NextResponse.json(
         { error: 'PR Agent is not configured. Please check your GitHub token and AI API key.' },
-        { status: 503 }
+        { status: 503 },
       );
     }
 
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
         if (!owner || !repo || !pull_number) {
           return NextResponse.json(
             { error: 'Missing required fields: owner, repo, pull_number' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
           success: true,
-          data: analysis
+          data: analysis,
         });
 
       case 'generate_review':
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
         if (!reviewContext.owner || !reviewContext.repo || !reviewContext.pull_number) {
           return NextResponse.json(
             { error: 'Missing required fields: owner, repo, pull_number' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
           success: true,
-          data: review
+          data: review,
         });
 
       case 'post_review':
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
         if (!postContext || !postReview) {
           return NextResponse.json(
             { error: 'Missing required fields: context and review' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
           success: true,
-          message: 'Review posted to GitHub successfully'
+          message: 'Review posted to GitHub successfully',
         });
 
       case 'describe_pr':
@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
         if (!describeContext.owner || !describeContext.repo || !describeContext.pull_number) {
           return NextResponse.json(
             { error: 'Missing required fields: owner, repo, pull_number' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
           success: true,
-          data: { description }
+          data: { description },
         });
 
       case 'get_pr_data':
@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
         if (!dataContext.owner || !dataContext.repo || !dataContext.pull_number) {
           return NextResponse.json(
             { error: 'Missing required fields: owner, repo, pull_number' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -101,27 +101,26 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
           success: true,
-          data: prData
+          data: prData,
         });
 
       default:
         return NextResponse.json(
           {
-            error: 'Invalid action. Supported actions: analyze_pr, generate_review, post_review, describe_pr, get_pr_data'
+            error: 'Invalid action. Supported actions: analyze_pr, generate_review, post_review, describe_pr, get_pr_data',
           },
-          { status: 400 }
+          { status: 400 },
         );
     }
-
   } catch (error) {
     logger.error('PR Agent API error', 'pr-agent-api', error);
 
     return NextResponse.json(
       {
         error: 'Internal server error',
-        message: error instanceof Error ? error.message : 'Unknown error'
+        message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -134,15 +133,15 @@ export async function GET() {
       data: {
         configured: prAgent.isConfigured(),
         capabilities: prAgent.getCapabilities(),
-        description: 'PR Agent voor AI-powered code reviews - automatische PR analyse en reviews'
-      }
+        description: 'PR Agent voor AI-powered code reviews - automatische PR analyse en reviews',
+      },
     });
   } catch (error) {
     logger.error('PR Agent GET error', 'pr-agent-api', error);
 
     return NextResponse.json(
       { error: 'Internal server error' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

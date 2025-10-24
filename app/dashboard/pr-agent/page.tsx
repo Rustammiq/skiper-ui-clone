@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -10,7 +10,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Loader2, GitPullRequest, Brain, Zap, CheckCircle, AlertCircle, Eye, MessageSquare, Settings, BarChart3, TrendingUp, Clock } from 'lucide-react';
+import { AlertCircle, BarChart3, Brain, CheckCircle, Clock, Eye, GitPullRequest, Loader2, MessageSquare, Settings, TrendingUp, Zap } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface PRContext {
@@ -74,7 +74,7 @@ export default function PRAgentPage() {
     checkConfiguration();
   }, []);
 
-  const checkConfiguration = async () => {
+  const checkConfiguration = async() => {
     try {
       const response = await fetch('/api/ai/pr-agent');
       const data = await response.json();
@@ -85,7 +85,7 @@ export default function PRAgentPage() {
     }
   };
 
-  const analyzePR = async () => {
+  const analyzePR = async() => {
     if (!repoOwner || !repoName || !prNumber) {
       toast.error('Vul alle velden in: eigenaar, repository en PR nummer');
       return;
@@ -119,13 +119,13 @@ export default function PRAgentPage() {
       }
     } catch (error) {
       console.error('Failed to analyze PR:', error);
-      toast.error('Fout bij het analyseren van PR: ' + (error as Error).message);
+      toast.error(`Fout bij het analyseren van PR: ${(error as Error).message}`);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const generateReview = async () => {
+  const generateReview = async() => {
     if (!reviewContext) {
       toast.error('Analyseer eerst een PR voordat je een review genereert');
       return;
@@ -156,13 +156,13 @@ export default function PRAgentPage() {
       }
     } catch (error) {
       console.error('Failed to generate review:', error);
-      toast.error('Fout bij het genereren van review: ' + (error as Error).message);
+      toast.error(`Fout bij het genereren van review: ${(error as Error).message}`);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const postReviewToGitHub = async () => {
+  const postReviewToGitHub = async() => {
     if (!reviewContext || !generatedReview) {
       toast.error('Genereer eerst een review voordat je deze post');
       return;
@@ -193,13 +193,13 @@ export default function PRAgentPage() {
       }
     } catch (error) {
       console.error('Failed to post review:', error);
-      toast.error('Fout bij het posten van review: ' + (error as Error).message);
+      toast.error(`Fout bij het posten van review: ${(error as Error).message}`);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const generateDescription = async () => {
+  const generateDescription = async() => {
     if (!repoOwner || !repoName || !prNumber) {
       toast.error('Vul alle velden in: eigenaar, repository en PR nummer');
       return;
@@ -233,15 +233,15 @@ export default function PRAgentPage() {
       }
     } catch (error) {
       console.error('Failed to generate description:', error);
-      toast.error('Fout bij het genereren van beschrijving: ' + (error as Error).message);
+      toast.error(`Fout bij het genereren van beschrijving: ${(error as Error).message}`);
     } finally {
       setIsLoading(false);
     }
   };
 
   const getSentimentColor = (score: number) => {
-    if (score >= 80) return 'bg-green-100 text-green-800';
-    if (score >= 60) return 'bg-yellow-100 text-yellow-800';
+    if (score >= 80) {return 'bg-green-100 text-green-800';}
+    if (score >= 60) {return 'bg-yellow-100 text-yellow-800';}
     return 'bg-red-100 text-red-800';
   };
 
@@ -507,7 +507,7 @@ export default function PRAgentPage() {
                     </Badge>
                     <Badge variant={generatedReview.review_type === 'approve' ? 'default' : 'secondary'} className="ml-2">
                       {generatedReview.review_type === 'approve' ? 'Goedkeuren' :
-                       generatedReview.review_type === 'request_changes' ? 'Wijzigingen Vereist' : 'Commentaar'}
+                        generatedReview.review_type === 'request_changes' ? 'Wijzigingen Vereist' : 'Commentaar'}
                     </Badge>
                   </CardDescription>
                 </CardHeader>

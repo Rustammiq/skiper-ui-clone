@@ -1,9 +1,10 @@
-"use client";
-import { memo, useState, useCallback, useMemo } from 'react';
+'use client';
+
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useTheme } from '../../../contexts/ThemeContext';
-import { ChevronUp, ChevronDown, MoreHorizontal, CheckSquare, Square } from 'lucide-react';
+import { CheckSquare, ChevronDown, ChevronUp, MoreHorizontal, Square } from 'lucide-react';
 import StatusBadge from './StatusBadge';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface Column {
   key: string;
@@ -39,14 +40,14 @@ function DataTable({
   bulkActions = [],
   selectable = false,
   loading = false,
-  emptyMessage = "Geen data beschikbaar",
-  className = ""
+  emptyMessage = 'Geen data beschikbaar',
+  className = '',
 }: DataTableProps) {
   const { theme } = useTheme();
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
   const [sortColumn, setSortColumn] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
-  
+
   const isDark = theme === 'dark';
 
   const handleSort = useCallback((column: string) => {
@@ -81,32 +82,32 @@ function DataTable({
 
   const renderCell = useMemo(() => {
     const renderCellFunction = (column: Column, row: any, value: any) => {
-    if (column.render) {
-      return column.render(value, row);
-    }
-    
-    // Check if column.key exists before using it
-    if (!column.key) {
+      if (column.render) {
+        return column.render(value, row);
+      }
+
+      // Check if column.key exists before using it
+      if (!column.key) {
+        return value;
+      }
+
+      // Special handling for common data types
+      if (column.key.includes('status')) {
+        return <StatusBadge status={value} size="sm" />;
+      }
+
+      if (column.key.includes('date') || column.key.includes('Date')) {
+        return new Date(value).toLocaleDateString('nl-NL');
+      }
+
+      if (column.key.includes('amount') || column.key.includes('price') || column.key.includes('value')) {
+        return new Intl.NumberFormat('nl-NL', {
+          style: 'currency',
+          currency: 'EUR',
+        }).format(value);
+      }
+
       return value;
-    }
-    
-    // Special handling for common data types
-    if (column.key.includes('status')) {
-      return <StatusBadge status={value} size="sm" />;
-    }
-    
-    if (column.key.includes('date') || column.key.includes('Date')) {
-      return new Date(value).toLocaleDateString('nl-NL');
-    }
-    
-    if (column.key.includes('amount') || column.key.includes('price') || column.key.includes('value')) {
-      return new Intl.NumberFormat('nl-NL', {
-        style: 'currency',
-        currency: 'EUR'
-      }).format(value);
-    }
-    
-    return value;
     };
     return renderCellFunction;
   }, []);
@@ -124,17 +125,17 @@ function DataTable({
 
   if (data.length === 0) {
     return (
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         className={`rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
-          isDark 
-            ? 'bg-white/10 border-white/20' 
-            : 'bg-card/90 border-border/60 shadow-lg'
+          isDark ?
+            'bg-white/10 border-white/20' :
+            'bg-card/90 border-border/60 shadow-lg'
         }`}
       >
         <div className="p-12 text-center">
-          <motion.p 
+          <motion.p
             initial={{ y: 20 }}
             animate={{ y: 0 }}
             transition={{ delay: 0.2 }}
@@ -150,27 +151,27 @@ function DataTable({
   }
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       className={`rounded-2xl border backdrop-blur-xl transition-all duration-300 ${className} ${
-        isDark 
-          ? 'bg-white/10 border-white/20 hover:bg-white/15' 
-          : 'bg-card/90 border-border/60 hover:bg-card/90 shadow-lg'
+        isDark ?
+          'bg-white/10 border-white/20 hover:bg-white/15' :
+          'bg-card/90 border-border/60 hover:bg-card/90 shadow-lg'
       }`}
     >
       {/* Bulk Actions */}
       <AnimatePresence>
         {selectable && selectedRows.size > 0 && bulkActions.length > 0 && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             className={`px-6 py-4 border-b backdrop-blur-xl transition-all duration-300 ${
-              isDark 
-                ? 'border-white/20 bg-white/5' 
-                : 'border-border/60 bg-card/50'
+              isDark ?
+                'border-white/20 bg-white/5' :
+                'border-border/60 bg-card/50'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -185,9 +186,9 @@ function DataTable({
                     key={index}
                     onClick={() => handleBulkAction(action.action)}
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-all duration-300 modern-glass-button ${
-                      isDark
-                        ? 'bg-primary/80 hover:bg-primary text-foreground border-primary/30'
-                        : 'bg-primary/90 hover:bg-primary text-foreground shadow-lg'
+                      isDark ?
+                        'bg-primary/80 hover:bg-primary text-foreground border-primary/30' :
+                        'bg-primary/90 hover:bg-primary text-foreground shadow-lg'
                     }`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -206,9 +207,9 @@ function DataTable({
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className={`border-b backdrop-blur-xl ${
-            isDark 
-              ? 'border-white/20 bg-white/5' 
-              : 'border-border/60 bg-card/50'
+            isDark ?
+              'border-white/20 bg-white/5' :
+              'border-border/60 bg-card/50'
           }`}>
             <tr>
               {selectable && (
@@ -276,9 +277,9 @@ function DataTable({
                   transition={{ delay: index * 0.05 }}
                   onClick={() => onRowClick?.(row)}
                   className={`border-b transition-all duration-300 group ${
-                    isDark 
-                      ? 'border-white/10 hover:bg-white/5' 
-                      : 'border-border/30 hover:bg-card/50'
+                    isDark ?
+                      'border-white/10 hover:bg-white/5' :
+                      'border-border/30 hover:bg-card/50'
                   } ${onRowClick ? 'cursor-pointer' : ''}`}
                   whileHover={{ x: 4 }}
                 >

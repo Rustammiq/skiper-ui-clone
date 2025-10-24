@@ -18,45 +18,45 @@ export const authServiceConfig = {
   pollIntervalMs: 2000,
   maxPollAttempts: 6,
   initialProfileWaitMs: 1000,
-  getOrCreateProfileWaitMs: 2000
-}
+  getOrCreateProfileWaitMs: 2000,
+};
 
 // Registreren van een nieuwe gebruiker
 export const authService = {
   // Inloggen met email en wachtwoord
-  login: async (email: string, password: string): Promise<AuthResponse> => {
+  login: async(email: string, password: string): Promise<AuthResponse> => {
     try {
       // Validatie
       if (!email || !password) {
         return {
           user: null,
           error: 'Email en wachtwoord zijn verplicht',
-          status: 400
+          status: 400,
         };
       }
 
       // Inloggen bij Supabase
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
-        password
+        password,
       });
 
       if (error) {
         logger.error('Login error', 'auth', error);
-        
+
         // Gebruiksvriendelijke foutmeldingen
         if (error.message.includes('Invalid login credentials')) {
           return {
             user: null,
             error: 'Ongeldige inloggegevens. Controleer je email en wachtwoord.',
-            status: 401
+            status: 401,
           };
         }
-        
+
         return {
           user: null,
           error: error.message,
-          status: error.status || 500
+          status: error.status || 500,
         };
       }
 
@@ -64,7 +64,7 @@ export const authService = {
         return {
           user: null,
           error: 'Inloggen mislukt. Probeer het later opnieuw.',
-          status: 500
+          status: 500,
         };
       }
 
@@ -75,7 +75,7 @@ export const authService = {
         return {
           user: null,
           error: 'Fout bij het ophalen van gebruikersgegevens',
-          status: 500
+          status: 500,
         };
       }
 
@@ -85,32 +85,32 @@ export const authService = {
         email: data.user.email || '',
         name: userData.full_name || '',
         company: userData.company_name,
-        subscription: userData.subscription
+        subscription: userData.subscription,
       };
 
       return {
         user,
         error: null,
-        status: 200
+        status: 200,
       };
     } catch (error: any) {
       logger.error('Unexpected login error', 'auth', error);
       return {
         user: null,
         error: 'Er is een onverwachte fout opgetreden bij het inloggen',
-        status: 500
+        status: 500,
       };
     }
   },
 
-  register: async (email: string, password: string, name: string, company?: string): Promise<AuthResponse> => {
+  register: async(email: string, password: string, name: string, company?: string): Promise<AuthResponse> => {
     try {
       // Validatie
       if (!email || !password || !name) {
         return {
           user: null,
           error: 'Email, wachtwoord en naam zijn verplicht',
-          status: 400
+          status: 400,
         };
       }
 
@@ -121,27 +121,27 @@ export const authService = {
         options: {
           data: {
             full_name: name,
-            company_name: company
-          }
-        }
+            company_name: company,
+          },
+        },
       });
 
       if (error) {
         logger.error('Registration error:', 'service', error);
-        
+
         // Gebruiksvriendelijke foutmeldingen
         if (error.message.includes('already registered')) {
           return {
             user: null,
             error: 'Dit emailadres is al geregistreerd. Probeer in te loggen.',
-            status: 409
+            status: 409,
           };
         }
-        
+
         return {
           user: null,
           error: error.message,
-          status: error.status || 500
+          status: error.status || 500,
         };
       }
 
@@ -153,21 +153,21 @@ export const authService = {
       if (!userId) {
         logger.info('No user returned from signUp response; attempting to find profile by email', 'auth');
 
-          // Poll kort voor het aanmaken van het profiel door DB-trigger
-          const maxAttempts = authServiceConfig.maxPollAttempts;
-          for (let attempt = 0; attempt < maxAttempts && !userId; attempt++) {
-            const { data: profileByEmail, error: profileError } = await supabase
-              .from('profiles')
-              .select('*')
-              .eq('email', email)
-              .maybeSingle();
+        // Poll kort voor het aanmaken van het profiel door DB-trigger
+        const maxAttempts = authServiceConfig.maxPollAttempts;
+        for (let attempt = 0; attempt < maxAttempts && !userId; attempt++) {
+          const { data: profileByEmail, error: profileError } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('email', email)
+            .maybeSingle();
 
           if (profileError) {
             // bij tijdelijke fouten: wacht en retry
             logger.info(`Profile lookup error (attempt ${attempt + 1}): ${profileError.message || profileError}`, 'auth');
           }
 
-          if (profileByEmail && profileByEmail.id) {
+          if (profileByEmail?.id) {
             userId = profileByEmail.id;
             break;
           }
@@ -181,22 +181,22 @@ export const authService = {
           return {
             user: null,
             error: 'Registratie succesvol gestart — controleer je e-mail om je account te activeren.',
-            status: 202
+            status: 202,
           };
         }
       }
 
-  // Wacht even voor de database trigger (nu langer omdat we niet meer handmatig aanmaken)
-  await new Promise(resolve => setTimeout(resolve, authServiceConfig.initialProfileWaitMs));
+      // Wacht even voor de database trigger (nu langer omdat we niet meer handmatig aanmaken)
+      await new Promise(resolve => setTimeout(resolve, authServiceConfig.initialProfileWaitMs));
 
       // Probeer het profiel op te halen of aan te maken
-  const userData = await authService.getOrCreateUserProfile(userId, data.user?.email || email, { full_name: name, company_name: company });
+      const userData = await authService.getOrCreateUserProfile(userId, data.user?.email || email, { full_name: name, company_name: company });
 
       if (!userData) {
         return {
           user: null,
           error: 'Fout bij het aanmaken van gebruikersprofiel',
-          status: 500
+          status: 500,
         };
       }
 
@@ -205,30 +205,30 @@ export const authService = {
         id: userId,
         email: data.user?.email || email,
         name,
-        company
+        company,
       };
 
       return {
         user,
         error: null,
-        status: 200
+        status: 200,
       };
     } catch (error: any) {
       logger.error('Unexpected registration error:', 'service', error);
       return {
         user: null,
         error: 'Er is een onverwachte fout opgetreden bij het registreren',
-        status: 500
+        status: 500,
       };
     }
   },
 
   // Helper functie om profiel op te halen of aan te maken
-  getOrCreateUserProfile: async (userId: string, email: string, metadata?: any): Promise<any> => {
+  getOrCreateUserProfile: async(userId: string, email: string, metadata?: any): Promise<any> => {
     try {
       // Wacht even voor de database trigger om het profile aan te maken
       await new Promise(resolve => setTimeout(resolve, authServiceConfig.getOrCreateProfileWaitMs));
-      
+
       // Probeer het profiel op te halen (trigger zou het moeten hebben aangemaakt)
       const { data: userData, error: userError } = await supabase
         .from('profiles')
@@ -238,45 +238,45 @@ export const authService = {
 
       if (userError) {
         logger.error('User data fetch error:', 'service', userError);
-        
+
         // Als het profiel nog steeds niet bestaat na de trigger, probeer meerdere keren
         if (userError.code === 'PGRST116') {
           logger.info('Profile not found, attempting manual creation...', 'auth');
-          
+
           // Probeer handmatig profiel aan te maken via RPC functie
           const { data: createResult, error: createError } = await supabase
             .rpc('create_user_profile', {
               user_id: userId,
               user_email: email,
               user_name: metadata?.full_name || metadata?.name,
-              user_company: metadata?.company_name
+              user_company: metadata?.company_name,
             });
-          
+
           if (createError) {
             logger.error('Manual profile creation failed:', 'service', createError);
-            
+
             // Als RPC faalt, probeer directe insert als laatste redmiddel
             const { data: directInsertData, error: directInsertError } = await supabase
               .from('profiles')
               .insert({
                 id: userId,
-                email: email,
+                email,
                 full_name: metadata?.full_name || metadata?.name || 'User',
                 company_name: metadata?.company_name,
                 created_at: new Date().toISOString(),
-                updated_at: new Date().toISOString()
+                updated_at: new Date().toISOString(),
               })
               .select()
               .single();
-            
+
             if (directInsertError) {
               logger.error('Direct profile insert failed:', 'service', directInsertError);
               return null;
             }
-            
+
             return directInsertData;
           }
-          
+
           // Haal het zojuist aangemaakte profiel op
           if (createResult) {
             const { data: newProfileData, error: newProfileError } = await supabase
@@ -284,16 +284,16 @@ export const authService = {
               .select('*')
               .eq('id', userId)
               .single();
-            
+
             if (newProfileError) {
               logger.error('Failed to fetch newly created profile:', 'service', newProfileError);
               return null;
             }
-            
+
             return newProfileData;
           }
         }
-        
+
         return null;
       }
 
@@ -305,15 +305,15 @@ export const authService = {
   },
 
   // Uitloggen
-  logout: async (): Promise<{ error: string | null }> => {
+  logout: async(): Promise<{ error: string | null }> => {
     try {
       const { error } = await supabase.auth.signOut();
-      
+
       if (error) {
         logger.error('Logout error:', 'service', error);
         return { error: error.message };
       }
-      
+
       return { error: null };
     } catch (error: any) {
       logger.error('Unexpected logout error:', 'service', error);
@@ -322,15 +322,15 @@ export const authService = {
   },
 
   // Huidige gebruiker ophalen
-  getCurrentUser: async (): Promise<AuthResponse> => {
+  getCurrentUser: async(): Promise<AuthResponse> => {
     try {
       const { data, error } = await supabase.auth.getUser();
-      
+
       if (error || !data.user) {
         return {
           user: null,
           error: error?.message || 'Geen gebruiker gevonden',
-          status: 401
+          status: 401,
         };
       }
 
@@ -341,7 +341,7 @@ export const authService = {
         return {
           user: null,
           error: 'Fout bij het ophalen van gebruikersgegevens',
-          status: 500
+          status: 500,
         };
       }
 
@@ -351,33 +351,33 @@ export const authService = {
         email: data.user.email || '',
         name: userData.full_name || '',
         company: userData.company_name,
-        subscription: userData.subscription
+        subscription: userData.subscription,
       };
 
       return {
         user,
         error: null,
-        status: 200
+        status: 200,
       };
     } catch (error: any) {
       logger.error('Unexpected getCurrentUser error:', 'service', error);
       return {
         user: null,
         error: 'Er is een fout opgetreden bij het ophalen van de gebruiker',
-        status: 500
+        status: 500,
       };
     }
   },
 
   // Gebruikersgegevens bijwerken
-  updateUser: async (userId: string, userData: Partial<User>): Promise<AuthResponse> => {
+  updateUser: async(userId: string, userData: Partial<User>): Promise<AuthResponse> => {
     try {
       // Validatie
       if (!userId) {
         return {
           user: null,
           error: 'Gebruikers-ID is verplicht',
-          status: 400
+          status: 400,
         };
       }
 
@@ -386,11 +386,11 @@ export const authService = {
         full_name: userData.name,
         company_name: userData.company,
         updated_at: new Date().toISOString(),
-        ...userData
+        ...userData,
       };
       delete updateData.name;
       delete updateData.company;
-      
+
       const { data, error } = await supabase
         .from('profiles')
         .update(updateData)
@@ -403,7 +403,7 @@ export const authService = {
         return {
           user: null,
           error: error.message,
-          status: 500
+          status: 500,
         };
       }
 
@@ -413,26 +413,26 @@ export const authService = {
         email: data.email,
         name: data.full_name,
         company: data.company_name,
-        subscription: data.subscription
+        subscription: data.subscription,
       };
 
       return {
         user,
         error: null,
-        status: 200
+        status: 200,
       };
     } catch (error: any) {
       logger.error('Unexpected updateUser error:', 'service', error);
       return {
         user: null,
         error: 'Er is een onverwachte fout opgetreden bij het bijwerken van de gebruiker',
-        status: 500
+        status: 500,
       };
     }
   },
 
   // Wachtwoord reset
-  resetPassword: async (email: string): Promise<{ error: string | null }> => {
+  resetPassword: async(email: string): Promise<{ error: string | null }> => {
     try {
       // Validatie
       if (!email) {
@@ -456,7 +456,7 @@ export const authService = {
   },
 
   // Wachtwoord wijzigen
-  updatePassword: async (password: string): Promise<{ error: string | null }> => {
+  updatePassword: async(password: string): Promise<{ error: string | null }> => {
     try {
       // Validatie
       if (!password || password.length < 6) {
@@ -464,7 +464,7 @@ export const authService = {
       }
 
       const { error } = await supabase.auth.updateUser({
-        password
+        password,
       });
 
       if (error) {
@@ -477,5 +477,5 @@ export const authService = {
       logger.error('Unexpected password update error:', 'service', error);
       return { error: 'Er is een fout opgetreden bij het wijzigen van het wachtwoord' };
     }
-  }
+  },
 };

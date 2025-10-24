@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 export function NewReleasePromo() {
   return (
@@ -9,7 +9,7 @@ export function NewReleasePromo() {
           <div
             className="absolute inset-0 z-0"
             style={{
-              background: "radial-gradient(ellipse 60% 40% at 50% 50%, rgba(255, 64, 23, 0.1), transparent 70%)",
+              background: 'radial-gradient(ellipse 60% 40% at 50% 50%, rgba(255, 64, 23, 0.1), transparent 70%)',
             }}
           />
 
@@ -17,7 +17,7 @@ export function NewReleasePromo() {
           <div
             className="absolute inset-0 z-0 opacity-[0.02]"
             style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+              backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")',
             }}
           />
 
@@ -61,7 +61,7 @@ export function NewReleasePromo() {
                           <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
                           <path d="M2 12h20"></path>
                         </svg>
-                        Get started
+                        Start Gratis Trial
                       </p>
                     </div>
                     <div className="border-border flex size-[26px] items-center justify-center rounded-full border-2 transition-all ease-in-out group-hover:ml-2">
@@ -91,8 +91,8 @@ export function NewReleasePromo() {
             <h1
               className="absolute inset-x-0 mt-[120px] text-center text-[100px] font-semibold text-transparent sm:mt-[30px] sm:text-[190px] pointer-events-none"
               style={{
-                WebkitTextStroke: "1px currentColor",
-                color: "transparent",
+                WebkitTextStroke: '1px currentColor',
+                color: 'transparent',
               }}
               aria-hidden="true"
             >
@@ -108,5 +108,5 @@ export function NewReleasePromo() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -5,26 +5,26 @@
 
 'use client';
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { 
-  getInvoices, 
-  getInvoiceById, 
-  createInvoice, 
-  updateInvoice, 
-  deleteInvoice,
-  sendInvoice,
-  getProjects,
-  getProjectById,
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  type ActivityLog,
+  createInvoice,
   createProject,
-  updateProject,
-  deleteProject,
-  getDashboardStats,
-  getActivityLogs,
-  logActivity,
-  type Invoice,
-  type Project,
   type DashboardStats,
-  type ActivityLog
+  deleteInvoice,
+  deleteProject,
+  getActivityLogs,
+  getDashboardStats,
+  getInvoiceById,
+  getInvoices,
+  getProjectById,
+  getProjects,
+  type Invoice,
+  logActivity,
+  type Project,
+  sendInvoice,
+  updateInvoice,
+  updateProject,
 } from '@/lib/server-actions';
 import { queryKeys } from '@/lib/react-query';
 import { toast } from 'sonner';
@@ -41,7 +41,7 @@ export function useInvoice(id: string) {
   return useQuery({
     queryKey: queryKeys.invoices.detail(id),
     queryFn: () => getInvoiceById(id),
-    enabled: !!id,
+    enabled: Boolean(id),
   });
 }
 
@@ -66,8 +66,7 @@ export function useUpdateInvoice() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, formData }: { id: string; formData: FormData }) => 
-      updateInvoice(id, formData),
+    mutationFn: ({ id, formData }: { id: string; formData: FormData }) => updateInvoice(id, formData),
     onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.invoices.all });
       queryClient.invalidateQueries({ queryKey: queryKeys.invoices.detail(id) });
@@ -127,7 +126,7 @@ export function useProject(id: string) {
   return useQuery({
     queryKey: queryKeys.projects.detail(id),
     queryFn: () => getProjectById(id),
-    enabled: !!id,
+    enabled: Boolean(id),
   });
 }
 
@@ -152,8 +151,7 @@ export function useUpdateProject() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, formData }: { id: string; formData: FormData }) => 
-      updateProject(id, formData),
+    mutationFn: ({ id, formData }: { id: string; formData: FormData }) => updateProject(id, formData),
     onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
       queryClient.invalidateQueries({ queryKey: queryKeys.projects.detail(id) });
@@ -230,13 +228,12 @@ export function useLogActivity() {
 // Utility Hooks
 export function useOptimisticUpdate<T>(
   queryKey: any[],
-  updateFn: (oldData: T | undefined, newData: Partial<T>) => T
+  updateFn: (oldData: T | undefined, newData: Partial<T>) => T,
 ) {
   const queryClient = useQueryClient();
 
   return (newData: Partial<T>) => {
-    queryClient.setQueryData(queryKey, (oldData: T | undefined) => 
-      updateFn(oldData, newData)
+    queryClient.setQueryData(queryKey, (oldData: T | undefined) => updateFn(oldData, newData),
     );
   };
 }

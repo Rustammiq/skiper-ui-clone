@@ -116,7 +116,7 @@ export async function getInvoiceById(id: string): Promise<Invoice | null> {
 export async function createInvoice(formData: FormData): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const invoiceData = {
       client_name: formData.get('client_name') as string,
       client_email: formData.get('client_email') as string,
@@ -146,7 +146,7 @@ export async function createInvoice(formData: FormData): Promise<void> {
 export async function updateInvoice(id: string, formData: FormData): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const updateData = {
       client_name: formData.get('client_name') as string,
       client_email: formData.get('client_email') as string,
@@ -179,7 +179,7 @@ export async function updateInvoice(id: string, formData: FormData): Promise<voi
 export async function deleteInvoice(id: string): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const { error } = await supabase
       .from('invoices')
       .delete()
@@ -200,12 +200,12 @@ export async function deleteInvoice(id: string): Promise<void> {
 export async function sendInvoice(id: string): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const { error } = await supabase
       .from('invoices')
-      .update({ 
+      .update({
         status: 'sent',
-        updated_at: new Date().toISOString()
+        updated_at: new Date().toISOString(),
       })
       .eq('id', id);
 
@@ -270,7 +270,7 @@ export async function getProjectById(id: string): Promise<Project | null> {
 export async function createProject(formData: FormData): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const projectData = {
       name: formData.get('name') as string,
       description: formData.get('description') as string,
@@ -299,7 +299,7 @@ export async function createProject(formData: FormData): Promise<void> {
 export async function updateProject(id: string, formData: FormData): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const updateData = {
       name: formData.get('name') as string,
       description: formData.get('description') as string,
@@ -331,7 +331,7 @@ export async function updateProject(id: string, formData: FormData): Promise<voi
 export async function deleteProject(id: string): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const { error } = await supabase
       .from('projects')
       .delete()
@@ -353,7 +353,7 @@ export async function deleteProject(id: string): Promise<void> {
 export async function getDashboardStats(): Promise<DashboardStats> {
   try {
     const supabase = await createClient();
-    
+
     // Get invoice stats
     const { data: invoices, error: invoiceError } = await supabase
       .from('invoices')
@@ -379,10 +379,10 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     const totalRevenue = invoices
       ?.filter(inv => inv.status === 'paid')
       ?.reduce((sum, inv) => sum + inv.amount, 0) || 0;
-    
+
     const pendingInvoices = invoices?.filter(inv => inv.status === 'sent').length || 0;
     const overdueInvoices = invoices?.filter(inv => {
-      if (inv.status !== 'sent') return false;
+      if (inv.status !== 'sent') {return false;}
       const dueDate = new Date(inv.created_at);
       const now = new Date();
       return dueDate < now;
@@ -395,7 +395,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     const currentMonth = new Date().getMonth();
     const monthlyRevenue = invoices
       ?.filter(inv => {
-        if (inv.status !== 'paid') return false;
+        if (inv.status !== 'paid') {return false;}
         const invoiceDate = new Date(inv.created_at);
         return invoiceDate.getMonth() === currentMonth;
       })
@@ -405,15 +405,15 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     const lastMonth = currentMonth === 0 ? 11 : currentMonth - 1;
     const lastMonthRevenue = invoices
       ?.filter(inv => {
-        if (inv.status !== 'paid') return false;
+        if (inv.status !== 'paid') {return false;}
         const invoiceDate = new Date(inv.created_at);
         return invoiceDate.getMonth() === lastMonth;
       })
       ?.reduce((sum, inv) => sum + inv.amount, 0) || 0;
 
-    const growthRate = lastMonthRevenue > 0 
-      ? ((monthlyRevenue - lastMonthRevenue) / lastMonthRevenue) * 100 
-      : 0;
+    const growthRate = lastMonthRevenue > 0 ?
+      ((monthlyRevenue - lastMonthRevenue) / lastMonthRevenue) * 100 :
+      0;
 
     return {
       totalInvoices,
@@ -467,11 +467,11 @@ export async function logActivity(
   entityType: string,
   entityId: string,
   description: string,
-  metadata?: Record<string, any>
+  metadata?: Record<string, any>,
 ): Promise<void> {
   try {
     const supabase = await createClient();
-    
+
     const { error } = await supabase
       .from('activity_logs')
       .insert([{

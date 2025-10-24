@@ -12,28 +12,28 @@ export class AdvancedPDFGenerator {
 
   async generatePDF(quote: GeneratedQuote): Promise<Blob> {
     this.doc = new jsPDF();
-    
+
     // Set up the document
     this.setupDocument();
-    
+
     // Add header
     this.addHeader(quote);
-    
+
     // Add customer info
     this.addCustomerInfo(quote);
-    
+
     // Add quote details
     this.addQuoteDetails(quote);
-    
+
     // Add items table
     this.addItemsTable(quote);
-    
+
     // Add totals
     this.addTotals(quote);
-    
+
     // Add terms
     this.addTerms(quote);
-    
+
     // Add footer
     this.addFooter(quote);
 
@@ -45,7 +45,7 @@ export class AdvancedPDFGenerator {
       title: 'Offerte',
       subject: 'AI Generated Quote',
       author: 'Skiper AI',
-      creator: 'Skiper Quote Generator'
+      creator: 'Skiper Quote Generator',
     });
   }
 
@@ -54,7 +54,7 @@ export class AdvancedPDFGenerator {
     this.doc.setFontSize(24);
     this.doc.setTextColor(231, 138, 83); // #e78a53
     this.doc.text('Skiper', 20, 30);
-    
+
     this.doc.setFontSize(10);
     this.doc.setTextColor(100, 100, 100);
     this.doc.text('AI-Powered Business Solutions', 20, 37);
@@ -64,7 +64,7 @@ export class AdvancedPDFGenerator {
     this.doc.setFontSize(20);
     this.doc.setTextColor(0, 0, 0);
     this.doc.text(`Offerte ${quote.id}`, 140, 30);
-    
+
     this.doc.setFontSize(10);
     this.doc.setTextColor(100, 100, 100);
     this.doc.text(`Datum: ${this.formatDate(quote.generatedAt)}`, 140, 37);
@@ -92,7 +92,7 @@ export class AdvancedPDFGenerator {
     this.doc.setFontSize(10);
     this.doc.setTextColor(100, 100, 100);
     this.doc.text(`Naam: ${quote.customer.name}`, 20, 90);
-    
+
     if (quote.customer.email) {
       this.doc.text(`Email: ${quote.customer.email}`, 20, 95);
     }
@@ -126,18 +126,18 @@ export class AdvancedPDFGenerator {
 
   private addItemsTable(quote: GeneratedQuote) {
     let yPosition = 170;
-    
+
     // Table header
     this.doc.setFillColor(248, 249, 250);
     this.doc.rect(20, yPosition - 5, 170, 10, 'F');
-    
+
     this.doc.setFontSize(10);
     this.doc.setTextColor(0, 0, 0);
     this.doc.text('Beschrijving', 25, yPosition);
     this.doc.text('Hoeveelheid', 100, yPosition);
     this.doc.text('Prijs per eenheid', 130, yPosition);
     this.doc.text('Totaal', 170, yPosition);
-    
+
     yPosition += 5;
 
     // Table rows
@@ -149,24 +149,24 @@ export class AdvancedPDFGenerator {
 
       this.doc.setFontSize(9);
       this.doc.setTextColor(0, 0, 0);
-      
+
       // Item description
       const descriptionLines = this.doc.splitTextToSize(item.description, 60);
       this.doc.text(descriptionLines, 25, yPosition);
-      
+
       // Category badge
       this.doc.setFontSize(7);
       this.doc.setTextColor(100, 100, 100);
       this.doc.text(item.category, 25, yPosition + 5);
-      
+
       // Quantity
       this.doc.setFontSize(9);
       this.doc.setTextColor(0, 0, 0);
       this.doc.text(item.quantity.toString(), 100, yPosition);
-      
+
       // Unit price
       this.doc.text(this.formatPrice(item.unitPrice), 130, yPosition);
-      
+
       // Total price
       this.doc.setFont('helvetica', 'bold');
       this.doc.text(this.formatPrice(item.totalPrice), 170, yPosition);
@@ -185,18 +185,18 @@ export class AdvancedPDFGenerator {
 
   private addTotals(quote: GeneratedQuote) {
     const yPosition = 280;
-    
+
     this.doc.setFontSize(10);
     this.doc.setTextColor(0, 0, 0);
-    
+
     // Subtotal
     this.doc.text('Subtotaal:', 130, yPosition);
     this.doc.text(this.formatPrice(quote.subtotal), 170, yPosition);
-    
+
     // VAT
     this.doc.text(`BTW (${(quote.vatRate * 100).toFixed(0)}%):`, 130, yPosition + 5);
     this.doc.text(this.formatPrice(quote.vatAmount), 170, yPosition + 5);
-    
+
     // Total
     this.doc.setFontSize(12);
     this.doc.setFont('helvetica', 'bold');
@@ -207,22 +207,22 @@ export class AdvancedPDFGenerator {
 
   private addTerms(quote: GeneratedQuote) {
     let yPosition = 310;
-    
+
     this.doc.setFontSize(12);
     this.doc.setTextColor(0, 0, 0);
     this.doc.text('Voorwaarden', 20, yPosition);
-    
+
     yPosition += 10;
-    
+
     this.doc.setFontSize(9);
     this.doc.setTextColor(100, 100, 100);
-    
+
     quote.terms.forEach((term, index) => {
       if (yPosition > 270) {
         this.doc.addPage();
         yPosition = 20;
       }
-      
+
       this.doc.text(`• ${term}`, 25, yPosition);
       yPosition += 5;
     });
@@ -230,7 +230,7 @@ export class AdvancedPDFGenerator {
 
   private addFooter(quote: GeneratedQuote) {
     const pageHeight = this.doc.internal.pageSize.height;
-    
+
     this.doc.setFontSize(8);
     this.doc.setTextColor(100, 100, 100);
     this.doc.text('Deze offerte is gegenereerd door AI en kan handmatig worden aangepast indien nodig.', 20, pageHeight - 20);
@@ -241,7 +241,7 @@ export class AdvancedPDFGenerator {
   private formatPrice(price: number): string {
     return new Intl.NumberFormat('nl-NL', {
       style: 'currency',
-      currency: 'EUR'
+      currency: 'EUR',
     }).format(price);
   }
 
@@ -252,23 +252,23 @@ export class AdvancedPDFGenerator {
   async downloadPDF(quote: GeneratedQuote, filename?: string): Promise<void> {
     const blob = await this.generatePDF(quote);
     const url = URL.createObjectURL(blob);
-    
+
     const link = document.createElement('a');
     link.href = url;
     link.download = filename || `offerte-${quote.id}.pdf`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
+
     URL.revokeObjectURL(url);
   }
 
   async openPDFInNewTab(quote: GeneratedQuote): Promise<void> {
     const blob = await this.generatePDF(quote);
     const url = URL.createObjectURL(blob);
-    
+
     window.open(url, '_blank');
-    
+
     // Clean up after a delay
     setTimeout(() => {
       URL.revokeObjectURL(url);

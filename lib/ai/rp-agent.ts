@@ -1,6 +1,6 @@
 // lib/ai/rp-agent.ts - Response Agent voor CRM automatisering
 
-import { GoogleGenerativeAI, GenerativeModel } from '@google/generative-ai';
+import { GenerativeModel, GoogleGenerativeAI } from '@google/generative-ai';
 import { logger } from '../../utils/helpers/logger';
 
 export interface CustomerContext {
@@ -130,7 +130,7 @@ class RPAgent {
       reminder: `Je bent een professionele account manager die reminders stuurt.
       Creëer een vriendelijke maar duidelijke herinnering.
       Wees respectvol voor de tijd van de klant en bied flexibiliteit aan.
-      Focus op wederzijdse waarde en relatie onderhoud.`
+      Focus op wederzijdse waarde en relatie onderhoud.`,
     };
 
     return prompts[type] || prompts.email_reply;
@@ -194,9 +194,9 @@ Houd rekening met de Nederlandse bedrijfscultuur en communicatie norms.`;
     try {
       logger.info('Generating response with Gemini', 'rp-agent', { type, customerId: customer.id });
       const result = await this.model.generateContent(userPrompt);
-      const response = result.response;
+      const { response } = result;
       const content = response.text();
-      
+
       if (!content) {
         throw new Error('Empty response from Gemini model');
       }
@@ -221,33 +221,32 @@ Houd rekening met de Nederlandse bedrijfscultuur en communicatie norms.`;
         suggestions: [
           'Controleer de personalisatie',
           'Verificeer de contactgegevens',
-          'Test de toon voor de juiste balans'
-        ]
+          'Test de toon voor de juiste balans',
+        ],
       };
 
       logger.info('RP Agent response generated', 'rp-agent', {
         type,
         customerId: customer.id,
-        hasSubject: !!subject
+        hasSubject: Boolean(subject),
       });
 
       return rpResponse;
-
     } catch (error) {
       logger.error('RP Agent response generation failed', 'rp-agent', error);
-      
+
       // Return a fallback response instead of throwing
       const fallbackResponse: RPResponse = {
         content: `Beste ${customer.name},\n\nDank je voor je bericht. We nemen zo snel mogelijk contact met je op.\n\nMet vriendelijke groet,\nHet Skiper team`,
         confidence: 0.1,
         generatedAt: new Date().toISOString(),
-        suggestions: ['Controleer de API configuratie', 'Verificeer de API key']
+        suggestions: ['Controleer de API configuratie', 'Verificeer de API key'],
       };
-      
+
       if (type === 'email_reply') {
         fallbackResponse.subject = 'Re: Jouw bericht';
       }
-      
+
       return fallbackResponse;
     }
   }
@@ -288,7 +287,7 @@ Geef je analyse in het volgende JSON format:
     try {
       logger.info('Analyzing message with Gemini', 'rp-agent', { messageLength: message.length });
       const result = await this.model.generateContent(userPrompt);
-      const response = result.response;
+      const { response } = result;
       const text = response.text();
 
       if (!text) {
@@ -306,21 +305,20 @@ Geef je analyse in het volgende JSON format:
       logger.info('Message analysis completed', 'rp-agent', {
         sentiment: analysis.sentiment,
         intent: analysis.intent,
-        topicsCount: analysis.keyTopics.length
+        topicsCount: analysis.keyTopics.length,
       });
 
       return analysis;
-
     } catch (error) {
       logger.error('Message analysis failed', 'rp-agent', error);
-      
+
       // Return fallback analysis
       return {
         sentiment: 'neutral',
         urgency: 'medium',
         intent: 'inquiry',
         keyTopics: ['algemeen'],
-        recommendedActions: ['Neem contact op met de klant', 'Verzamel meer informatie']
+        recommendedActions: ['Neem contact op met de klant', 'Verzamel meer informatie'],
       };
     }
   }
@@ -339,7 +337,7 @@ Geef je analyse in het volgende JSON format:
         logger.error('Bulk response generation failed for request', 'rp-agent', {
           type: request.type,
           customerId: request.customer.id,
-          error: error instanceof Error ? error.message : String(error)
+          error: error instanceof Error ? error.message : String(error),
         });
         // Continue met volgende request
       }
@@ -349,7 +347,7 @@ Geef je analyse in het volgende JSON format:
   }
 
   isConfigured(): boolean {
-    return !!this.apiKey && !!this.genAI;
+    return Boolean(this.apiKey) && Boolean(this.genAI);
   }
 
   getCapabilities(): string[] {
@@ -360,7 +358,7 @@ Geef je analyse in het volgende JSON format:
       'complaint_response',
       'thank_you',
       'reminder',
-      'message_analysis'
+      'message_analysis',
     ];
   }
 }

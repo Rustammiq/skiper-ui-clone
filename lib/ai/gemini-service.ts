@@ -1,6 +1,6 @@
 // lib/gemini-service.ts
 
-import { GoogleGenerativeAI, GenerativeModel, ChatSession } from '@google/generative-ai';
+import { ChatSession, GenerativeModel, GoogleGenerativeAI } from '@google/generative-ai';
 import { logger } from '../../utils/helpers/logger';
 
 export interface GeminiMessage {
@@ -81,12 +81,12 @@ class GeminiService {
         },
       });
 
-      const response = result.response;
+      const { response } = result;
       const text = response.text();
 
       logger.info('Gemini API request successful', 'gemini-service', {
         model: this.modelName,
-        tokensUsed: response.usageMetadata?.totalTokenCount || 'unknown'
+        tokensUsed: response.usageMetadata?.totalTokenCount || 'unknown',
       });
 
       return text;
@@ -135,7 +135,7 @@ Please provide the refactored code with explanations.`;
     try {
       return await this.makeRequest(userPrompt, {
         temperature: 0.2,
-        maxTokens: 3000
+        maxTokens: 3000,
       });
     } catch (error) {
       logger.error('Code refactoring failed', 'gemini-service', error);
@@ -160,7 +160,7 @@ Provide a detailed explanation of the code structure, functionality, and best pr
     try {
       return await this.makeRequest(userPrompt, {
         temperature: 0.3,
-        maxTokens: 1500
+        maxTokens: 1500,
       });
     } catch (error) {
       logger.error('Code explanation failed', 'gemini-service', error);
@@ -185,7 +185,7 @@ Please identify the issue, explain the problem, and provide a corrected version 
     try {
       return await this.makeRequest(userPrompt, {
         temperature: 0.2,
-        maxTokens: 2000
+        maxTokens: 2000,
       });
     } catch (error) {
       logger.error('Code debugging failed', 'gemini-service', error);
@@ -210,7 +210,7 @@ Identify performance bottlenecks and provide an optimized version with explanati
     try {
       return await this.makeRequest(userPrompt, {
         temperature: 0.2,
-        maxTokens: 2500
+        maxTokens: 2500,
       });
     } catch (error) {
       logger.error('Code optimization failed', 'gemini-service', error);
@@ -240,7 +240,7 @@ Provide comprehensive test coverage including:
     try {
       return await this.makeRequest(userPrompt, {
         temperature: 0.3,
-        maxTokens: 2000
+        maxTokens: 2000,
       });
     } catch (error) {
       logger.error('Test generation failed', 'gemini-service', error);
@@ -257,8 +257,8 @@ Provide comprehensive test coverage including:
       const chat = this.model.startChat({
         history: messages.slice(0, -1).map(msg => ({
           role: msg.role,
-          parts: [{ text: msg.content }]
-        }))
+          parts: [{ text: msg.content }],
+        })),
       });
 
       const lastMessage = messages[messages.length - 1];
@@ -273,15 +273,15 @@ Provide comprehensive test coverage including:
   }
 
   isConfigured(): boolean {
-    return !!this.apiKey && !!this.genAI;
+    return Boolean(this.apiKey) && Boolean(this.genAI);
   }
 
   getAvailableModels(): string[] {
     return [
-      'gemini-1.5-pro',        // Most capable model available
-      'gemini-1.5-flash',      // Fast and efficient
-      'gemini-2.0-flash-exp',  // Experimental 2.0 model
-      'gemini-pro'             // Legacy model
+      'gemini-1.5-pro', // Most capable model available
+      'gemini-1.5-flash', // Fast and efficient
+      'gemini-2.0-flash-exp', // Experimental 2.0 model
+      'gemini-pro', // Legacy model
     ];
   }
 

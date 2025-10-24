@@ -60,12 +60,12 @@ export class CustomerDatabaseService {
           street: 'Hoofdstraat 123',
           city: 'Amsterdam',
           postalCode: '1012 AB',
-          country: 'Nederland'
+          country: 'Nederland',
         },
         preferences: {
           communicationMethod: 'email',
           language: 'nl',
-          timezone: 'Europe/Amsterdam'
+          timezone: 'Europe/Amsterdam',
         },
         tags: ['website', 'seo', 'responsive'],
         notes: 'Interesse in moderne website met e-commerce functionaliteit',
@@ -74,7 +74,7 @@ export class CustomerDatabaseService {
         lastContactAt: new Date('2024-10-20').toISOString(),
         totalQuotes: 3,
         totalValue: 4500,
-        status: 'customer'
+        status: 'customer',
       },
       {
         id: 'cust-002',
@@ -86,12 +86,12 @@ export class CustomerDatabaseService {
           street: 'Innovation Lane 45',
           city: 'Rotterdam',
           postalCode: '3011 AA',
-          country: 'Nederland'
+          country: 'Nederland',
         },
         preferences: {
           communicationMethod: 'whatsapp',
           language: 'en',
-          timezone: 'Europe/Amsterdam'
+          timezone: 'Europe/Amsterdam',
         },
         tags: ['mobile-app', 'api', 'consulting'],
         notes: 'Looking for mobile app development with backend integration',
@@ -100,7 +100,7 @@ export class CustomerDatabaseService {
         lastContactAt: new Date('2024-10-18').toISOString(),
         totalQuotes: 2,
         totalValue: 8500,
-        status: 'vip'
+        status: 'vip',
       },
       {
         id: 'cust-003',
@@ -111,7 +111,7 @@ export class CustomerDatabaseService {
         preferences: {
           communicationMethod: 'phone',
           language: 'nl',
-          timezone: 'Europe/Amsterdam'
+          timezone: 'Europe/Amsterdam',
         },
         tags: ['website', 'local-business'],
         notes: 'Lokale bakkerij die online wil gaan',
@@ -119,8 +119,8 @@ export class CustomerDatabaseService {
         updatedAt: new Date().toISOString(),
         totalQuotes: 1,
         totalValue: 1200,
-        status: 'prospect'
-      }
+        status: 'prospect',
+      },
     ];
   }
 
@@ -129,56 +129,47 @@ export class CustomerDatabaseService {
 
     if (filters) {
       if (filters.name) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          customer.name.toLowerCase().includes(filters.name!.toLowerCase())
+        filteredCustomers = filteredCustomers.filter(customer => customer.name.toLowerCase().includes(filters.name!.toLowerCase()),
         );
       }
 
       if (filters.email) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          customer.email?.toLowerCase().includes(filters.email!.toLowerCase())
+        filteredCustomers = filteredCustomers.filter(customer => customer.email?.toLowerCase().includes(filters.email!.toLowerCase()),
         );
       }
 
       if (filters.company) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          customer.company?.toLowerCase().includes(filters.company!.toLowerCase())
+        filteredCustomers = filteredCustomers.filter(customer => customer.company?.toLowerCase().includes(filters.company!.toLowerCase()),
         );
       }
 
       if (filters.status) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          customer.status === filters.status
+        filteredCustomers = filteredCustomers.filter(customer => customer.status === filters.status,
         );
       }
 
       if (filters.tags && filters.tags.length > 0) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          filters.tags!.some(tag => customer.tags.includes(tag))
+        filteredCustomers = filteredCustomers.filter(customer => filters.tags!.some(tag => customer.tags.includes(tag)),
         );
       }
 
       if (filters.minTotalValue) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          customer.totalValue >= filters.minTotalValue!
+        filteredCustomers = filteredCustomers.filter(customer => customer.totalValue >= filters.minTotalValue!,
         );
       }
 
       if (filters.maxTotalValue) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          customer.totalValue <= filters.maxTotalValue!
+        filteredCustomers = filteredCustomers.filter(customer => customer.totalValue <= filters.maxTotalValue!,
         );
       }
 
       if (filters.createdAfter) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          new Date(customer.createdAt) >= new Date(filters.createdAfter!)
+        filteredCustomers = filteredCustomers.filter(customer => new Date(customer.createdAt) >= new Date(filters.createdAfter!),
         );
       }
 
       if (filters.createdBefore) {
-        filteredCustomers = filteredCustomers.filter(customer =>
-          new Date(customer.createdAt) <= new Date(filters.createdBefore!)
+        filteredCustomers = filteredCustomers.filter(customer => new Date(customer.createdAt) <= new Date(filters.createdBefore!),
         );
       }
     }
@@ -197,15 +188,15 @@ export class CustomerDatabaseService {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       totalQuotes: 0,
-      totalValue: 0
+      totalValue: 0,
     };
 
     this.customers.push(newCustomer);
-    
+
     logger.info('Customer created', 'customer-database', {
       customerId: newCustomer.id,
       customerName: newCustomer.name,
-      customerEmail: newCustomer.email
+      customerEmail: newCustomer.email,
     });
 
     return newCustomer;
@@ -213,17 +204,17 @@ export class CustomerDatabaseService {
 
   async updateCustomer(id: string, updates: Partial<Customer>): Promise<Customer | null> {
     const index = this.customers.findIndex(customer => customer.id === id);
-    if (index === -1) return null;
+    if (index === -1) {return null;}
 
     this.customers[index] = {
       ...this.customers[index],
       ...updates,
-      updatedAt: new Date().toISOString()
+      updatedAt: new Date().toISOString(),
     };
 
     logger.info('Customer updated', 'customer-database', {
       customerId: id,
-      updates: Object.keys(updates)
+      updates: Object.keys(updates),
     });
 
     return this.customers[index];
@@ -232,9 +223,9 @@ export class CustomerDatabaseService {
   async deleteCustomer(id: string): Promise<boolean> {
     const initialLength = this.customers.length;
     this.customers = this.customers.filter(customer => customer.id !== id);
-    
+
     const deleted = this.customers.length < initialLength;
-    
+
     if (deleted) {
       logger.info('Customer deleted', 'customer-database', { customerId: id });
     }
@@ -244,7 +235,7 @@ export class CustomerDatabaseService {
 
   async addQuoteToCustomer(customerId: string, quoteValue: number): Promise<boolean> {
     const customer = await this.getCustomerById(customerId);
-    if (!customer) return false;
+    if (!customer) {return false;}
 
     customer.totalQuotes += 1;
     customer.totalValue += quoteValue;
@@ -254,7 +245,7 @@ export class CustomerDatabaseService {
     logger.info('Quote added to customer', 'customer-database', {
       customerId,
       quoteValue,
-      newTotalValue: customer.totalValue
+      newTotalValue: customer.totalValue,
     });
 
     return true;
@@ -262,12 +253,11 @@ export class CustomerDatabaseService {
 
   async searchCustomers(query: string): Promise<Customer[]> {
     const lowercaseQuery = query.toLowerCase();
-    
-    return this.customers.filter(customer =>
-      customer.name.toLowerCase().includes(lowercaseQuery) ||
+
+    return this.customers.filter(customer => customer.name.toLowerCase().includes(lowercaseQuery) ||
       customer.email?.toLowerCase().includes(lowercaseQuery) ||
       customer.company?.toLowerCase().includes(lowercaseQuery) ||
-      customer.tags.some(tag => tag.toLowerCase().includes(lowercaseQuery))
+      customer.tags.some(tag => tag.toLowerCase().includes(lowercaseQuery)),
     );
   }
 
@@ -300,7 +290,7 @@ export class CustomerDatabaseService {
       byStatus,
       byCommunicationMethod,
       averageValue,
-      topCustomers
+      topCustomers,
     };
   }
 
@@ -316,7 +306,7 @@ export class CustomerDatabaseService {
 
   async addTagToCustomer(customerId: string, tag: string): Promise<boolean> {
     const customer = await this.getCustomerById(customerId);
-    if (!customer) return false;
+    if (!customer) {return false;}
 
     if (!customer.tags.includes(tag)) {
       customer.tags.push(tag);
@@ -328,7 +318,7 @@ export class CustomerDatabaseService {
 
   async removeTagFromCustomer(customerId: string, tag: string): Promise<boolean> {
     const customer = await this.getCustomerById(customerId);
-    if (!customer) return false;
+    if (!customer) {return false;}
 
     customer.tags = customer.tags.filter(t => t !== tag);
     customer.updatedAt = new Date().toISOString();

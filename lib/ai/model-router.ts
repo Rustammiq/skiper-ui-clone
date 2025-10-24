@@ -108,9 +108,9 @@ class AIModelRouter {
   private generateCacheKey(request: AIRequest): string {
     const normalizedPrompt = request.prompt.toLowerCase().trim();
     const context = request.context || '';
-    const taskType = request.taskType;
+    const { taskType } = request;
     const language = request.language || 'javascript';
-    
+
     return `${taskType}:${language}:${normalizedPrompt}:${context}`.replace(/[^a-zA-Z0-9:]/g, '');
   }
 
@@ -150,15 +150,14 @@ class AIModelRouter {
 
   private selectBestModel(request: AIRequest): AIModel | null {
     const availableModels = this.models.filter(model => model.isAvailable);
-    
+
     if (availableModels.length === 0) {
       logger.error('No AI models available', 'ai-router');
       return null;
     }
 
     // Filter models by capability
-    const capableModels = availableModels.filter(model => 
-      model.capabilities.includes(request.taskType)
+    const capableModels = availableModels.filter(model => model.capabilities.includes(request.taskType),
     );
 
     if (capableModels.length === 0) {
@@ -169,13 +168,11 @@ class AIModelRouter {
     // Select model based on priority and requirements
     if (request.priority === 'high') {
       // Prioritize quality for high priority requests
-      return capableModels.reduce((best, current) => 
-        current.quality === 'high' && best.quality !== 'high' ? current : best
+      return capableModels.reduce((best, current) => current.quality === 'high' && best.quality !== 'high' ? current : best,
       );
     } else if (request.priority === 'low') {
       // Prioritize speed for low priority requests
-      return capableModels.reduce((best, current) => 
-        current.speed === 'fast' && best.speed !== 'fast' ? current : best
+      return capableModels.reduce((best, current) => current.speed === 'fast' && best.speed !== 'fast' ? current : best,
       );
     } else {
       // Balance speed and quality for medium priority
@@ -192,7 +189,7 @@ class AIModelRouter {
   private async executeRequest(request: AIRequest, model: AIModel): Promise<AIResponse> {
     const startTime = Date.now();
     let content = '';
-    let tokensUsed = 0;
+    const tokensUsed = 0;
 
     try {
       switch (model.provider) {
@@ -266,7 +263,6 @@ class AIModelRouter {
         responseTime,
         cached: false,
       };
-
     } catch (error) {
       logger.error(`AI request failed with model ${model.name}`, 'ai-router', error);
       throw error;
@@ -279,7 +275,7 @@ class AIModelRouter {
     // Check cache first
     const cacheKey = this.generateCacheKey(request);
     const cachedEntry = this.getCachedResponse(cacheKey);
-    
+
     if (cachedEntry) {
       logger.info('Cache hit for AI request', 'ai-router', { cacheKey, hitCount: cachedEntry.hitCount });
       return {
@@ -299,10 +295,10 @@ class AIModelRouter {
       throw new Error('No AI models available');
     }
 
-    logger.info('Processing AI request', 'ai-router', { 
-      taskType: request.taskType, 
+    logger.info('Processing AI request', 'ai-router', {
+      taskType: request.taskType,
       model: selectedModel.name,
-      priority: request.priority 
+      priority: request.priority,
     });
 
     // Execute request
@@ -315,9 +311,9 @@ class AIModelRouter {
   }
 
   public getCacheStats() {
-    const hitRate = this.cacheStats.totalRequests > 0 
-      ? (this.cacheStats.hits / this.cacheStats.totalRequests) * 100 
-      : 0;
+    const hitRate = this.cacheStats.totalRequests > 0 ?
+      (this.cacheStats.hits / this.cacheStats.totalRequests) * 100 :
+      0;
 
     return {
       ...this.cacheStats,
@@ -360,7 +356,7 @@ class AIModelRouter {
 export const aiRouter = AIModelRouter.getInstance();
 
 // Convenience functions
-export const generateCode = async (prompt: string, language = 'javascript', context?: string) => {
+export const generateCode = async(prompt: string, language = 'javascript', context?: string) => {
   return aiRouter.processRequest({
     prompt,
     context,
@@ -370,7 +366,7 @@ export const generateCode = async (prompt: string, language = 'javascript', cont
   });
 };
 
-export const refactorCode = async (code: string, instructions: string, language = 'javascript') => {
+export const refactorCode = async(code: string, instructions: string, language = 'javascript') => {
   return aiRouter.processRequest({
     prompt: code,
     context: instructions,
@@ -380,7 +376,7 @@ export const refactorCode = async (code: string, instructions: string, language 
   });
 };
 
-export const explainCode = async (code: string, language = 'javascript') => {
+export const explainCode = async(code: string, language = 'javascript') => {
   return aiRouter.processRequest({
     prompt: code,
     taskType: 'code_explanation',
@@ -389,7 +385,7 @@ export const explainCode = async (code: string, language = 'javascript') => {
   });
 };
 
-export const debugCode = async (code: string, error: string, language = 'javascript') => {
+export const debugCode = async(code: string, error: string, language = 'javascript') => {
   return aiRouter.processRequest({
     prompt: code,
     context: error,
@@ -399,7 +395,7 @@ export const debugCode = async (code: string, error: string, language = 'javascr
   });
 };
 
-export const optimizeCode = async (code: string, language = 'javascript') => {
+export const optimizeCode = async(code: string, language = 'javascript') => {
   return aiRouter.processRequest({
     prompt: code,
     taskType: 'code_optimization',
@@ -408,7 +404,7 @@ export const optimizeCode = async (code: string, language = 'javascript') => {
   });
 };
 
-export const generateTests = async (code: string, language = 'javascript', testFramework = 'jest') => {
+export const generateTests = async(code: string, language = 'javascript', testFramework = 'jest') => {
   return aiRouter.processRequest({
     prompt: code,
     context: testFramework,

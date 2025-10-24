@@ -159,7 +159,7 @@ export class FeatureFlagManager {
 
   public isEnabled(flagName: string): boolean {
     const flag = this.flags[flagName];
-    if (!flag) return false;
+    if (!flag) {return false;}
 
     // Check environment
     const currentEnv = process.env.NODE_ENV as 'development' | 'staging' | 'production';

@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "../../../../components/ui/card";
-import { Key, Plus, Copy, Trash2, Eye, EyeOff } from "lucide-react";
-import { useToast } from "../hooks/useToast";
-import { settingsService } from "../../../../lib/validation";
-import { APIKey } from "../../../../types/settings";
+import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Copy, Eye, EyeOff, Key, Plus, Trash2 } from 'lucide-react';
+import { useToast } from '../hooks/useToast';
+import { settingsService } from '../../../../lib/validation';
+import { APIKey } from '../../../../types/settings';
 
 export default function APIKeysSection() {
   const toast = useToast();
@@ -116,7 +116,7 @@ export default function APIKeysSection() {
             <div className="space-y-3">
               {apiKeys.map((apiKey) => {
                 const isVisible = visibleKeys.has(apiKey.id);
-                
+
                 return (
                   <div
                     key={apiKey.id}
@@ -135,8 +135,8 @@ export default function APIKeysSection() {
                       <button
                         onClick={() => toggleKeyVisibility(apiKey.id)}
                         className="p-2 hover:bg-white/10 rounded-lg transition-colors"
-                        aria-label={isVisible ? "Verberg API key" : "Toon API key"}
-                        title={isVisible ? "Verberg API key" : "Toon API key"}
+                        aria-label={isVisible ? 'Verberg API key' : 'Toon API key'}
+                        title={isVisible ? 'Verberg API key' : 'Toon API key'}
                       >
                         {isVisible ? (
                           <EyeOff className="h-4 w-4 text-muted-foreground" />
@@ -170,7 +170,7 @@ export default function APIKeysSection() {
           {/* Security Warning */}
           <div className="mt-6 p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
             <p className="text-yellow-300 text-sm">
-              ⚠️ <strong>Belangrijk:</strong> Deel je API keys nooit met anderen en bewaar ze veilig. 
+              ⚠️ <strong>Belangrijk:</strong> Deel je API keys nooit met anderen en bewaar ze veilig.
               Als een key gecompromitteerd is, verwijder deze dan onmiddellijk.
             </p>
           </div>

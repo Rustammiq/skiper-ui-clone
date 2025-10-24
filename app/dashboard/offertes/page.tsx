@@ -1,33 +1,34 @@
-"use client";
-import { useState, useEffect } from 'react';
+'use client';
+
+import { useEffect, useState } from 'react';
 import { useTheme } from '../../../contexts/ThemeContext';
-import DashboardCard from "../components/DashboardCard";
-import { 
-  FileText, Euro, Target, Clock, Users, Zap, Download, Filter, Search, 
-  Plus, ChevronDown, ExternalLink, Loader2, BarChart3, TrendingUp, 
-  Brain, Send, MessageCircle, Eye, Edit, Trash2, Copy, RefreshCw
+import DashboardCard from '../components/DashboardCard';
+import {
+  BarChart3, Brain, ChevronDown, Clock, Copy, Download, Edit, Euro, ExternalLink,
+  Eye, FileText, Filter, Loader2, MessageCircle, Plus,
+  RefreshCw, Search, Send, Target, Trash2, TrendingUp, Users, Zap,
 } from 'lucide-react';
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { toast } from "sonner";
-import { quoteGenerator } from "@/lib/ai/quote-generator";
-import { advancedPDFGenerator } from "@/lib/pdf/advanced-pdf-generator";
-import { quoteEmailService } from "@/lib/email/quote-email-service";
-import { whatsappService } from "@/lib/whatsapp/whatsapp-service";
-import { customerDatabaseService } from "@/lib/database/customer-database";
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { toast } from 'sonner';
+import { quoteGenerator } from '@/lib/ai/quote-generator';
+import { advancedPDFGenerator } from '@/lib/pdf/advanced-pdf-generator';
+import { quoteEmailService } from '@/lib/email/quote-email-service';
+import { whatsappService } from '@/lib/whatsapp/whatsapp-service';
+import { customerDatabaseService } from '@/lib/database/customer-database';
 
 export default function OffertesPage() {
   const { theme } = useTheme();
-  
+
   const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [offers, setOffers] = useState<any[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
   const [selectedOffer, setSelectedOffer] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState('overview');
 
   // Mock data voor offertes (uitgebreid met AI features)
   const mockOffers = [
@@ -46,9 +47,9 @@ export default function OffertesPage() {
       items: [
         { description: 'Website ontwikkeling', quantity: 8, unitPrice: 85, totalPrice: 680 },
         { description: 'Responsive design', quantity: 1, unitPrice: 200, totalPrice: 200 },
-        { description: 'SEO optimalisatie', quantity: 1, unitPrice: 150, totalPrice: 150 }
+        { description: 'SEO optimalisatie', quantity: 1, unitPrice: 150, totalPrice: 150 },
       ],
-      notes: 'AI gegenereerd op basis van spraakopname'
+      notes: 'AI gegenereerd op basis van spraakopname',
     },
     {
       id: 'Q20250002',
@@ -64,9 +65,9 @@ export default function OffertesPage() {
       template: 'consulting',
       items: [
         { description: 'Strategisch advies', quantity: 8, unitPrice: 150, totalPrice: 1200 },
-        { description: 'Marktonderzoek', quantity: 4, unitPrice: 100, totalPrice: 400 }
+        { description: 'Marktonderzoek', quantity: 4, unitPrice: 100, totalPrice: 400 },
       ],
-      notes: 'Template toegepast: Consulting & Advies'
+      notes: 'Template toegepast: Consulting & Advies',
     },
     {
       id: 'Q20250003',
@@ -83,10 +84,10 @@ export default function OffertesPage() {
       items: [
         { description: 'E-commerce website ontwikkeling', quantity: 15, unitPrice: 95, totalPrice: 1425 },
         { description: 'Betaling integratie', quantity: 1, unitPrice: 200, totalPrice: 200 },
-        { description: 'Product catalogus setup', quantity: 1, unitPrice: 50, totalPrice: 50 }
+        { description: 'Product catalogus setup', quantity: 1, unitPrice: 50, totalPrice: 50 },
       ],
-      notes: 'AI gegenereerd met foto analyse'
-    }
+      notes: 'AI gegenereerd met foto analyse',
+    },
   ];
 
   const stats = {
@@ -97,12 +98,12 @@ export default function OffertesPage() {
     avgValue: 4250,
     acceptanceRate: 67,
     aiGenerated: 9,
-    avgConfidence: 88
+    avgConfidence: 88,
   };
 
   // Load data on component mount
   useEffect(() => {
-    const loadData = async () => {
+    const loadData = async() => {
       setIsLoading(true);
       try {
         const customersData = await customerDatabaseService.getCustomers();
@@ -115,18 +116,18 @@ export default function OffertesPage() {
         setIsLoading(false);
       }
     };
-    
+
     loadData();
   }, []);
 
   // AI Actions
-  const handleAIGenerate = async (offerId: string) => {
+  const handleAIGenerate = async(offerId: string) => {
     try {
       const offer = offers.find(o => o.id === offerId);
-      if (!offer) return;
+      if (!offer) {return;}
 
       const customer = customers.find(c => c.id === offer.clientId);
-      if (!customer) return;
+      if (!customer) {return;}
 
       const quoteRequest = {
         title: offer.title,
@@ -135,19 +136,18 @@ export default function OffertesPage() {
           name: customer.name,
           email: customer.email,
           phone: customer.phone,
-          company: customer.company
-        }
+          company: customer.company,
+        },
       };
 
       const newQuote = await quoteGenerator.generateQuote(quoteRequest);
-      
+
       // Update the offer with new AI generated data
-      setOffers(prev => prev.map(o => 
-        o.id === offerId 
-          ? { ...o, ...newQuote, aiGenerated: true, confidence: newQuote.confidence }
-          : o
+      setOffers(prev => prev.map(o => o.id === offerId ?
+        { ...o, ...newQuote, aiGenerated: true, confidence: newQuote.confidence } :
+        o,
       ));
-      
+
       toast.success('Offerte opnieuw gegenereerd met AI!');
     } catch (error) {
       console.error('Error regenerating offer:', error);
@@ -155,7 +155,7 @@ export default function OffertesPage() {
     }
   };
 
-  const handleDownloadPDF = async (offer: any) => {
+  const handleDownloadPDF = async(offer: any) => {
     try {
       const quoteData = {
         id: offer.id,
@@ -165,7 +165,7 @@ export default function OffertesPage() {
           name: offer.client,
           email: customers.find(c => c.id === offer.clientId)?.email || '',
           phone: customers.find(c => c.id === offer.clientId)?.phone || '',
-          company: customers.find(c => c.id === offer.clientId)?.company || ''
+          company: customers.find(c => c.id === offer.clientId)?.company || '',
         },
         items: offer.items || [],
         subtotal: offer.amount / 1.21,
@@ -175,7 +175,7 @@ export default function OffertesPage() {
         validUntil: offer.dueDate,
         terms: ['Offerte is 30 dagen geldig', 'Betaling binnen 14 dagen na factuur'],
         generatedAt: offer.createdDate,
-        confidence: offer.confidence || 0.8
+        confidence: offer.confidence || 0.8,
       };
 
       await advancedPDFGenerator.downloadPDF(quoteData, `offerte-${offer.id}.pdf`);
@@ -186,7 +186,7 @@ export default function OffertesPage() {
     }
   };
 
-  const handleSendEmail = async (offer: any) => {
+  const handleSendEmail = async(offer: any) => {
     try {
       const customer = customers.find(c => c.id === offer.clientId);
       if (!customer?.email) {
@@ -202,7 +202,7 @@ export default function OffertesPage() {
           name: offer.client,
           email: customer.email,
           phone: customer.phone || '',
-          company: customer.company || ''
+          company: customer.company || '',
         },
         items: offer.items || [],
         subtotal: offer.amount / 1.21,
@@ -212,7 +212,7 @@ export default function OffertesPage() {
         validUntil: offer.dueDate,
         terms: ['Offerte is 30 dagen geldig', 'Betaling binnen 14 dagen na factuur'],
         generatedAt: offer.createdDate,
-        confidence: offer.confidence || 0.8
+        confidence: offer.confidence || 0.8,
       };
 
       const success = await quoteEmailService.sendQuoteEmail(quoteData);
@@ -227,7 +227,7 @@ export default function OffertesPage() {
     }
   };
 
-  const handleSendWhatsApp = async (offer: any) => {
+  const handleSendWhatsApp = async(offer: any) => {
     try {
       const customer = customers.find(c => c.id === offer.clientId);
       if (!customer?.phone) {
@@ -243,7 +243,7 @@ export default function OffertesPage() {
           name: offer.client,
           email: customer.email || '',
           phone: customer.phone,
-          company: customer.company || ''
+          company: customer.company || '',
         },
         items: offer.items || [],
         subtotal: offer.amount / 1.21,
@@ -253,7 +253,7 @@ export default function OffertesPage() {
         validUntil: offer.dueDate,
         terms: ['Offerte is 30 dagen geldig', 'Betaling binnen 14 dagen na factuur'],
         generatedAt: offer.createdDate,
-        confidence: offer.confidence || 0.8
+        confidence: offer.confidence || 0.8,
       };
 
       const success = await whatsappService.sendQuoteMessage(quoteData);
@@ -274,9 +274,9 @@ export default function OffertesPage() {
       id: `Q${new Date().getFullYear()}${String(new Date().getMonth() + 1).padStart(2, '0')}${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`,
       status: 'draft',
       createdDate: new Date().toISOString().split('T')[0],
-      dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+      dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
     };
-    
+
     setOffers(prev => [newOffer, ...prev]);
     toast.success('Offerte gedupliceerd!');
   };
@@ -310,9 +310,9 @@ export default function OffertesPage() {
             />
           </div>
 
-          <Button 
+          <Button
             variant="outline"
-            onClick={async () => {
+            onClick={async() => {
               setIsLoading(true);
               try {
                 // Simulate AI analysis
@@ -335,7 +335,7 @@ export default function OffertesPage() {
             <span className="hidden sm:inline">AI Analyse</span>
             <span className="sm:hidden">AI</span>
           </Button>
-          
+
           <Link href="/dashboard/quote-generator">
             <Button className="bg-orange-600 hover:bg-orange-700 text-white">
               <Plus className="h-4 w-4 mr-2" />
@@ -386,7 +386,7 @@ export default function OffertesPage() {
             Offertes Lijst ({mockOffers.length})
           </h3>
         </div>
-        
+
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-white/5">
@@ -436,29 +436,29 @@ export default function OffertesPage() {
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground group-hover:text-chart-2 transition-colors">
                     {new Intl.NumberFormat('nl-NL', {
                       style: 'currency',
-                      currency: 'EUR'
+                      currency: 'EUR',
                     }).format(offer.amount)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
-                      offer.status === 'accepted' 
-                        ? 'bg-chart-2/20 text-chart-2 border border-green-500/30'
-                        : offer.status === 'sent'
-                        ? 'bg-primary/20 text-primary border border-primary/30'
-                        : offer.status === 'draft'
-                        ? 'bg-background0/20 text-muted-foreground border border-border/30'
-                        : 'bg-red-500/20 text-red-300 border border-red-500/30'
+                      offer.status === 'accepted' ?
+                        'bg-chart-2/20 text-chart-2 border border-green-500/30' :
+                        offer.status === 'sent' ?
+                          'bg-primary/20 text-primary border border-primary/30' :
+                          offer.status === 'draft' ?
+                            'bg-background0/20 text-muted-foreground border border-border/30' :
+                            'bg-red-500/20 text-red-300 border border-red-500/30'
                     }`}>
-                      {offer.status === 'accepted' ? 'Geaccepteerd' : 
-                       offer.status === 'sent' ? 'Verzonden' :
-                       offer.status === 'draft' ? 'Concept' : 'Verlopen'}
+                      {offer.status === 'accepted' ? 'Geaccepteerd' :
+                        offer.status === 'sent' ? 'Verzonden' :
+                          offer.status === 'draft' ? 'Concept' : 'Verlopen'}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="space-y-1">
                       {offer.aiGenerated && (
                         <div className="flex items-center gap-2">
-                          <Badge variant={offer.confidence > 0.8 ? "default" : "secondary"} className="text-xs">
+                          <Badge variant={offer.confidence > 0.8 ? 'default' : 'secondary'} className="text-xs">
                             {(offer.confidence * 100).toFixed(0)}% confidence
                           </Badge>
                         </div>

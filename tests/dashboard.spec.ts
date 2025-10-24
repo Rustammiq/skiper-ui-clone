@@ -1,14 +1,14 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('Dashboard Page', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     // Simuleer ingelogde gebruiker voor dashboard toegang
     await page.addInitScript(() => {
       localStorage.setItem('user', JSON.stringify({
         id: 'demo_user_1',
         email: 'test@quotefast.nl',
         name: 'Demo Gebruiker',
-        company: 'QuoteFast Demo'
+        company: 'QuoteFast Demo',
       }));
     });
 
@@ -16,7 +16,7 @@ test.describe('Dashboard Page', () => {
     await page.goto('/dashboard');
   });
 
-  test('should load dashboard correctly for authenticated user', async ({ page }) => {
+  test('should load dashboard correctly for authenticated user', async({ page }) => {
     // Controleer of de pagina correct geladen is
     await expect(page).toHaveTitle(/QuoteFast|Dashboard/);
 
@@ -25,7 +25,7 @@ test.describe('Dashboard Page', () => {
     await expect(page.locator('text=Welkom terug')).toBeVisible();
   });
 
-  test('should display stats cards', async ({ page }) => {
+  test('should display stats cards', async({ page }) => {
     // Controleer of de belangrijkste statistieken zichtbaar zijn
     await expect(page.locator('text=Totale Omzet')).toBeVisible();
     await expect(page.locator('text=Nieuwe Klanten')).toBeVisible();
@@ -39,7 +39,7 @@ test.describe('Dashboard Page', () => {
     await expect(page.locator('text=57.3%')).toBeVisible();
   });
 
-  test('should display recent activity section', async ({ page }) => {
+  test('should display recent activity section', async({ page }) => {
     // Controleer of de recente activiteit sectie aanwezig is
     await expect(page.locator('text=Recente Activiteit')).toBeVisible();
 
@@ -49,7 +49,7 @@ test.describe('Dashboard Page', () => {
     await expect(page.locator('text=Offerte geaccepteerd')).toBeVisible();
   });
 
-  test('should show growth indicators', async ({ page }) => {
+  test('should show growth indicators', async({ page }) => {
     // Controleer of er groene pijlen/growth indicators zijn
     await expect(page.locator('text=+20.1%')).toBeVisible();
     await expect(page.locator('text=+180.1%')).toBeVisible();
@@ -57,7 +57,7 @@ test.describe('Dashboard Page', () => {
     await expect(page.locator('text=+2.1%')).toBeVisible();
   });
 
-  test('should have interactive stats cards', async ({ page }) => {
+  test('should have interactive stats cards', async({ page }) => {
     // Controleer of de stats cards hover effecten hebben (door te controleren of ze bestaan)
     const statsCards = page.locator('[class*="backdrop-blur-xl"]').all();
     await expect((await statsCards).length).toBeGreaterThan(0);
@@ -70,7 +70,7 @@ test.describe('Dashboard Page', () => {
     await expect(firstCard).toBeVisible();
   });
 
-  test('should redirect to login when not authenticated', async ({ page }) => {
+  test('should redirect to login when not authenticated', async({ page }) => {
     // Wis localStorage om uit te loggen
     await page.evaluate(() => {
       localStorage.clear();
@@ -86,19 +86,19 @@ test.describe('Dashboard Page', () => {
 });
 
 test.describe('Dashboard Navigation', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     // Simuleer ingelogde gebruiker
     await page.addInitScript(() => {
       localStorage.setItem('user', JSON.stringify({
         id: 'demo_user_1',
         email: 'test@quotefast.nl',
         name: 'Demo Gebruiker',
-        company: 'QuoteFast Demo'
+        company: 'QuoteFast Demo',
       }));
     });
   });
 
-  test('should navigate to different dashboard sections', async ({ page }) => {
+  test('should navigate to different dashboard sections', async({ page }) => {
     await page.goto('/dashboard');
 
     // Test navigatie naar verschillende secties (als ze bestaan)
@@ -108,7 +108,7 @@ test.describe('Dashboard Navigation', () => {
     await expect(page.locator('text=Dashboard')).toBeVisible();
   });
 
-  test('should maintain user session across navigation', async ({ page }) => {
+  test('should maintain user session across navigation', async({ page }) => {
     await page.goto('/dashboard');
 
     // Controleer of user informatie behouden blijft
@@ -123,18 +123,18 @@ test.describe('Dashboard Navigation', () => {
 });
 
 test.describe('Dashboard Responsive Design', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('user', JSON.stringify({
         id: 'demo_user_1',
         email: 'test@quotefast.nl',
         name: 'Demo Gebruiker',
-        company: 'QuoteFast Demo'
+        company: 'QuoteFast Demo',
       }));
     });
   });
 
-  test('should work on mobile viewport', async ({ page }) => {
+  test('should work on mobile viewport', async({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/dashboard');
 
@@ -143,7 +143,7 @@ test.describe('Dashboard Responsive Design', () => {
     await expect(page.locator('text=Totale Omzet')).toBeVisible();
   });
 
-  test('should work on tablet viewport', async ({ page }) => {
+  test('should work on tablet viewport', async({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/dashboard');
 
@@ -152,7 +152,7 @@ test.describe('Dashboard Responsive Design', () => {
     await expect(page.locator('text=Totale Omzet')).toBeVisible();
   });
 
-  test('should work on desktop viewport', async ({ page }) => {
+  test('should work on desktop viewport', async({ page }) => {
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.goto('/dashboard');
 

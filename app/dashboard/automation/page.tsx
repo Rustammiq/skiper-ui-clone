@@ -1,38 +1,38 @@
-"use client"
+'use client';
 
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { 
-  Brain, 
-  Zap, 
-  Play, 
-  Pause, 
-  Settings, 
-  Plus, 
-  Edit, 
-  Trash2, 
-  CheckCircle, 
-  XCircle, 
-  Clock,
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
   Activity,
+  Brain,
+  CheckCircle,
+  Clock,
+  Edit,
+  FileText,
   Mail,
   MessageSquare,
-  FileText,
+  Pause,
+  Play,
+  Plus,
+  Settings,
+  Trash2,
+  TrendingUp,
   Users,
-  TrendingUp
-} from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Progress } from "@/components/ui/progress"
-import { Switch } from "@/components/ui/switch"
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { toast } from "sonner"
+  XCircle,
+  Zap,
+} from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Progress } from '@/components/ui/progress';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { toast } from 'sonner';
 
 interface AutomationRule {
   id: string;
@@ -66,17 +66,17 @@ interface AutomationExecution {
 }
 
 export default function AutomationDashboard() {
-  const [rules, setRules] = useState<AutomationRule[]>([])
-  const [executions, setExecutions] = useState<AutomationExecution[]>([])
-  const [isEngineRunning, setIsEngineRunning] = useState(true)
-  const [activeTab, setActiveTab] = useState("overview")
-  const [showCreateRule, setShowCreateRule] = useState(false)
+  const [rules, setRules] = useState<AutomationRule[]>([]);
+  const [executions, setExecutions] = useState<AutomationExecution[]>([]);
+  const [isEngineRunning, setIsEngineRunning] = useState(true);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [showCreateRule, setShowCreateRule] = useState(false);
 
   useEffect(() => {
-    loadAutomationData()
-  }, [])
+    loadAutomationData();
+  }, []);
 
-  const loadAutomationData = async () => {
+  const loadAutomationData = async() => {
     try {
       // Simulate loading automation data
       const mockRules: AutomationRule[] = [
@@ -88,12 +88,12 @@ export default function AutomationDashboard() {
           actions: [
             { type: 'send_email', config: { template: 'welcome-lead' } },
             { type: 'send_whatsapp', config: { template: 'lead-intro' } },
-            { type: 'create_task', config: { title: 'Follow-up nieuwe lead' } }
+            { type: 'create_task', config: { title: 'Follow-up nieuwe lead' } },
           ],
           enabled: true,
           createdAt: '2024-01-15T10:00:00Z',
           lastExecuted: '2024-01-23T14:30:00Z',
-          executionCount: 47
+          executionCount: 47,
         },
         {
           id: 'invoice-automation',
@@ -102,12 +102,12 @@ export default function AutomationDashboard() {
           trigger: { type: 'payment_received', name: 'Betaling Ontvangen' },
           actions: [
             { type: 'create_invoice', config: { template: 'standard-invoice' } },
-            { type: 'send_email', config: { template: 'payment-confirmation' } }
+            { type: 'send_email', config: { template: 'payment-confirmation' } },
           ],
           enabled: true,
           createdAt: '2024-01-10T09:00:00Z',
           lastExecuted: '2024-01-23T16:45:00Z',
-          executionCount: 23
+          executionCount: 23,
         },
         {
           id: 'email-response',
@@ -115,12 +115,12 @@ export default function AutomationDashboard() {
           description: 'Automatische email responses met AI',
           trigger: { type: 'email_received', name: 'Email Ontvangen' },
           actions: [
-            { type: 'send_email', config: { useAI: true, template: 'ai-response' } }
+            { type: 'send_email', config: { useAI: true, template: 'ai-response' } },
           ],
           enabled: false,
           createdAt: '2024-01-20T11:00:00Z',
           lastExecuted: '2024-01-22T10:15:00Z',
-          executionCount: 156
+          executionCount: 156,
         },
         {
           id: 'whatsapp-automation',
@@ -128,14 +128,14 @@ export default function AutomationDashboard() {
           description: 'Automatische WhatsApp responses',
           trigger: { type: 'webhook', name: 'WhatsApp Bericht Ontvangen' },
           actions: [
-            { type: 'send_whatsapp', config: { useAI: true, template: 'whatsapp-auto-response' } }
+            { type: 'send_whatsapp', config: { useAI: true, template: 'whatsapp-auto-response' } },
           ],
           enabled: true,
           createdAt: '2024-01-18T15:30:00Z',
           lastExecuted: '2024-01-23T17:20:00Z',
-          executionCount: 89
-        }
-      ]
+          executionCount: 89,
+        },
+      ];
 
       const mockExecutions: AutomationExecution[] = [
         {
@@ -147,8 +147,8 @@ export default function AutomationDashboard() {
           results: [
             { actionId: 'welcome-email', status: 'success' },
             { actionId: 'whatsapp-intro', status: 'success' },
-            { actionId: 'create-followup-task', status: 'success' }
-          ]
+            { actionId: 'create-followup-task', status: 'success' },
+          ],
         },
         {
           id: 'exec-2',
@@ -158,8 +158,8 @@ export default function AutomationDashboard() {
           endTime: '2024-01-23T16:45:08Z',
           results: [
             { actionId: 'create-invoice', status: 'success' },
-            { actionId: 'payment-confirmation', status: 'success' }
-          ]
+            { actionId: 'payment-confirmation', status: 'success' },
+          ],
         },
         {
           id: 'exec-3',
@@ -169,56 +169,55 @@ export default function AutomationDashboard() {
           endTime: '2024-01-23T17:20:05Z',
           error: 'WhatsApp API rate limit exceeded',
           results: [
-            { actionId: 'whatsapp-ai-response', status: 'failed' }
-          ]
-        }
-      ]
+            { actionId: 'whatsapp-ai-response', status: 'failed' },
+          ],
+        },
+      ];
 
-      setRules(mockRules)
-      setExecutions(mockExecutions)
+      setRules(mockRules);
+      setExecutions(mockExecutions);
     } catch (error) {
-      console.error('Failed to load automation data:', error)
-      toast.error('Fout bij het laden van automatisering data')
+      console.error('Failed to load automation data:', error);
+      toast.error('Fout bij het laden van automatisering data');
     }
-  }
+  };
 
-  const toggleRule = async (ruleId: string) => {
+  const toggleRule = async(ruleId: string) => {
     try {
-      setRules(prev => prev.map(rule => 
-        rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule
-      ))
-      toast.success('Regel status bijgewerkt')
+      setRules(prev => prev.map(rule => rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule,
+      ));
+      toast.success('Regel status bijgewerkt');
     } catch (error) {
-      toast.error('Fout bij het bijwerken van regel')
+      toast.error('Fout bij het bijwerken van regel');
     }
-  }
+  };
 
-  const deleteRule = async (ruleId: string) => {
+  const deleteRule = async(ruleId: string) => {
     try {
-      setRules(prev => prev.filter(rule => rule.id !== ruleId))
-      toast.success('Regel verwijderd')
+      setRules(prev => prev.filter(rule => rule.id !== ruleId));
+      toast.success('Regel verwijderd');
     } catch (error) {
-      toast.error('Fout bij het verwijderen van regel')
+      toast.error('Fout bij het verwijderen van regel');
     }
-  }
+  };
 
-  const executeRule = async (ruleId: string) => {
+  const executeRule = async(ruleId: string) => {
     try {
       // Use demo trigger endpoint for testing
       const response = await fetch('/api/demo/trigger-automation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          triggerType: ruleId === 'lead-follow-up' ? 'lead' : 
-                     ruleId === 'invoice-automation' ? 'payment' :
-                     ruleId === 'email-response' ? 'email' :
-                     ruleId === 'whatsapp-automation' ? 'whatsapp' : 'lead',
+          triggerType: ruleId === 'lead-follow-up' ? 'lead' :
+            ruleId === 'invoice-automation' ? 'payment' :
+              ruleId === 'email-response' ? 'email' :
+                ruleId === 'whatsapp-automation' ? 'whatsapp' : 'lead',
           customerData: {
             name: 'Demo User',
             email: 'demo@example.com',
-            company: 'Demo Company'
-          }
-        })
+            company: 'Demo Company',
+          },
+        }),
       });
 
       const data = await response.json();
@@ -231,52 +230,52 @@ export default function AutomationDashboard() {
     } catch (error) {
       toast.error('Fout bij het uitvoeren van regel');
     }
-  }
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'completed': return 'bg-green-500'
-      case 'running': return 'bg-blue-500'
-      case 'failed': return 'bg-red-500'
-      case 'pending': return 'bg-yellow-500'
-      default: return 'bg-gray-500'
+      case 'completed': return 'bg-green-500';
+      case 'running': return 'bg-blue-500';
+      case 'failed': return 'bg-red-500';
+      case 'pending': return 'bg-yellow-500';
+      default: return 'bg-gray-500';
     }
-  }
+  };
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case 'completed': return 'Voltooid'
-      case 'running': return 'Bezig'
-      case 'failed': return 'Gefaald'
-      case 'pending': return 'Wachtend'
-      default: return 'Onbekend'
+      case 'completed': return 'Voltooid';
+      case 'running': return 'Bezig';
+      case 'failed': return 'Gefaald';
+      case 'pending': return 'Wachtend';
+      default: return 'Onbekend';
     }
-  }
+  };
 
   const getTriggerIcon = (type: string) => {
     switch (type) {
-      case 'lead_created': return <Users className="h-4 w-4" />
-      case 'email_received': return <Mail className="h-4 w-4" />
-      case 'payment_received': return <TrendingUp className="h-4 w-4" />
-      case 'webhook': return <Zap className="h-4 w-4" />
-      default: return <Activity className="h-4 w-4" />
+      case 'lead_created': return <Users className="h-4 w-4" />;
+      case 'email_received': return <Mail className="h-4 w-4" />;
+      case 'payment_received': return <TrendingUp className="h-4 w-4" />;
+      case 'webhook': return <Zap className="h-4 w-4" />;
+      default: return <Activity className="h-4 w-4" />;
     }
-  }
+  };
 
   const getActionIcon = (type: string) => {
     switch (type) {
-      case 'send_email': return <Mail className="h-4 w-4" />
-      case 'send_whatsapp': return <MessageSquare className="h-4 w-4" />
-      case 'create_task': return <CheckCircle className="h-4 w-4" />
-      case 'create_invoice': return <FileText className="h-4 w-4" />
-      default: return <Activity className="h-4 w-4" />
+      case 'send_email': return <Mail className="h-4 w-4" />;
+      case 'send_whatsapp': return <MessageSquare className="h-4 w-4" />;
+      case 'create_task': return <CheckCircle className="h-4 w-4" />;
+      case 'create_invoice': return <FileText className="h-4 w-4" />;
+      default: return <Activity className="h-4 w-4" />;
     }
-  }
+  };
 
-  const totalExecutions = executions.length
-  const successfulExecutions = executions.filter(e => e.status === 'completed').length
-  const failedExecutions = executions.filter(e => e.status === 'failed').length
-  const successRate = totalExecutions > 0 ? (successfulExecutions / totalExecutions) * 100 : 0
+  const totalExecutions = executions.length;
+  const successfulExecutions = executions.filter(e => e.status === 'completed').length;
+  const failedExecutions = executions.filter(e => e.status === 'failed').length;
+  const successRate = totalExecutions > 0 ? (successfulExecutions / totalExecutions) * 100 : 0;
 
   return (
     <div className="container mx-auto p-6">
@@ -300,7 +299,7 @@ export default function AutomationDashboard() {
             </div>
             <Button
               onClick={() => setIsEngineRunning(!isEngineRunning)}
-              variant={isEngineRunning ? "destructive" : "default"}
+              variant={isEngineRunning ? 'destructive' : 'default'}
               size="sm"
             >
               {isEngineRunning ? <Pause className="h-4 w-4 mr-2" /> : <Play className="h-4 w-4 mr-2" />}
@@ -387,7 +386,7 @@ export default function AutomationDashboard() {
             <CardContent>
               <div className="space-y-4">
                 {executions.slice(0, 5).map((execution) => {
-                  const rule = rules.find(r => r.id === execution.ruleId)
+                  const rule = rules.find(r => r.id === execution.ruleId);
                   return (
                     <div key={execution.id} className="flex items-center justify-between p-3 border rounded-lg">
                       <div className="flex items-center gap-3">
@@ -408,7 +407,7 @@ export default function AutomationDashboard() {
                         )}
                       </div>
                     </div>
-                  )
+                  );
                 })}
               </div>
             </CardContent>
@@ -500,7 +499,7 @@ export default function AutomationDashboard() {
             <CardContent>
               <div className="space-y-4">
                 {executions.map((execution) => {
-                  const rule = rules.find(r => r.id === execution.ruleId)
+                  const rule = rules.find(r => r.id === execution.ruleId);
                   return (
                     <div key={execution.id} className="border rounded-lg p-4">
                       <div className="flex items-center justify-between mb-3">
@@ -517,7 +516,7 @@ export default function AutomationDashboard() {
                           {getStatusText(execution.status)}
                         </Badge>
                       </div>
-                      
+
                       {execution.error && (
                         <Alert className="mb-3">
                           <XCircle className="h-4 w-4" />
@@ -544,7 +543,7 @@ export default function AutomationDashboard() {
                         <div>
                           <Label className="text-sm font-medium">Tijdsduur</Label>
                           <p className="text-sm text-muted-foreground mt-1">
-                            {execution.endTime ? 
+                            {execution.endTime ?
                               `${Math.round((new Date(execution.endTime).getTime() - new Date(execution.startTime).getTime()) / 1000)}s` :
                               'Bezig...'
                             }
@@ -552,7 +551,7 @@ export default function AutomationDashboard() {
                         </div>
                       </div>
                     </div>
-                  )
+                  );
                 })}
               </div>
             </CardContent>
@@ -571,10 +570,10 @@ export default function AutomationDashboard() {
               <CardContent>
                 <div className="space-y-4">
                   {rules.map((rule) => {
-                    const ruleExecutions = executions.filter(e => e.ruleId === rule.id)
-                    const successful = ruleExecutions.filter(e => e.status === 'completed').length
-                    const total = ruleExecutions.length
-                    const rate = total > 0 ? (successful / total) * 100 : 0
+                    const ruleExecutions = executions.filter(e => e.ruleId === rule.id);
+                    const successful = ruleExecutions.filter(e => e.status === 'completed').length;
+                    const total = ruleExecutions.length;
+                    const rate = total > 0 ? (successful / total) * 100 : 0;
 
                     return (
                       <div key={rule.id} className="space-y-2">
@@ -584,7 +583,7 @@ export default function AutomationDashboard() {
                         </div>
                         <Progress value={rate} />
                       </div>
-                    )
+                    );
                   })}
                 </div>
               </CardContent>
@@ -600,9 +599,8 @@ export default function AutomationDashboard() {
               <CardContent>
                 <div className="space-y-4">
                   {['send_email', 'send_whatsapp', 'create_task', 'create_invoice'].map((actionType) => {
-                    const count = rules.reduce((acc, rule) => 
-                      acc + rule.actions.filter(action => action.type === actionType).length, 0
-                    )
+                    const count = rules.reduce((acc, rule) => acc + rule.actions.filter(action => action.type === actionType).length, 0,
+                    );
                     return (
                       <div key={actionType} className="flex justify-between items-center">
                         <div className="flex items-center gap-2">
@@ -611,7 +609,7 @@ export default function AutomationDashboard() {
                         </div>
                         <Badge variant="secondary">{count}</Badge>
                       </div>
-                    )
+                    );
                   })}
                 </div>
               </CardContent>
@@ -620,5 +618,5 @@ export default function AutomationDashboard() {
         </TabsContent>
       </Tabs>
     </div>
-  )
+  );
 }

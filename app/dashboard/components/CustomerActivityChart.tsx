@@ -1,16 +1,17 @@
-"use client";
+'use client';
+
 import { memo } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { useTheme } from '../../../contexts/ThemeContext';
-import { Users, Activity } from 'lucide-react';
-import { CustomTooltip, CustomLegend } from './ChartUtils';
+import { Activity, Users } from 'lucide-react';
+import { CustomLegend, CustomTooltip } from './ChartUtils';
 
 // TODO: Replace with actual data from your API
 const data = [
   { name: 'Nieuwe Klanten', value: 45, color: '#10b981' },
   { name: 'Actieve Klanten', value: 120, color: '#3b82f6' },
   { name: 'Inactieve Klanten', value: 25, color: '#f59e0b' },
-  { name: 'VIP Klanten', value: 15, color: '#8b5cf6' }
+  { name: 'VIP Klanten', value: 15, color: '#8b5cf6' },
 ];
 
 // TODO: Replace with actual data from your API
@@ -19,7 +20,7 @@ const activityData = [
   { name: 'Factuur Betalingen', value: 28, color: '#3b82f6' },
   { name: 'Support Tickets', value: 18, color: '#f59e0b' },
   { name: 'Account Updates', value: 12, color: '#8b5cf6' },
-  { name: 'Login Activiteit', value: 7, color: '#ef4444' }
+  { name: 'Login Activiteit', value: 7, color: '#ef4444' },
 ];
 
 function CustomerActivityChart() {
@@ -28,9 +29,9 @@ function CustomerActivityChart() {
 
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">

@@ -1,5 +1,5 @@
-import { Badge } from "@/components/ui/badge"
-import { Sparkles } from "lucide-react"
+import { Badge } from '@/components/ui/badge';
+import { Sparkles } from 'lucide-react';
 
 export default function HomeBadge() {
   return (
@@ -10,5 +10,5 @@ export default function HomeBadge() {
       <Sparkles className="w-3 h-3 mr-1" />
       New UI Library
     </Badge>
-  )
+  );
 }

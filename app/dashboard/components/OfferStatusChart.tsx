@@ -1,5 +1,6 @@
-"use client";
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
+'use client';
+
+import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { FileText, TrendingUp } from 'lucide-react';
 
@@ -8,25 +9,25 @@ const data = [
   { name: 'Verzonden', value: 2, color: '#3b82f6' },
   { name: 'Concept', value: 1, color: '#f59e0b' },
   { name: 'Afgewezen', value: 1, color: '#ef4444' },
-  { name: 'Vervallen', value: 1, color: '#6b7280' }
+  { name: 'Vervallen', value: 1, color: '#6b7280' },
 ];
 
 export default function OfferStatusChart() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  
+
   const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
+    if (active && payload?.length) {
       const data = payload[0];
       return (
         <div className={`p-3 rounded-lg shadow-lg border ${
-          isDark 
-            ? 'bg-card border-border text-foreground' 
-            : 'bg-white border-border text-muted-foreground'
+          isDark ?
+            'bg-card border-border text-foreground' :
+            'bg-white border-border text-muted-foreground'
         }`}>
           <div className="flex items-center gap-2">
-            <div 
-              className="w-3 h-3 rounded-full" 
+            <div
+              className="w-3 h-3 rounded-full"
               style={{ backgroundColor: data.payload.color }}
             ></div>
             <span className="font-semibold">{data.name}</span>
@@ -45,8 +46,8 @@ export default function OfferStatusChart() {
       <div className="flex flex-wrap gap-4 justify-center mt-4">
         {payload.map((entry: any, index: number) => (
           <div key={index} className="flex items-center gap-2">
-            <div 
-              className="w-3 h-3 rounded-full" 
+            <div
+              className="w-3 h-3 rounded-full"
               style={{ backgroundColor: entry.color }}
             ></div>
             <span className={`text-sm ${isDark ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
@@ -60,9 +61,9 @@ export default function OfferStatusChart() {
 
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">

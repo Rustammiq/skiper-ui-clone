@@ -1,8 +1,9 @@
-"use client";
-import { useState, useRef } from 'react';
-import { useTheme } from "../../../contexts/ThemeContext";
-import { Code, Bot, Zap, Plus, Search, Play, Copy, Download, RefreshCw, CheckCircle, AlertCircle, Star, MessageSquare, Lightbulb, FileText, Bug, Shield, Rocket } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+'use client';
+
+import { useRef, useState } from 'react';
+import { useTheme } from '../../../contexts/ThemeContext';
+import { AlertCircle, Bot, Bug, CheckCircle, Code, Copy, Download, FileText, Lightbulb, MessageSquare, Play, Plus, RefreshCw, Rocket, Search, Shield, Star, Zap } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { toast } from 'sonner';
 
 interface CodeSuggestion {
@@ -44,46 +45,46 @@ export default function AICodingPage() {
       description: 'Genereer code met AI op basis van natuurlijke taal',
       icon: <Code className="h-6 w-6" />,
       status: 'active',
-      usage: '127 generaties vandaag'
+      usage: '127 generaties vandaag',
     },
     {
       title: 'Code Review',
       description: 'Automatische code review met AI-analyse',
       icon: <Bot className="h-6 w-6" />,
       status: 'active',
-      usage: '23 reviews vandaag'
+      usage: '23 reviews vandaag',
     },
     {
       title: 'Smart Suggestions',
       description: 'AI-powered code suggesties en optimalisaties',
       icon: <Zap className="h-6 w-6" />,
       status: 'active',
-      usage: '45 suggesties vandaag'
+      usage: '45 suggesties vandaag',
     },
     {
       title: 'Bug Detection',
       description: 'Automatische bug detectie en fixes',
       icon: <Bug className="h-6 w-6" />,
       status: 'active',
-      usage: '8 bugs gevonden'
+      usage: '8 bugs gevonden',
     },
     {
       title: 'Security Scan',
       description: 'Security vulnerabilities detectie',
       icon: <Shield className="h-6 w-6" />,
       status: 'active',
-      usage: '3 issues gevonden'
+      usage: '3 issues gevonden',
     },
     {
       title: 'Performance Boost',
       description: 'Code optimalisatie voor betere performance',
       icon: <Rocket className="h-6 w-6" />,
       status: 'active',
-      usage: '12 optimalisaties'
-    }
+      usage: '12 optimalisaties',
+    },
   ];
 
-  const generateCode = async () => {
+  const generateCode = async() => {
     if (!codeInput.trim()) {
       toast.error('Voer een beschrijving in voor de code');
       return;
@@ -93,7 +94,7 @@ export default function AICodingPage() {
     try {
       // Simulate AI code generation
       await new Promise(resolve => setTimeout(resolve, 2000));
-      
+
       const mockCode = `// ${codeInput}
 function ${codeInput.toLowerCase().replace(/\s+/g, '')}() {
   // AI-generated code based on: "${codeInput}"
@@ -107,7 +108,7 @@ function ${codeInput.toLowerCase().replace(/\s+/g, '')}() {
 }
 
 export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
-      
+
       setGeneratedCode(mockCode);
       toast.success('Code gegenereerd met AI!');
     } catch (error) {
@@ -117,7 +118,7 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
     }
   };
 
-  const reviewCode = async () => {
+  const reviewCode = async() => {
     if (!codeInput.trim()) {
       toast.error('Voer code in om te reviewen');
       return;
@@ -127,7 +128,7 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
     try {
       // Simulate AI code review
       await new Promise(resolve => setTimeout(resolve, 1500));
-      
+
       const mockReview: CodeReview[] = [
         {
           id: '1',
@@ -135,7 +136,7 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
           type: 'performance',
           message: 'Consider using const instead of let for variables that don\'t change',
           line: 3,
-          suggestion: 'Use const for immutable variables'
+          suggestion: 'Use const for immutable variables',
         },
         {
           id: '2',
@@ -143,10 +144,10 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
           type: 'style',
           message: 'Add JSDoc comments for better documentation',
           line: 1,
-          suggestion: 'Add /** */ comments above functions'
-        }
+          suggestion: 'Add /** */ comments above functions',
+        },
       ];
-      
+
       setCodeReview(mockReview);
       toast.success('Code review voltooid!');
     } catch (error) {
@@ -213,9 +214,9 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
                   {feature.title}
                 </h3>
                 <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                  feature.status === 'active' 
-                    ? 'bg-chart-2 text-chart-2 dark:bg-chart-2 dark:text-chart-2'
-                    : 'bg-background text-muted-foreground dark:bg-muted dark:text-muted-foreground'
+                  feature.status === 'active' ?
+                    'bg-chart-2 text-chart-2 dark:bg-chart-2 dark:text-chart-2' :
+                    'bg-background text-muted-foreground dark:bg-muted dark:text-muted-foreground'
                 }`}>
                   {feature.status === 'active' ? 'Actief' : 'Binnenkort'}
                 </span>
@@ -264,15 +265,15 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
             {[
               { id: 'generate', label: 'Code Genereren', icon: <Code className="h-4 w-4" /> },
               { id: 'review', label: 'Code Review', icon: <Bot className="h-4 w-4" /> },
-              { id: 'optimize', label: 'Optimaliseren', icon: <Zap className="h-4 w-4" /> }
+              { id: 'optimize', label: 'Optimaliseren', icon: <Zap className="h-4 w-4" /> },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  activeTab === tab.id
-                    ? 'bg-primary text-white'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+                  activeTab === tab.id ?
+                    'bg-primary text-white' :
+                    'text-muted-foreground hover:text-foreground hover:bg-accent'
                 }`}
               >
                 {tab.icon}
@@ -285,9 +286,9 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-foreground dark:text-foreground mb-2">
-                {activeTab === 'generate' ? 'Beschrijf wat je wilt genereren:' : 
-                 activeTab === 'review' ? 'Plak je code hier voor review:' : 
-                 'Plak je code hier voor optimalisatie:'}
+                {activeTab === 'generate' ? 'Beschrijf wat je wilt genereren:' :
+                  activeTab === 'review' ? 'Plak je code hier voor review:' :
+                    'Plak je code hier voor optimalisatie:'}
               </label>
               <textarea
                 ref={codeEditorRef}
@@ -295,8 +296,8 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
                 onChange={(e) => setCodeInput(e.target.value)}
                 placeholder={
                   activeTab === 'generate' ? 'Bijv: "Maak een React component voor een login formulier"' :
-                  activeTab === 'review' ? 'Plak je code hier...' :
-                  'Plak je code hier voor optimalisatie...'
+                    activeTab === 'review' ? 'Plak je code hier...' :
+                      'Plak je code hier voor optimalisatie...'
                 }
                 className="w-full h-32 px-3 py-2 border border-border dark:border-border rounded-lg bg-white dark:bg-accent text-foreground placeholder-gray-400 focus:ring-2 focus:ring-primary focus:border-transparent resize-none font-mono text-sm"
               />
@@ -313,9 +314,9 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
                 ) : (
                   <Play className="h-4 w-4" />
                 )}
-                {isGenerating ? 'Genereren...' : isReviewing ? 'Reviewen...' : 
-                 activeTab === 'generate' ? 'Code Genereren' : 
-                 activeTab === 'review' ? 'Code Reviewen' : 'Optimaliseren'}
+                {isGenerating ? 'Genereren...' : isReviewing ? 'Reviewen...' :
+                  activeTab === 'generate' ? 'Code Genereren' :
+                    activeTab === 'review' ? 'Code Reviewen' : 'Optimaliseren'}
               </button>
 
               {generatedCode && (
@@ -377,8 +378,8 @@ export default ${codeInput.toLowerCase().replace(/\s+/g, '')};`;
                     key={review.id}
                     className={`p-4 rounded-lg border-l-4 ${
                       review.severity === 'high' ? 'border-red-500 bg-red-50 dark:bg-red-900/20' :
-                      review.severity === 'medium' ? 'border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20' :
-                      'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+                        review.severity === 'medium' ? 'border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20' :
+                          'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
                     }`}
                   >
                     <div className="flex items-start gap-3">

@@ -10,24 +10,24 @@ export interface OnboardingData {
   completed: boolean;
   userId?: string;
   companyName?: string;
-  
+
   // User type and business details
   userType: 'freelancer' | 'small-business' | 'enterprise';
   industry: 'it' | 'bouw' | 'consultancy' | 'ecommerce' | 'retail' | 'healthcare' | 'education' | 'general';
   teamSize: '1-5' | '6-20' | '21-50' | '50+';
-  
+
   // Goals and preferences
   goals: string[];
   usageGoals: ('offertes' | 'factureren' | 'crm' | 'projectmanagement' | 'rapportage')[];
   aiFeatureInterests: ('ai-offerte-generator' | 'ai-content' | 'ai-analytics' | 'ai-automation')[];
-  
+
   // Workflow preferences
   workflowPreferences: {
     automationLevel: 'minimaal' | 'gemiddeld' | 'maximum';
     integrationNeeds: ('email' | 'boekhouding' | 'crm' | 'projectmanagement' | 'betalingen' | 'calendar')[];
     reportingFrequency: 'dagelijks' | 'wekelijks' | 'maandelijks';
   };
-  
+
   // UI preferences
   preferences: {
     theme: 'light' | 'dark' | 'system';
@@ -35,14 +35,14 @@ export interface OnboardingData {
     language: 'nl' | 'en';
     timezone: string;
   };
-  
+
   // Progress tracking
   progress: {
     stepsCompleted: number[];
     lastUpdated: string;
     timeSpent: number; // in minutes
   };
-  
+
   // Analytics and insights
   analytics: {
     onboardingStartTime: string;
@@ -147,7 +147,7 @@ export class OnboardingService {
     try {
       // Validate data before saving
       const validation = this.validateOnboardingData(data);
-      
+
       if (!validation.isValid) {
         logger.error('Onboarding data validation failed', 'onboarding', validation.errors);
         return false;
@@ -175,16 +175,16 @@ export class OnboardingService {
 
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify(dataWithMetadata));
         localStorage.setItem(this.VERSION_KEY, this.CURRENT_VERSION);
-        
+
         logger.info('Onboarding data saved successfully', 'onboarding', {
           step: data.step,
           completed: data.completed,
           industry: data.industry,
         });
-        
+
         return true;
       }
-      
+
       return false;
     } catch (error) {
       logger.error('Failed to save onboarding data', 'onboarding', error);
@@ -200,26 +200,26 @@ export class OnboardingService {
       if (typeof window !== 'undefined') {
         const stored = localStorage.getItem(this.STORAGE_KEY);
         const version = localStorage.getItem(this.VERSION_KEY);
-        
+
         if (stored) {
           const parsedData = JSON.parse(stored);
-          
+
           // Check if migration is needed
           if (version !== this.CURRENT_VERSION) {
             logger.info('Migrating onboarding data to new version', 'onboarding', {
               from: version,
               to: this.CURRENT_VERSION,
             });
-            
+
             const migratedData = this.migrateOnboardingData(parsedData, version || '1.0.0');
             this.saveOnboardingData(migratedData);
             return migratedData;
           }
-          
+
           return parsedData;
         }
       }
-      
+
       logger.info('No onboarding data found, returning defaults', 'onboarding');
       return defaultOnboardingData;
     } catch (error) {
@@ -247,7 +247,7 @@ export class OnboardingService {
         language: 'nl',
         timezone: 'Europe/Amsterdam',
       };
-      
+
       // Set default values for new fields
       migrated.teamSize = '1-5';
       migrated.usageGoals = ['offertes', 'factureren'];
@@ -278,14 +278,14 @@ export class OnboardingService {
   static updateProgress(step: number, completed: boolean = true): boolean {
     try {
       const data = this.getOnboardingData();
-      
+
       if (completed && !data.progress.stepsCompleted.includes(step)) {
         data.progress.stepsCompleted.push(step);
       }
-      
+
       data.step = step;
       data.completed = completed;
-      
+
       return this.saveOnboardingData(data);
     } catch (error) {
       logger.error('Failed to update onboarding progress', 'onboarding', error);
@@ -299,7 +299,7 @@ export class OnboardingService {
   static recordAnalyticsEvent(event: 'step_completed' | 'step_skipped' | 'help_requested' | 'onboarding_completed', data?: any): void {
     try {
       const onboardingData = this.getOnboardingData();
-      
+
       switch (event) {
         case 'step_completed':
           if (data?.step && !onboardingData.progress.stepsCompleted.includes(data.step)) {
@@ -319,9 +319,9 @@ export class OnboardingService {
           onboardingData.completed = true;
           break;
       }
-      
+
       this.saveOnboardingData(onboardingData);
-      
+
       logger.info('Onboarding analytics event recorded', 'onboarding', { event, data });
     } catch (error) {
       logger.error('Failed to record onboarding analytics', 'onboarding', error);

@@ -1,16 +1,17 @@
-"use client";
-import React, { memo, useState, useEffect } from 'react';
+'use client';
+
+import React, { memo, useEffect, useState } from 'react';
 import { useTheme } from '../../../contexts/ThemeContext';
-import { 
-  FileText, 
-  CheckCircle, 
-  Clock, 
-  User, 
-  Euro, 
-  AlertCircle, 
+import {
+  AlertCircle,
+  Bell,
+  CheckCircle,
+  Clock,
+  Euro,
+  FileText,
   MessageSquare,
   Settings,
-  Bell
+  User,
 } from 'lucide-react';
 
 interface Activity {
@@ -33,7 +34,7 @@ const mockActivities: Activity[] = [
     description: 'Offerte #QF-2024-001 verzonden naar ABC Bedrijf',
     timestamp: new Date(Date.now() - 2 * 60 * 1000), // 2 minuten geleden
     user: 'Jan de Vries',
-    status: 'success'
+    status: 'success',
   },
   {
     id: '2',
@@ -42,7 +43,7 @@ const mockActivities: Activity[] = [
     description: '€2,450 ontvangen van XYZ B.V.',
     timestamp: new Date(Date.now() - 5 * 60 * 1000), // 5 minuten geleden
     amount: '€2,450',
-    status: 'success'
+    status: 'success',
   },
   {
     id: '3',
@@ -51,7 +52,7 @@ const mockActivities: Activity[] = [
     description: 'Offerte #QF-2024-002 geaccepteerd door TechCorp',
     timestamp: new Date(Date.now() - 12 * 60 * 1000), // 12 minuten geleden
     user: 'TechCorp',
-    status: 'success'
+    status: 'success',
   },
   {
     id: '4',
@@ -60,7 +61,7 @@ const mockActivities: Activity[] = [
     description: 'Nieuwe klant geregistreerd: Innovate Solutions',
     timestamp: new Date(Date.now() - 18 * 60 * 1000), // 18 minuten geleden
     user: 'Innovate Solutions',
-    status: 'info'
+    status: 'info',
   },
   {
     id: '5',
@@ -69,7 +70,7 @@ const mockActivities: Activity[] = [
     description: 'Nieuw support ticket van GlobalTech',
     timestamp: new Date(Date.now() - 25 * 60 * 1000), // 25 minuten geleden
     user: 'GlobalTech',
-    status: 'warning'
+    status: 'warning',
   },
   {
     id: '6',
@@ -78,7 +79,7 @@ const mockActivities: Activity[] = [
     description: 'Offerte #QF-2024-003 afgewezen door StartupXYZ',
     timestamp: new Date(Date.now() - 32 * 60 * 1000), // 32 minuten geleden
     user: 'StartupXYZ',
-    status: 'error'
+    status: 'error',
   },
   {
     id: '7',
@@ -86,7 +87,7 @@ const mockActivities: Activity[] = [
     title: 'Systeem update',
     description: 'AI model geüpdatet naar versie 2.1',
     timestamp: new Date(Date.now() - 45 * 60 * 1000), // 45 minuten geleden
-    status: 'info'
+    status: 'info',
   },
   {
     id: '8',
@@ -95,8 +96,8 @@ const mockActivities: Activity[] = [
     description: '€1,890 ontvangen van DesignStudio',
     timestamp: new Date(Date.now() - 58 * 60 * 1000), // 58 minuten geleden
     amount: '€1,890',
-    status: 'success'
-  }
+    status: 'success',
+  },
 ];
 
 const REAL_TIME_UPDATE_INTERVAL = 30000;
@@ -142,13 +143,13 @@ const getStatusColor = (status: Activity['status']) => {
 const formatTimeAgo = (timestamp: Date) => {
   const now = new Date();
   const diffInMinutes = Math.floor((now.getTime() - timestamp.getTime()) / (1000 * 60));
-  
-  if (diffInMinutes < 1) return 'Net nu';
-  if (diffInMinutes < 60) return `${diffInMinutes} min geleden`;
-  
+
+  if (diffInMinutes < 1) {return 'Net nu';}
+  if (diffInMinutes < 60) {return `${diffInMinutes} min geleden`;}
+
   const diffInHours = Math.floor(diffInMinutes / 60);
-  if (diffInHours < 24) return `${diffInHours} uur geleden`;
-  
+  if (diffInHours < 24) {return `${diffInHours} uur geleden`;}
+
   const diffInDays = Math.floor(diffInHours / 24);
   return `${diffInDays} dag${diffInDays > 1 ? 'en' : ''} geleden`;
 };
@@ -157,7 +158,7 @@ function ActivityFeed() {
   const { theme } = useTheme();
   const [activities, setActivities] = useState<Activity[]>(mockActivities);
   const [isVisible, setIsVisible] = useState(false);
-  
+
   const isDark = theme === 'dark';
 
   useEffect(() => {
@@ -178,9 +179,9 @@ function ActivityFeed() {
           description: `Offerte #QF-2024-${Math.floor(Math.random() * 1000)} verzonden naar Klant ${Math.floor(Math.random() * 100)}`,
           timestamp: new Date(),
           user: `Klant ${Math.floor(Math.random() * 100)}`,
-          status: 'success'
+          status: 'success',
         };
-        
+
         setActivities(prev => [newActivity, ...prev.slice(0, MAX_ACTIVITIES)]);
       }
     }, REAL_TIME_UPDATE_INTERVAL);
@@ -190,9 +191,9 @@ function ActivityFeed() {
 
   return (
     <div className={`activity-feed rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
@@ -224,9 +225,9 @@ function ActivityFeed() {
           <div
             key={activity.id}
             className={`activity-item flex items-start gap-4 p-4 rounded-lg border transition-all duration-300 hover:shadow-md ${
-              isDark 
-                ? 'bg-card/30 border-border/30 hover:bg-card/50' 
-                : 'bg-card border-border hover:bg-card'
+              isDark ?
+                'bg-card/30 border-border/30 hover:bg-card/50' :
+                'bg-card border-border hover:bg-card'
             } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
           >
             {/* Icon */}

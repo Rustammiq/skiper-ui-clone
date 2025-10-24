@@ -54,7 +54,7 @@ class GLMService {
   constructor() {
     this.apiKey = process.env.GLM_API_KEY || '';
     this.baseUrl = process.env.GLM_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4';
-    
+
     if (!this.apiKey) {
       logger.warn('GLM API key not found in environment variables', 'glm-service');
     }
@@ -66,7 +66,7 @@ class GLMService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${this.apiKey}`,
+          Authorization: `Bearer ${this.apiKey}`,
         },
         body: JSON.stringify(request),
       });
@@ -77,11 +77,11 @@ class GLMService {
       }
 
       const data: GLMResponse = await response.json();
-      logger.info('GLM API request successful', 'glm-service', { 
-        model: data.model, 
-        tokens: data.usage.total_tokens 
+      logger.info('GLM API request successful', 'glm-service', {
+        model: data.model,
+        tokens: data.usage.total_tokens,
       });
-      
+
       return data;
     } catch (error) {
       logger.error('GLM API request failed', 'glm-service', error);
@@ -91,7 +91,7 @@ class GLMService {
 
   async generateCode(request: CodeGenerationRequest): Promise<string> {
     const { prompt, language = 'javascript', context = '', temperature = 0.3, maxTokens = 2000 } = request;
-    
+
     const systemPrompt = `You are an expert software developer and coding assistant. 
 Generate clean, efficient, and well-documented code in ${language}.
 Follow best practices and modern coding standards.
@@ -100,7 +100,7 @@ ${context ? `Context: ${context}` : ''}`;
 
     const messages: GLMMessage[] = [
       { role: 'system', content: systemPrompt },
-      { role: 'user', content: prompt }
+      { role: 'user', content: prompt },
     ];
 
     const glmRequest: GLMRequest = {
@@ -121,7 +121,7 @@ ${context ? `Context: ${context}` : ''}`;
 
   async refactorCode(request: CodeRefactoringRequest): Promise<string> {
     const { code, instructions, language = 'javascript' } = request;
-    
+
     const systemPrompt = `You are an expert software developer specializing in code refactoring.
 Analyze the provided ${language} code and refactor it according to the instructions.
 Maintain the original functionality while improving code quality, readability, and performance.
@@ -131,7 +131,7 @@ Provide the refactored code with brief explanations of the changes made.`;
 
     const messages: GLMMessage[] = [
       { role: 'system', content: systemPrompt },
-      { role: 'user', content: userPrompt }
+      { role: 'user', content: userPrompt },
     ];
 
     const glmRequest: GLMRequest = {
@@ -160,7 +160,7 @@ Structure your explanation with bullet points for clarity.`;
 
     const messages: GLMMessage[] = [
       { role: 'system', content: systemPrompt },
-      { role: 'user', content: userPrompt }
+      { role: 'user', content: userPrompt },
     ];
 
     const glmRequest: GLMRequest = {
@@ -188,7 +188,7 @@ Explain the problem and provide the corrected code with clear comments.`;
 
     const messages: GLMMessage[] = [
       { role: 'system', content: systemPrompt },
-      { role: 'user', content: userPrompt }
+      { role: 'user', content: userPrompt },
     ];
 
     const glmRequest: GLMRequest = {
@@ -217,7 +217,7 @@ Provide the optimized code with explanations of the optimizations made.`;
 
     const messages: GLMMessage[] = [
       { role: 'system', content: systemPrompt },
-      { role: 'user', content: userPrompt }
+      { role: 'user', content: userPrompt },
     ];
 
     const glmRequest: GLMRequest = {
@@ -246,7 +246,7 @@ Ensure tests are well-structured and follow testing best practices.`;
 
     const messages: GLMMessage[] = [
       { role: 'system', content: systemPrompt },
-      { role: 'user', content: userPrompt }
+      { role: 'user', content: userPrompt },
     ];
 
     const glmRequest: GLMRequest = {
@@ -266,7 +266,7 @@ Ensure tests are well-structured and follow testing best practices.`;
   }
 
   isConfigured(): boolean {
-    return !!this.apiKey;
+    return Boolean(this.apiKey);
   }
 }
 

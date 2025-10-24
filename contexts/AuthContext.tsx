@@ -1,10 +1,10 @@
 /* Simplified AuthContext without Supabase dependencies */
 
-'use client'
+'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import { useRouter } from 'next/navigation'
-import { toast } from 'react-hot-toast'
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { toast } from 'react-hot-toast';
 
 type User = {
   id: string
@@ -23,115 +23,115 @@ type AuthContextType = {
   isAuthenticated: boolean
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined)
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
-  const router = useRouter()
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   // Initialize auth state (simplified)
   useEffect(() => {
-    const initAuth = async () => {
+    const initAuth = async() => {
       try {
-        setLoading(true)
+        setLoading(true);
         // Simple mock auth - check localStorage for user
-        const savedUser = localStorage.getItem('user')
+        const savedUser = localStorage.getItem('user');
         if (savedUser) {
-          setUser(JSON.parse(savedUser))
+          setUser(JSON.parse(savedUser));
         }
       } catch (error) {
-        console.error('Auth initialization error:', error)
+        console.error('Auth initialization error:', error);
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
+    };
 
-    initAuth()
-  }, [])
+    initAuth();
+  }, []);
 
   // Sign in function
-  const signIn = async (email: string, password: string) => {
+  const signIn = async(email: string, password: string) => {
     try {
-      setLoading(true)
+      setLoading(true);
       // Mock authentication
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
       const mockUser: User = {
         id: 'user123',
         email,
         full_name: 'Test User',
-        avatar_url: null
-      }
-      
-      setUser(mockUser)
-      localStorage.setItem('user', JSON.stringify(mockUser))
-      toast.success('Succesvol ingelogd!')
-      router.push('/dashboard')
+        avatar_url: null,
+      };
+
+      setUser(mockUser);
+      localStorage.setItem('user', JSON.stringify(mockUser));
+      toast.success('Succesvol ingelogd!');
+      router.push('/dashboard');
     } catch (error) {
-      console.error('Sign in error:', error)
-      toast.error('Fout bij inloggen')
+      console.error('Sign in error:', error);
+      toast.error('Fout bij inloggen');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   // Sign up function
-  const signUp = async (email: string, password: string, fullName: string) => {
+  const signUp = async(email: string, password: string, fullName: string) => {
     try {
-      setLoading(true)
+      setLoading(true);
       // Mock registration
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
       const mockUser: User = {
         id: 'user123',
         email,
         full_name: fullName,
-        avatar_url: null
-      }
-      
-      setUser(mockUser)
-      localStorage.setItem('user', JSON.stringify(mockUser))
-      toast.success('Account succesvol aangemaakt!')
-      router.push('/dashboard')
+        avatar_url: null,
+      };
+
+      setUser(mockUser);
+      localStorage.setItem('user', JSON.stringify(mockUser));
+      toast.success('Account succesvol aangemaakt!');
+      router.push('/dashboard');
     } catch (error) {
-      console.error('Sign up error:', error)
-      toast.error('Fout bij registreren')
+      console.error('Sign up error:', error);
+      toast.error('Fout bij registreren');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   // Sign out function
-  const signOut = async () => {
+  const signOut = async() => {
     try {
-      setLoading(true)
-      setUser(null)
-      localStorage.removeItem('user')
-      toast.success('Succesvol uitgelogd!')
-      router.push('/')
+      setLoading(true);
+      setUser(null);
+      localStorage.removeItem('user');
+      toast.success('Succesvol uitgelogd!');
+      router.push('/');
     } catch (error) {
-      console.error('Sign out error:', error)
-      toast.error('Fout bij uitloggen')
+      console.error('Sign out error:', error);
+      toast.error('Fout bij uitloggen');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   // Update profile function
-  const updateProfile = async (updates: Partial<User>) => {
+  const updateProfile = async(updates: Partial<User>) => {
     try {
-      if (!user) return
-      
-      const updatedUser = { ...user, ...updates }
-      setUser(updatedUser)
-      localStorage.setItem('user', JSON.stringify(updatedUser))
-      toast.success('Profiel bijgewerkt!')
+      if (!user) {return;}
+
+      const updatedUser = { ...user, ...updates };
+      setUser(updatedUser);
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      toast.success('Profiel bijgewerkt!');
     } catch (error) {
-      console.error('Update profile error:', error)
-      toast.error('Fout bij bijwerken profiel')
+      console.error('Update profile error:', error);
+      toast.error('Fout bij bijwerken profiel');
     }
-  }
+  };
 
   const value: AuthContextType = {
     user,
@@ -140,20 +140,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signUp,
     signOut,
     updateProfile,
-    isAuthenticated: !!user
-  }
+    isAuthenticated: Boolean(user),
+  };
 
   return (
     <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
-  )
+  );
 }
 
 export const useAuth = () => {
-  const context = useContext(AuthContext)
+  const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider')
+    throw new Error('useAuth must be used within an AuthProvider');
   }
-  return context
-}
+  return context;
+};

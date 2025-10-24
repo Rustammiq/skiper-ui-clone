@@ -35,7 +35,7 @@ class PerformanceMonitor {
   }
 
   private initializeWebVitals(): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     // Track Core Web Vitals
     this.trackWebVital('CLS', (metric) => {
@@ -66,7 +66,7 @@ class PerformanceMonitor {
   }
 
   private trackWebVital(name: string, callback: (metric: any) => void): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     // Use web-vitals library if available, otherwise fallback to Performance Observer
     try {
@@ -86,7 +86,7 @@ class PerformanceMonitor {
   }
 
   private fallbackWebVitalTracking(name: string, callback: (metric: any) => void): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
 
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
@@ -103,7 +103,7 @@ class PerformanceMonitor {
     const metric: Partial<PerformanceMetrics> = {};
     metric[key] = value;
     this.metrics.push(metric as PerformanceMetrics);
-    
+
     // Send to analytics if available
     this.sendToAnalytics(key, value);
   }
@@ -114,7 +114,7 @@ class PerformanceMonitor {
       window.gtag('event', 'performance_metric', {
         metric_name: metric,
         metric_value: value,
-        custom_parameter: 'performance_monitoring'
+        custom_parameter: 'performance_monitoring',
       });
     }
   }
@@ -163,8 +163,8 @@ class PerformanceMonitor {
 
   public getAverageRenderTime(componentName: string): number {
     const metrics = this.getComponentMetrics(componentName);
-    if (metrics.length === 0) return 0;
-    
+    if (metrics.length === 0) {return 0;}
+
     const total = metrics.reduce((sum, metric) => sum + metric.renderTime, 0);
     return total / metrics.length;
   }
@@ -174,7 +174,7 @@ class PerformanceMonitor {
     const suggestions: string[] = [];
     const latestMetrics = this.metrics[this.metrics.length - 1];
 
-    if (!latestMetrics) return suggestions;
+    if (!latestMetrics) {return suggestions;}
 
     if (latestMetrics.pageLoadTime > 3000) {
       suggestions.push('Consider implementing code splitting to reduce initial bundle size');
@@ -236,17 +236,17 @@ export const performanceMonitor = PerformanceMonitor.getInstance();
 // Utility function to measure function execution time
 export const measureExecutionTime = async <T>(
   fn: () => T | Promise<T>,
-  label?: string
+  label?: string,
 ): Promise<T> => {
   const start = performance.now();
   const result = await fn();
   const end = performance.now();
-  
+
   const executionTime = end - start;
-  
+
   if (label) {
     console.log(`${label} took ${executionTime.toFixed(2)}ms`);
   }
-  
+
   return result;
 };

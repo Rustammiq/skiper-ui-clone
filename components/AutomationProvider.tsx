@@ -1,10 +1,10 @@
 // components/AutomationProvider.tsx - Provider voor automatisering
 
-"use client"
+'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react'
-import { automationEngine } from '@/lib/automation/automation-engine'
-import { logger } from '@/utils/helpers/logger'
+import { createContext, useContext, useEffect, useState } from 'react';
+import { automationEngine } from '@/lib/automation/automation-engine';
+import { logger } from '@/utils/helpers/logger';
 
 interface AutomationContextType {
   isEngineRunning: boolean
@@ -15,51 +15,51 @@ interface AutomationContextType {
   refreshData: () => void
 }
 
-const AutomationContext = createContext<AutomationContextType | undefined>(undefined)
+const AutomationContext = createContext<AutomationContextType | undefined>(undefined);
 
 export function AutomationProvider({ children }: { children: React.ReactNode }) {
-  const [isEngineRunning, setIsEngineRunning] = useState(false)
-  const [rules, setRules] = useState<any[]>([])
-  const [executions, setExecutions] = useState<any[]>([])
+  const [isEngineRunning, setIsEngineRunning] = useState(false);
+  const [rules, setRules] = useState<any[]>([]);
+  const [executions, setExecutions] = useState<any[]>([]);
 
   useEffect(() => {
     // Start the automation engine when the app loads
-    automationEngine.start()
-    setIsEngineRunning(true)
-    
+    automationEngine.start();
+    setIsEngineRunning(true);
+
     // Load initial data
-    refreshData()
+    refreshData();
 
     // Set up periodic data refresh
-    const interval = setInterval(refreshData, 30000) // Refresh every 30 seconds
+    const interval = setInterval(refreshData, 30000); // Refresh every 30 seconds
 
     return () => {
-      clearInterval(interval)
-      automationEngine.stop()
-      setIsEngineRunning(false)
-    }
-  }, [])
+      clearInterval(interval);
+      automationEngine.stop();
+      setIsEngineRunning(false);
+    };
+  }, []);
 
   const refreshData = () => {
     try {
-      setRules(automationEngine.getRules())
-      setExecutions(automationEngine.getExecutions())
+      setRules(automationEngine.getRules());
+      setExecutions(automationEngine.getExecutions());
     } catch (error) {
-      logger.error('Failed to refresh automation data', 'automation-provider', error)
+      logger.error('Failed to refresh automation data', 'automation-provider', error);
     }
-  }
+  };
 
   const startEngine = () => {
-    automationEngine.start()
-    setIsEngineRunning(true)
-    logger.info('Automation engine started', 'automation-provider')
-  }
+    automationEngine.start();
+    setIsEngineRunning(true);
+    logger.info('Automation engine started', 'automation-provider');
+  };
 
   const stopEngine = () => {
-    automationEngine.stop()
-    setIsEngineRunning(false)
-    logger.info('Automation engine stopped', 'automation-provider')
-  }
+    automationEngine.stop();
+    setIsEngineRunning(false);
+    logger.info('Automation engine stopped', 'automation-provider');
+  };
 
   return (
     <AutomationContext.Provider value={{
@@ -68,17 +68,17 @@ export function AutomationProvider({ children }: { children: React.ReactNode }) 
       executions,
       startEngine,
       stopEngine,
-      refreshData
+      refreshData,
     }}>
       {children}
     </AutomationContext.Provider>
-  )
+  );
 }
 
 export function useAutomation() {
-  const context = useContext(AutomationContext)
+  const context = useContext(AutomationContext);
   if (context === undefined) {
-    throw new Error('useAutomation must be used within an AutomationProvider')
+    throw new Error('useAutomation must be used within an AutomationProvider');
   }
-  return context
+  return context;
 }

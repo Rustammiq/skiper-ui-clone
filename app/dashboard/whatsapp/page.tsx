@@ -1,33 +1,33 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { toast } from "sonner";
-import DashboardCard from "../components/DashboardCard";
-import { 
-  MessageSquare, 
-  Send, 
-  Users, 
-  Clock, 
-  Plus,
-  Brain,
-  RefreshCw,
-  Bot,
-  Zap,
-  FileText,
-  Eye,
-  TrendingUp,
-  CheckCircle,
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { toast } from 'sonner';
+import DashboardCard from '../components/DashboardCard';
+import {
   AlertCircle,
-  Phone,
-  Search,
+  Bot,
+  Brain,
+  CheckCircle,
+  Clock,
+  Eye,
+  FileText,
   Filter,
-  MoreVertical
+  MessageSquare,
+  MoreVertical,
+  Phone,
+  Plus,
+  RefreshCw,
+  Search,
+  Send,
+  TrendingUp,
+  Users,
+  Zap,
 } from 'lucide-react';
 
 interface WhatsAppConversation {
@@ -56,91 +56,91 @@ interface WhatsAppTemplate {
 }
 
 export default function WhatsappPage() {
-  const [activeTab, setActiveTab] = useState("overview");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState('overview');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedConversation, setSelectedConversation] = useState<string | null>(null);
-  const [newMessage, setNewMessage] = useState("");
+  const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [conversations, setConversations] = useState<WhatsAppConversation[]>([
     {
-      id: "1",
-      contactName: "Jan de Vries",
-      contactNumber: "+31612345678",
-      lastMessage: "Hoi, ik heb een vraag over de offerte...",
-      timestamp: "2 min geleden",
-      status: "online",
+      id: '1',
+      contactName: 'Jan de Vries',
+      contactNumber: '+31612345678',
+      lastMessage: 'Hoi, ik heb een vraag over de offerte...',
+      timestamp: '2 min geleden',
+      status: 'online',
       unreadCount: 2,
       aiGenerated: true,
       confidence: 0.85,
-      tags: ["offerte", "klant"]
+      tags: ['offerte', 'klant'],
     },
     {
-      id: "2",
-      contactName: "Lisa Jansen",
-      contactNumber: "+31687654321",
-      lastMessage: "Bedankt voor de snelle reactie!",
-      timestamp: "15 min geleden",
-      status: "offline",
+      id: '2',
+      contactName: 'Lisa Jansen',
+      contactNumber: '+31687654321',
+      lastMessage: 'Bedankt voor de snelle reactie!',
+      timestamp: '15 min geleden',
+      status: 'offline',
       unreadCount: 0,
       aiGenerated: false,
-      tags: ["bevestiging"]
+      tags: ['bevestiging'],
     },
     {
-      id: "3",
-      contactName: "Piet Bakker",
-      contactNumber: "+31611111111",
-      lastMessage: "Wanneer kunnen we afspreken?",
-      timestamp: "1 uur geleden",
-      status: "typing",
+      id: '3',
+      contactName: 'Piet Bakker',
+      contactNumber: '+31611111111',
+      lastMessage: 'Wanneer kunnen we afspreken?',
+      timestamp: '1 uur geleden',
+      status: 'typing',
       unreadCount: 1,
       aiGenerated: true,
       confidence: 0.92,
-      tags: ["afspraak", "klant"]
+      tags: ['afspraak', 'klant'],
     },
     {
-      id: "4",
-      contactName: "Maria van der Berg",
-      contactNumber: "+31622222222",
-      lastMessage: "De offerte ziet er goed uit, ik ga er over nadenken",
-      timestamp: "3 uur geleden",
-      status: "offline",
+      id: '4',
+      contactName: 'Maria van der Berg',
+      contactNumber: '+31622222222',
+      lastMessage: 'De offerte ziet er goed uit, ik ga er over nadenken',
+      timestamp: '3 uur geleden',
+      status: 'offline',
       unreadCount: 0,
       aiGenerated: true,
       confidence: 0.78,
-      tags: ["offerte", "prospect"]
-    }
+      tags: ['offerte', 'prospect'],
+    },
   ]);
 
   const templates: WhatsAppTemplate[] = [
     {
-      id: "welcome",
-      name: "Welkomstbericht",
-      message: "Hallo! Welkom bij Skiper. Hoe kunnen we je vandaag helpen?",
-      category: "Algemeen",
+      id: 'welcome',
+      name: 'Welkomstbericht',
+      message: 'Hallo! Welkom bij Skiper. Hoe kunnen we je vandaag helpen?',
+      category: 'Algemeen',
       aiOptimized: true,
-      performance: { usage: 45, responseRate: 78 }
+      performance: { usage: 45, responseRate: 78 },
     },
     {
-      id: "quote-ready",
-      name: "Offerte Klaar",
-      message: "Je offerte is klaar! Bekijk hem hier: [link]. Deze is geldig tot [datum].",
-      category: "Offerte",
+      id: 'quote-ready',
+      name: 'Offerte Klaar',
+      message: 'Je offerte is klaar! Bekijk hem hier: [link]. Deze is geldig tot [datum].',
+      category: 'Offerte',
       aiOptimized: true,
-      performance: { usage: 23, responseRate: 85 }
+      performance: { usage: 23, responseRate: 85 },
     },
     {
-      id: "follow-up",
-      name: "Follow-up",
-      message: "Hoi [naam], hoe gaat het met de offerte? Heb je nog vragen?",
-      category: "Follow-up",
+      id: 'follow-up',
+      name: 'Follow-up',
+      message: 'Hoi [naam], hoe gaat het met de offerte? Heb je nog vragen?',
+      category: 'Follow-up',
       aiOptimized: false,
-      performance: { usage: 12, responseRate: 65 }
-    }
+      performance: { usage: 12, responseRate: 65 },
+    },
   ];
 
   const handleSendMessage = (conversationId: string) => {
     console.log(`Sending message to conversation ${conversationId}:`, newMessage);
-    setNewMessage("");
+    setNewMessage('');
   };
 
   const handleAIGenerateResponse = (conversationId: string) => {
@@ -162,33 +162,33 @@ export default function WhatsappPage() {
           Beheer je WhatsApp berichten en automatisering met AI
         </p>
       </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <DashboardCard 
-          title="Berichten Verzonden" 
-          value={456} 
-          growth="28%" 
-          icon={<Send className="h-5 w-5" />} 
+        <DashboardCard
+          title="Berichten Verzonden"
+          value={456}
+          growth="28%"
+          icon={<Send className="h-5 w-5" />}
         />
-        <DashboardCard 
-          title="Response Rate" 
-          value="78%" 
-          growth="12%" 
-          icon={<MessageSquare className="h-5 w-5" />} 
+        <DashboardCard
+          title="Response Rate"
+          value="78%"
+          growth="12%"
+          icon={<MessageSquare className="h-5 w-5" />}
         />
-        <DashboardCard 
-          title="Actieve Chats" 
-          value={23} 
-          icon={<Users className="h-5 w-5" />} 
+        <DashboardCard
+          title="Actieve Chats"
+          value={23}
+          icon={<Users className="h-5 w-5" />}
         />
-        <DashboardCard 
-          title="AI Vertrouwen" 
-          value="87%" 
-          growth="5%" 
-          icon={<Brain className="h-5 w-5" />} 
+        <DashboardCard
+          title="AI Vertrouwen"
+          value="87%"
+          growth="5%"
+          icon={<Brain className="h-5 w-5" />}
         />
       </div>
-      
+
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="overview">Overzicht</TabsTrigger>
@@ -204,9 +204,9 @@ export default function WhatsappPage() {
                 Recente WhatsApp Gesprekken
               </h2>
               <div className="flex items-center gap-2">
-                <Button 
+                <Button
                   variant="outline"
-                  onClick={async () => {
+                  onClick={async() => {
                     setIsLoading(true);
                     try {
                       // Simulate AI analysis
@@ -228,7 +228,7 @@ export default function WhatsappPage() {
                   )}
                   AI Analyse
                 </Button>
-                <Button 
+                <Button
                   onClick={() => {
                     const newConversation = {
                       id: `conv-${Date.now()}`,
@@ -240,7 +240,7 @@ export default function WhatsappPage() {
                       unreadCount: 0,
                       aiGenerated: true,
                       confidence: 0.9,
-                      tags: ['nieuw', 'ai']
+                      tags: ['nieuw', 'ai'],
                     };
                     setConversations(prev => [newConversation, ...prev]);
                     toast.success('Nieuw WhatsApp gesprek aangemaakt!');
@@ -252,7 +252,7 @@ export default function WhatsappPage() {
                 </Button>
               </div>
             </div>
-            
+
             <div className="space-y-3">
               {conversations.slice(0, 3).map((conversation) => (
                 <div key={conversation.id} className="flex items-center justify-between p-3 rounded-xl transition-colors bg-accent/30 hover:bg-accent/50">
@@ -294,8 +294,8 @@ export default function WhatsappPage() {
                       </Badge>
                     )}
                     <div className={`w-2 h-2 rounded-full mt-1 ${
-                      conversation.status === 'online' ? 'bg-green-500' : 
-                      conversation.status === 'typing' ? 'bg-yellow-500' : 'bg-gray-400'
+                      conversation.status === 'online' ? 'bg-green-500' :
+                        conversation.status === 'typing' ? 'bg-yellow-500' : 'bg-gray-400'
                     }`}></div>
                   </div>
                 </div>
@@ -418,8 +418,8 @@ export default function WhatsappPage() {
                           <Eye className="h-4 w-4 mr-1" />
                           Bekijk
                         </Button>
-                        <Button 
-                          size="sm" 
+                        <Button
+                          size="sm"
                           variant="outline"
                           onClick={() => handleAIOptimizeTemplate(template.id)}
                         >

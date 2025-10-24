@@ -1,4 +1,5 @@
-"use client";
+'use client';
+
 import { useTheme } from '../../../contexts/ThemeContext';
 import { motion } from 'framer-motion';
 
@@ -9,11 +10,11 @@ interface StatusBadgeProps {
   className?: string;
 }
 
-export default function StatusBadge({ 
-  status, 
-  size = 'md', 
-  showDot = true, 
-  className = '' 
+export default function StatusBadge({
+  status,
+  size = 'md',
+  showDot = true,
+  className = '',
 }: StatusBadgeProps) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -29,7 +30,7 @@ export default function StatusBadge({
           text: status === 'active' ? 'Actief' : status === 'completed' ? 'Voltooid' : status === 'accepted' ? 'Geaccepteerd' : status === 'paid' ? 'Betaald' : 'Online',
           bgColor: isDark ? 'bg-chart-2/20' : 'bg-chart-2',
           textColor: isDark ? 'text-chart-2' : 'text-chart-2',
-          dotColor: 'bg-chart-2'
+          dotColor: 'bg-chart-2',
         };
       case 'inactive':
       case 'cancelled':
@@ -39,7 +40,7 @@ export default function StatusBadge({
           text: status === 'inactive' ? 'Inactief' : status === 'cancelled' ? 'Geannuleerd' : status === 'rejected' ? 'Afgewezen' : 'Offline',
           bgColor: isDark ? 'bg-red-500/20' : 'bg-red-100',
           textColor: isDark ? 'text-red-400' : 'text-red-700',
-          dotColor: 'bg-red-500'
+          dotColor: 'bg-red-500',
         };
       case 'pending':
       case 'draft':
@@ -50,21 +51,21 @@ export default function StatusBadge({
           text: status === 'pending' ? 'In behandeling' : status === 'draft' ? 'Concept' : status === 'sent' ? 'Verzonden' : status === 'unpaid' ? 'Onbetaald' : 'Afwezig',
           bgColor: isDark ? 'bg-yellow-500/20' : 'bg-yellow-100',
           textColor: isDark ? 'text-yellow-400' : 'text-yellow-700',
-          dotColor: 'bg-yellow-500'
+          dotColor: 'bg-yellow-500',
         };
       case 'overdue':
         return {
           text: 'Vervallen',
           bgColor: isDark ? 'bg-orange-500/20' : 'bg-orange-100',
           textColor: isDark ? 'text-orange-400' : 'text-orange-700',
-          dotColor: 'bg-orange-500'
+          dotColor: 'bg-orange-500',
         };
       default:
         return {
           text: status,
           bgColor: isDark ? 'bg-card/20' : 'bg-card',
           textColor: isDark ? 'text-muted-foreground' : 'text-muted-foreground',
-          dotColor: 'bg-card'
+          dotColor: 'bg-card',
         };
     }
   };
@@ -73,11 +74,11 @@ export default function StatusBadge({
   const sizeClasses = {
     sm: 'px-2 py-1 text-xs',
     md: 'px-3 py-1.5 text-sm',
-    lg: 'px-4 py-2 text-base'
+    lg: 'px-4 py-2 text-base',
   };
 
   return (
-    <motion.span 
+    <motion.span
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3 }}
@@ -86,16 +87,16 @@ export default function StatusBadge({
       whileTap={{ scale: 0.95 }}
     >
       {showDot && (
-        <motion.div 
+        <motion.div
           className={`w-2 h-2 rounded-full ${config.dotColor}`}
-          animate={{ 
+          animate={{
             scale: [1, 1.2, 1],
-            opacity: [0.7, 1, 0.7]
+            opacity: [0.7, 1, 0.7],
           }}
-          transition={{ 
+          transition={{
             duration: 2,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: 'easeInOut',
           }}
         />
       )}

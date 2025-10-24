@@ -1,75 +1,86 @@
-import { Marquee } from "@/components/magicui/marquee"
+import { Marquee } from '@/components/magicui/marquee';
 
 const testimonials = [
   {
-    name: "Jan van der Berg",
-    username: "@jan_sales",
-    body: "Deze CRM heeft onze verkoop met 300% verhoogd! De AI-agents nemen gesprekken over en sluiten deals terwijl wij slapen.",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+    name: 'Jan van der Berg',
+    username: '@jan_sales',
+    company: 'TechStart BV',
+    body: 'Deze CRM heeft onze verkoop met 300% verhoogd! De AI-agents nemen gesprekken over en sluiten deals terwijl wij slapen. Van €50k naar €200k MRR in 6 maanden.',
+    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "Maria Rodriguez",
-    username: "@maria_crm",
-    body: "Eindelijk een CRM die werkt zoals beloofd. Automatische workflows, intelligente inzichten en alles geïntegreerd met onze tools.",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face",
+    name: 'Maria Rodriguez',
+    username: '@maria_crm',
+    company: 'MarketingPro',
+    body: 'Eindelijk een CRM die werkt zoals beloofd. Automatische workflows, intelligente inzichten en alles geïntegreerd met onze tools. 15 uur per week bespaard!',
+    img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "Thomas Müller",
-    username: "@thomas_b2b",
-    body: "Ons team sloot 50% meer deals sinds we overstapten. De AI voorspelt koopintenties perfect en personaliseert alle communicatie.",
-    img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+    name: 'Thomas Müller',
+    username: '@thomas_b2b',
+    company: 'B2B Solutions',
+    body: 'Ons team sloot 50% meer deals sinds we overstapten. De AI voorspelt koopintenties perfect en personaliseert alle communicatie. Van 20 naar 30 deals per maand.',
+    img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "Sophie Dubois",
-    username: "@sophie_auto",
-    body: "Van handmatige taken naar volledige automatisering in één maand. Dit CRM denkt met je mee en werkt harder dan ons hele team.",
-    img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
+    name: 'Sophie Dubois',
+    username: '@sophie_auto',
+    company: 'AutoFlow',
+    body: 'Van handmatige taken naar volledige automatisering in één maand. Dit CRM denkt met je mee en werkt harder dan ons hele team. 80% minder administratie.',
+    img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "Erik Johansson",
-    username: "@erik_scale",
-    body: "Begonnen met 10 klanten, nu 500+. De geautomatiseerde workflows zorgen ervoor dat geen enkele lead wordt vergeten.",
-    img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+    name: 'Erik Johansson',
+    username: '@erik_scale',
+    company: 'ScaleUp BV',
+    body: 'Begonnen met 10 klanten, nu 500+. De geautomatiseerde workflows zorgen ervoor dat geen enkele lead wordt vergeten. 40x groei in 18 maanden.',
+    img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "Anna Kowalski",
-    username: "@anna_smart",
-    body: "De customer intelligence is ongelofelijk. We weten precies wat onze klanten willen voordat ze het zelf weten.",
-    img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face",
+    name: 'Anna Kowalski',
+    username: '@anna_smart',
+    company: 'SmartBiz',
+    body: 'De customer intelligence is ongelofelijk. We weten precies wat onze klanten willen voordat ze het zelf weten. 95% klanttevredenheid behaald.',
+    img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "David Chen",
-    username: "@david_integrate",
-    body: "Alles wat we gebruiken - Slack, Gmail, LinkedIn - werkt perfect samen. Dit CRM is het kloppende hart van ons bedrijf.",
-    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
+    name: 'David Chen',
+    username: '@david_integrate',
+    company: 'IntegratePro',
+    body: 'Alles wat we gebruiken - Slack, Gmail, LinkedIn - werkt perfect samen. Dit CRM is het kloppende hart van ons bedrijf. 200+ integraties werkend.',
+    img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "Lisa Thompson",
-    username: "@lisa_growth",
-    body: "Onze MRR is verdubbeld sinds de implementatie. De AI-agents zijn als extra sales medewerkers die nooit slapen.",
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
+    name: 'Lisa Thompson',
+    username: '@lisa_growth',
+    company: 'GrowthCo',
+    body: 'Onze MRR is verdubbeld sinds de implementatie. De AI-agents zijn als extra sales medewerkers die nooit slapen. Van €25k naar €50k MRR.',
+    img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
   },
   {
-    name: "Markus Weber",
-    username: "@markus_efficiency",
-    body: "Eindelijk tijd om te ondernemen in plaats van administreren. Dit systeem doet al het zware werk voor ons.",
-    img: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=150&h=150&fit=crop&crop=face",
+    name: 'Markus Weber',
+    username: '@markus_efficiency',
+    company: 'EfficiencyPlus',
+    body: 'Eindelijk tijd om te ondernemen in plaats van administreren. Dit systeem doet al het zware werk voor ons. 20 uur per week teruggewonnen.',
+    img: 'https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=150&h=150&fit=crop&crop=face',
   },
-]
+];
 
-const firstColumn = testimonials.slice(0, 3)
-const secondColumn = testimonials.slice(3, 6)
-const thirdColumn = testimonials.slice(6, 9)
+const firstColumn = testimonials.slice(0, 3);
+const secondColumn = testimonials.slice(3, 6);
+const thirdColumn = testimonials.slice(6, 9);
 
 const TestimonialCard = ({
   img,
   name,
   username,
+  company,
   body,
 }: {
   img: string
   name: string
   username: string
+  company: string
   body: string
 }) => {
   return (
@@ -79,15 +90,16 @@ const TestimonialCard = ({
       <div className="text-white/90 leading-relaxed">{body}</div>
 
       <div className="mt-5 flex items-center gap-2">
-        <img src={img || "/placeholder.svg"} alt={name} height="40" width="40" className="h-10 w-10 rounded-full" />
+        <img src={img || '/placeholder.svg'} alt={name} height="40" width="40" className="h-10 w-10 rounded-full" />
         <div className="flex flex-col">
           <div className="leading-5 font-medium tracking-tight text-white">{name}</div>
-          <div className="leading-5 tracking-tight text-white/60">{username}</div>
+          <div className="leading-5 tracking-tight text-white/60">{company}</div>
+          <div className="leading-4 tracking-tight text-white/40 text-xs">{username}</div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export function TestimonialsSection() {
   return (
@@ -146,10 +158,10 @@ export function TestimonialsSection() {
             <svg className="h-4 w-4 text-[#e78a53]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path>
             </svg>
-            Deel je ervaring
+            Word ook succesvol
           </button>
         </div>
       </div>
     </section>
-  )
+  );
 }

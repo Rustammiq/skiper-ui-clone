@@ -1,93 +1,94 @@
-"use client";
-import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
-import { Bell, Search, Filter, Star, ExternalLink, Calendar, User, Tag, AlertCircle, CheckCircle, Info } from "lucide-react";
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
+import { AlertCircle, Bell, Calendar, CheckCircle, ExternalLink, Filter, Info, Search, Star, Tag, User } from 'lucide-react';
 
 const updates = [
   {
     id: 1,
-    title: "New AI Analysis Features Released",
-    type: "feature",
-    priority: "high",
-    date: "2024-01-15",
-    author: "Development Team",
-    description: "Added advanced AI analysis capabilities for project insights and team workload optimization.",
-    tags: ["AI", "Features", "Analysis"],
+    title: 'New AI Analysis Features Released',
+    type: 'feature',
+    priority: 'high',
+    date: '2024-01-15',
+    author: 'Development Team',
+    description: 'Added advanced AI analysis capabilities for project insights and team workload optimization.',
+    tags: ['AI', 'Features', 'Analysis'],
     isNew: true,
-    readTime: "3 min read"
+    readTime: '3 min read',
   },
   {
     id: 2,
-    title: "System Maintenance Scheduled",
-    type: "maintenance",
-    priority: "medium",
-    date: "2024-01-14",
-    author: "DevOps Team",
-    description: "Scheduled maintenance window on Sunday 2AM-4AM UTC. Some features may be temporarily unavailable.",
-    tags: ["Maintenance", "System", "Downtime"],
+    title: 'System Maintenance Scheduled',
+    type: 'maintenance',
+    priority: 'medium',
+    date: '2024-01-14',
+    author: 'DevOps Team',
+    description: 'Scheduled maintenance window on Sunday 2AM-4AM UTC. Some features may be temporarily unavailable.',
+    tags: ['Maintenance', 'System', 'Downtime'],
     isNew: true,
-    readTime: "2 min read"
+    readTime: '2 min read',
   },
   {
     id: 3,
-    title: "Security Update Applied",
-    type: "security",
-    priority: "high",
-    date: "2024-01-13",
-    author: "Security Team",
-    description: "Critical security patches have been applied to enhance system security and protect user data.",
-    tags: ["Security", "Update", "Critical"],
+    title: 'Security Update Applied',
+    type: 'security',
+    priority: 'high',
+    date: '2024-01-13',
+    author: 'Security Team',
+    description: 'Critical security patches have been applied to enhance system security and protect user data.',
+    tags: ['Security', 'Update', 'Critical'],
     isNew: false,
-    readTime: "1 min read"
+    readTime: '1 min read',
   },
   {
     id: 4,
-    title: "New Dashboard Layout Available",
-    type: "feature",
-    priority: "low",
-    date: "2024-01-12",
-    author: "UI/UX Team",
-    description: "Introducing a new customizable dashboard layout with improved navigation and better mobile experience.",
-    tags: ["UI", "Dashboard", "Mobile"],
+    title: 'New Dashboard Layout Available',
+    type: 'feature',
+    priority: 'low',
+    date: '2024-01-12',
+    author: 'UI/UX Team',
+    description: 'Introducing a new customizable dashboard layout with improved navigation and better mobile experience.',
+    tags: ['UI', 'Dashboard', 'Mobile'],
     isNew: false,
-    readTime: "4 min read"
+    readTime: '4 min read',
   },
   {
     id: 5,
-    title: "API Rate Limits Updated",
-    type: "change",
-    priority: "medium",
-    date: "2024-01-11",
-    author: "API Team",
-    description: "Updated API rate limits to improve system performance. Check documentation for new limits.",
-    tags: ["API", "Limits", "Performance"],
+    title: 'API Rate Limits Updated',
+    type: 'change',
+    priority: 'medium',
+    date: '2024-01-11',
+    author: 'API Team',
+    description: 'Updated API rate limits to improve system performance. Check documentation for new limits.',
+    tags: ['API', 'Limits', 'Performance'],
     isNew: false,
-    readTime: "2 min read"
+    readTime: '2 min read',
   },
   {
     id: 6,
-    title: "Bug Fixes and Improvements",
-    type: "fix",
-    priority: "low",
-    date: "2024-01-10",
-    author: "Development Team",
-    description: "Fixed several minor bugs and improved overall system stability and performance.",
-    tags: ["Bug Fix", "Improvement", "Stability"],
+    title: 'Bug Fixes and Improvements',
+    type: 'fix',
+    priority: 'low',
+    date: '2024-01-10',
+    author: 'Development Team',
+    description: 'Fixed several minor bugs and improved overall system stability and performance.',
+    tags: ['Bug Fix', 'Improvement', 'Stability'],
     isNew: false,
-    readTime: "1 min read"
-  }
+    readTime: '1 min read',
+  },
 ];
 
 const getTypeIcon = (type: string) => {
   switch (type) {
-    case "feature":
+    case 'feature':
       return <Star className="h-4 w-4 text-primary" />;
-    case "maintenance":
+    case 'maintenance':
       return <AlertCircle className="h-4 w-4 text-yellow-400" />;
-    case "security":
+    case 'security':
       return <CheckCircle className="h-4 w-4 text-red-400" />;
-    case "change":
+    case 'change':
       return <Info className="h-4 w-4 text-purple-400" />;
-    case "fix":
+    case 'fix':
       return <CheckCircle className="h-4 w-4 text-chart-2" />;
     default:
       return <Info className="h-4 w-4 text-muted-foreground" />;
@@ -96,14 +97,14 @@ const getTypeIcon = (type: string) => {
 
 const getPriorityColor = (priority: string) => {
   switch (priority) {
-    case "high":
-      return "text-red-400 bg-red-500/20";
-    case "medium":
-      return "text-yellow-400 bg-yellow-500/20";
-    case "low":
-      return "text-chart-2 bg-chart-2/20";
+    case 'high':
+      return 'text-red-400 bg-red-500/20';
+    case 'medium':
+      return 'text-yellow-400 bg-yellow-500/20';
+    case 'low':
+      return 'text-chart-2 bg-chart-2/20';
     default:
-      return "text-muted-foreground bg-background0/20";
+      return 'text-muted-foreground bg-background0/20';
   }
 };
 
@@ -156,8 +157,8 @@ export default function UpdatesPage() {
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">
-            <strong>{newUpdatesCount} new updates</strong> since your last visit. 
-            <strong> 2 high-priority</strong> items need attention. 
+            <strong>{newUpdatesCount} new updates</strong> since your last visit.
+            <strong> 2 high-priority</strong> items need attention.
             <strong> AI recommends</strong> reviewing the security update and new AI features first.
           </p>
         </CardContent>
@@ -165,17 +166,17 @@ export default function UpdatesPage() {
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 flex-wrap">
-        {["All", "New", "Features", "Security", "Maintenance", "Bug Fixes"].map((filter) => (
+        {['All', 'New', 'Features', 'Security', 'Maintenance', 'Bug Fixes'].map((filter) => (
           <button
             key={filter}
             className={`px-3 py-1 rounded-full text-sm transition-colors ${
-              filter === "All" 
-                ? "bg-primary text-foreground" 
-                : "bg-white/10 hover:bg-white/20 text-muted-foreground"
+              filter === 'All' ?
+                'bg-primary text-foreground' :
+                'bg-white/10 hover:bg-white/20 text-muted-foreground'
             }`}
           >
             {filter}
-            {filter === "New" && newUpdatesCount > 0 && (
+            {filter === 'New' && newUpdatesCount > 0 && (
               <span className="ml-1 bg-red-500 text-foreground text-xs px-1.5 py-0.5 rounded-full">
                 {newUpdatesCount}
               </span>
@@ -202,9 +203,9 @@ export default function UpdatesPage() {
                       </span>
                     )}
                   </div>
-                  
+
                   <p className="text-muted-foreground mb-4 leading-relaxed">{update.description}</p>
-                  
+
                   <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                     <div className="flex items-center gap-1">
                       <User className="h-4 w-4" />
@@ -212,10 +213,10 @@ export default function UpdatesPage() {
                     </div>
                     <div className="flex items-center gap-1">
                       <Calendar className="h-4 w-4" />
-                      <span>{new Date(update.date).toLocaleDateString('en-US', { 
-                        year: 'numeric', 
-                        month: 'numeric', 
-                        day: 'numeric' 
+                      <span>{new Date(update.date).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'numeric',
+                        day: 'numeric',
                       })}</span>
                     </div>
                     <span>{update.readTime}</span>
@@ -235,13 +236,13 @@ export default function UpdatesPage() {
                 </div>
 
                 <div className="flex items-center gap-2 ml-4">
-                  <button 
+                  <button
                     className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                     aria-label="Open external link"
                   >
                     <ExternalLink className="h-4 w-4 text-muted-foreground" />
                   </button>
-                  <button 
+                  <button
                     className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                     aria-label="Star update"
                   >

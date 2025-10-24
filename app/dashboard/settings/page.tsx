@@ -1,47 +1,48 @@
-"use client";
+'use client';
+
 import { useState } from 'react';
-import { useTheme } from "../../../contexts/ThemeContext";
-import { Settings, User, Bell, Shield, Palette, Database, Key, Globe } from 'lucide-react';
+import { useTheme } from '../../../contexts/ThemeContext';
+import { Bell, Database, Globe, Key, Palette, Settings, Shield, User } from 'lucide-react';
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const [notifications, setNotifications] = useState({
     email: true,
     push: false,
-    sms: false
+    sms: false,
   });
 
   const settingsSections = [
     {
       title: 'Profiel',
       icon: <User className="h-5 w-5" />,
-      description: 'Beheer je accountgegevens'
+      description: 'Beheer je accountgegevens',
     },
     {
       title: 'Notificaties',
       icon: <Bell className="h-5 w-5" />,
-      description: 'Configureer je meldingen'
+      description: 'Configureer je meldingen',
     },
     {
       title: 'Beveiliging',
       icon: <Shield className="h-5 w-5" />,
-      description: 'Wachtwoord en beveiliging'
+      description: 'Wachtwoord en beveiliging',
     },
     {
       title: 'Weergave',
       icon: <Palette className="h-5 w-5" />,
-      description: 'Thema en voorkeuren'
+      description: 'Thema en voorkeuren',
     },
     {
       title: 'Database',
       icon: <Database className="h-5 w-5" />,
-      description: 'Database instellingen'
+      description: 'Database instellingen',
     },
     {
       title: 'API Sleutels',
       icon: <Key className="h-5 w-5" />,
-      description: 'Externe integraties'
-    }
+      description: 'Externe integraties',
+    },
   ];
 
   return (
@@ -86,7 +87,7 @@ export default function SettingsPage() {
         <h2 className="text-xl font-semibold text-foreground dark:text-foreground mb-6">
           Snelle Instellingen
         </h2>
-        
+
         <div className="space-y-6">
           {/* Theme Toggle */}
           <div className="flex items-center justify-between">
@@ -102,9 +103,9 @@ export default function SettingsPage() {
               <button
                 onClick={() => setTheme('light')}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  theme === 'light'
-                    ? 'bg-white text-foreground shadow-sm'
-                    : 'text-muted-foreground dark:text-muted-foreground'
+                  theme === 'light' ?
+                    'bg-white text-foreground shadow-sm' :
+                    'text-muted-foreground dark:text-muted-foreground'
                 }`}
               >
                 Licht
@@ -112,9 +113,9 @@ export default function SettingsPage() {
               <button
                 onClick={() => setTheme('dark')}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  theme === 'dark'
-                    ? 'bg-accent text-foreground shadow-sm'
-                    : 'text-muted-foreground dark:text-muted-foreground'
+                  theme === 'dark' ?
+                    'bg-accent text-foreground shadow-sm' :
+                    'text-muted-foreground dark:text-muted-foreground'
                 }`}
               >
                 Donker

@@ -1,31 +1,32 @@
-"use client";
-import { useState, useEffect } from 'react';
-import { useTheme } from "../../../contexts/ThemeContext";
-import DashboardCard from "../components/DashboardCard";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  FolderOpen, 
-  Users, 
-  Clock, 
-  CheckCircle, 
-  Plus, 
-  Search,
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useTheme } from '../../../contexts/ThemeContext';
+import DashboardCard from '../components/DashboardCard';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  AlertCircle,
   Brain,
-  RefreshCw,
-  Eye,
+  Calendar,
+  CheckCircle,
+  Clock,
+  DollarSign,
   Edit,
+  Eye,
+  FolderOpen,
+  Plus,
+  RefreshCw,
+  Search,
+  Target,
   Trash2,
   TrendingUp,
-  AlertCircle,
-  Calendar,
-  DollarSign,
-  Target,
-  Zap
+  Users,
+  Zap,
 } from 'lucide-react';
-import { toast } from "sonner";
+import { toast } from 'sonner';
 
 interface Project {
   id: string;
@@ -55,7 +56,7 @@ export default function ProjectsPage() {
     return `€${amount.toLocaleString('nl-NL', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
   };
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState('overview');
   const [isLoading, setIsLoading] = useState(false);
   const [projects, setProjects] = useState<Project[]>([]);
 
@@ -76,9 +77,9 @@ export default function ProjectsPage() {
         riskScore: 0.2,
         predictedCompletion: '2025-02-28',
         recommendedActions: ['Code review plannen', 'Testing versnellen'],
-        confidence: 0.85
+        confidence: 0.85,
       },
-      tags: ['website', 'redesign', 'frontend']
+      tags: ['website', 'redesign', 'frontend'],
     },
     {
       id: 'P20250002',
@@ -95,9 +96,9 @@ export default function ProjectsPage() {
         riskScore: 0.4,
         predictedCompletion: '2025-05-01',
         recommendedActions: ['Extra developer toevoegen', 'Scope verkleinen'],
-        confidence: 0.78
+        confidence: 0.78,
       },
-      tags: ['ecommerce', 'platform', 'backend']
+      tags: ['ecommerce', 'platform', 'backend'],
     },
     {
       id: 'P20250003',
@@ -114,9 +115,9 @@ export default function ProjectsPage() {
         riskScore: 0.1,
         predictedCompletion: '2025-02-10',
         recommendedActions: ['Moodboard maken', 'Klant interview plannen'],
-        confidence: 0.92
+        confidence: 0.92,
       },
-      tags: ['design', 'logo', 'branding']
+      tags: ['design', 'logo', 'branding'],
     },
     {
       id: 'P20250004',
@@ -133,10 +134,10 @@ export default function ProjectsPage() {
         riskScore: 0.6,
         predictedCompletion: '2025-07-15',
         recommendedActions: ['Project herstarten', 'Budget herzien'],
-        confidence: 0.65
+        confidence: 0.65,
       },
-      tags: ['mobile', 'app', 'development']
-    }
+      tags: ['mobile', 'app', 'development'],
+    },
   ];
 
   // Initialize projects state with mock data
@@ -152,7 +153,7 @@ export default function ProjectsPage() {
     onHold: 1,
     totalBudget: 25600,
     avgBudget: 3200,
-    aiInsights: 94
+    aiInsights: 94,
   };
 
   const handleAIGenerateInsights = (projectId: string) => {
@@ -185,8 +186,8 @@ export default function ProjectsPage() {
   };
 
   const getRiskColor = (riskScore: number) => {
-    if (riskScore < 0.3) return 'text-green-600';
-    if (riskScore < 0.6) return 'text-yellow-600';
+    if (riskScore < 0.3) {return 'text-green-600';}
+    if (riskScore < 0.6) {return 'text-yellow-600';}
     return 'text-red-600';
   };
 
@@ -217,9 +218,9 @@ export default function ProjectsPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button 
+            <Button
               variant="outline"
-              onClick={async () => {
+              onClick={async() => {
                 setIsLoading(true);
                 try {
                   // Simulate AI analysis
@@ -242,7 +243,7 @@ export default function ProjectsPage() {
               <span className="hidden sm:inline">AI Analyse</span>
               <span className="sm:hidden">AI</span>
             </Button>
-            <Button 
+            <Button
               onClick={() => {
                 const newProject = {
                   id: `proj-${Date.now()}`,
@@ -257,11 +258,11 @@ export default function ProjectsPage() {
                     riskScore: 0.3,
                     predictedCompletion: new Date(Date.now() + 85 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
                     recommendedActions: ['Start met planning', 'Team samenstellen', 'Budget vaststellen'],
-                    confidence: 0.85
+                    confidence: 0.85,
                   },
                   team: ['AI Assistant'],
                   priority: 'medium' as const,
-                  tags: ['nieuw', 'ai']
+                  tags: ['nieuw', 'ai'],
                 };
                 setProjects((prev: Project[]) => [newProject, ...prev]);
                 toast.success('Nieuw project aangemaakt!');
@@ -322,7 +323,7 @@ export default function ProjectsPage() {
               <h2 className="text-lg font-semibold text-foreground">
                 Recente Projecten
               </h2>
-              <Button 
+              <Button
                 onClick={() => {
                   const newProject = {
                     id: `proj-${Date.now()}`,
@@ -337,11 +338,11 @@ export default function ProjectsPage() {
                       riskScore: 0.3,
                       predictedCompletion: new Date(Date.now() + 85 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
                       recommendedActions: ['Start met planning', 'Team samenstellen', 'Budget vaststellen'],
-                      confidence: 0.85
+                      confidence: 0.85,
                     },
                     team: ['AI Assistant'],
                     priority: 'medium' as const,
-                    tags: ['nieuw', 'ai']
+                    tags: ['nieuw', 'ai'],
                   };
                   setProjects((prev: Project[]) => [newProject, ...prev]);
                   toast.success('Nieuw project aangemaakt!');
@@ -352,7 +353,7 @@ export default function ProjectsPage() {
                 AI Nieuw Project
               </Button>
             </div>
-            
+
             <div className="space-y-3">
               {mockProjects.slice(0, 3).map((project) => (
                 <div key={project.id} className="flex items-center justify-between p-3 rounded-xl transition-colors bg-accent/30 hover:bg-accent/50">
@@ -401,8 +402,8 @@ export default function ProjectsPage() {
                       {new Date(project.endDate).toLocaleDateString('nl-NL')}
                     </p>
                     <div className="w-full bg-white/20 rounded-full h-2 mt-1">
-                      <div 
-                        className="bg-orange-500 h-2 rounded-full" 
+                      <div
+                        className="bg-orange-500 h-2 rounded-full"
                         style={{ width: `${project.progress}%` }}
                       ></div>
                     </div>

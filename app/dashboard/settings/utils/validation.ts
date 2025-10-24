@@ -63,14 +63,14 @@ export const calculatePasswordStrength = (password: string): {
   color: string;
 } => {
   let score = 0;
-  
-  if (password.length >= 8) score += 1;
-  if (password.length >= 12) score += 1;
-  if (/[a-z]/.test(password)) score += 1;
-  if (/[A-Z]/.test(password)) score += 1;
-  if (/[0-9]/.test(password)) score += 1;
-  if (/[^A-Za-z0-9]/.test(password)) score += 1;
-  
+
+  if (password.length >= 8) {score += 1;}
+  if (password.length >= 12) {score += 1;}
+  if ((/[a-z]/).test(password)) {score += 1;}
+  if ((/[A-Z]/).test(password)) {score += 1;}
+  if ((/[0-9]/).test(password)) {score += 1;}
+  if ((/[^A-Za-z0-9]/).test(password)) {score += 1;}
+
   if (score <= 2) {
     return { score, label: 'Zwak', color: 'bg-red-500' };
   } else if (score <= 4) {
@@ -87,7 +87,7 @@ export const isValidEmail = (email: string): boolean => {
 
 // Phone validation helper
 export const isValidPhone = (phone: string): boolean => {
-  if (!phone) return true; // Optional field
-  return /^(\+31|0)[1-9][0-9]{8}$/.test(phone);
+  if (!phone) {return true;} // Optional field
+  return (/^(\+31|0)[1-9][0-9]{8}$/).test(phone);
 };
 

@@ -1,36 +1,36 @@
-"use client"
+'use client';
 
-import { motion } from "framer-motion"
-import { ArrowLeft, Mail, Phone, MessageCircle } from "lucide-react"
-import { useRouter, useSearchParams } from "next/navigation"
-import { useState } from "react"
+import { motion } from 'framer-motion';
+import { ArrowLeft, Mail, MessageCircle, Phone } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
 
 export default function ContactPage() {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const plan = searchParams.get("plan")
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const plan = searchParams.get('plan');
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    message: "",
-    plan: plan || "general"
-  })
+    name: '',
+    email: '',
+    company: '',
+    message: '',
+    plan: plan || 'general',
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     // Here you would typically send the form data to your backend
-    console.log("Contact form submitted:", formData)
-    alert("Bedankt voor je bericht! We nemen zo snel mogelijk contact met je op.")
-    router.push("/")
-  }
+    console.log('Contact form submitted:', formData);
+    alert('Bedankt voor je bericht! We nemen zo snel mogelijk contact met je op.');
+    router.push('/');
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
+      [e.target.name]: e.target.value,
+    });
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
@@ -57,9 +57,9 @@ export default function ContactPage() {
               Neem contact met ons op
             </h1>
             <p className="text-xl text-white/60 max-w-2xl mx-auto">
-              {plan === "enterprise" 
-                ? "Laten we praten over jouw Enterprise oplossing"
-                : "We helpen je graag verder met jouw vragen"
+              {plan === 'enterprise' ?
+                'Laten we praten over jouw Enterprise oplossing' :
+                'We helpen je graag verder met jouw vragen'
               }
             </p>
           </motion.div>
@@ -142,7 +142,7 @@ export default function ContactPage() {
             className="bg-white/5 rounded-2xl p-8 border border-white/10"
           >
             <h2 className="text-2xl font-bold text-white mb-6">Stuur ons een bericht</h2>
-            
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -239,5 +239,5 @@ export default function ContactPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

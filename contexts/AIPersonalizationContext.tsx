@@ -1,8 +1,8 @@
-'use client'
+'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import { useAuth } from '@/app/providers'
-import { OnboardingData } from '../lib/onboarding'
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { useAuth } from './AuthContext';
+import { OnboardingData } from '../lib/onboarding';
 
 interface AIPersonalizationContextType {
   onboardingData: OnboardingData | null
@@ -13,15 +13,15 @@ interface AIPersonalizationContextType {
   loading: boolean
 }
 
-const AIPersonalizationContext = createContext<AIPersonalizationContextType | undefined>(undefined)
+const AIPersonalizationContext = createContext<AIPersonalizationContextType | undefined>(undefined);
 
 export function AIPersonalizationProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth()
-  const [onboardingData, setOnboardingData] = useState<OnboardingData | null>(null)
-  const [personalizedTemplates, setPersonalizedTemplates] = useState<any[]>([])
-  const [suggestedWorkflows, setSuggestedWorkflows] = useState<any[]>([])
-  const [relevantIntegrations, setRelevantIntegrations] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
+  const { user } = useAuth();
+  const [onboardingData, setOnboardingData] = useState<OnboardingData | null>(null);
+  const [personalizedTemplates, setPersonalizedTemplates] = useState<any[]>([]);
+  const [suggestedWorkflows, setSuggestedWorkflows] = useState<any[]>([]);
+  const [relevantIntegrations, setRelevantIntegrations] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (user) {
@@ -35,32 +35,32 @@ export function AIPersonalizationProvider({ children }: { children: ReactNode })
         workflowPreferences: {
           automationLevel: 'gemiddeld',
           reportingFrequency: 'wekelijks',
-          integrationNeeds: ['email', 'boekhouding']
+          integrationNeeds: ['email', 'boekhouding'],
         },
         aiFeatureInterests: ['ai-offerte-generator', 'smart-templates'],
-        experienceLevel: 'enig'
-      }
-      
-      setOnboardingData(mockOnboardingData)
-      setLoading(false)
+        experienceLevel: 'enig',
+      };
+
+      setOnboardingData(mockOnboardingData);
+      setLoading(false);
     } else {
-      setOnboardingData(null)
-      setLoading(false)
+      setOnboardingData(null);
+      setLoading(false);
     }
-  }, [user])
+  }, [user]);
 
   const contextualHelp = (feature: string): string => {
-    if (!onboardingData) return ''
+    if (!onboardingData) {return '';}
 
     const helpTexts: Record<string, string> = {
-      'offertes': `Gebaseerd op je ${onboardingData.industry} branche en ${onboardingData.teamSize} team, raden we aan om te beginnen met onze AI-gegenereerde offerte templates.`,
-      'factureren': `Voor ${onboardingData.companyName} hebben we geoptimaliseerde factuur workflows die passen bij je ${onboardingData.workflowPreferences.automationLevel} automatisering niveau.`,
-      'crm': `Met je interesse in ${onboardingData.aiFeatureInterests.join(', ')} kunnen we je CRM personaliseren voor betere klantinteracties.`,
-      'dashboard': `Welkom ${onboardingData.companyName}! Je dashboard is geoptimaliseerd voor ${onboardingData.industry} bedrijven met ${onboardingData.teamSize} medewerkers.`
-    }
+      offertes: `Gebaseerd op je ${onboardingData.industry} branche en ${onboardingData.teamSize} team, raden we aan om te beginnen met onze AI-gegenereerde offerte templates.`,
+      factureren: `Voor ${onboardingData.companyName} hebben we geoptimaliseerde factuur workflows die passen bij je ${onboardingData.workflowPreferences.automationLevel} automatisering niveau.`,
+      crm: `Met je interesse in ${onboardingData.aiFeatureInterests.join(', ')} kunnen we je CRM personaliseren voor betere klantinteracties.`,
+      dashboard: `Welkom ${onboardingData.companyName}! Je dashboard is geoptimaliseerd voor ${onboardingData.industry} bedrijven met ${onboardingData.teamSize} medewerkers.`,
+    };
 
-    return helpTexts[feature] || ''
-  }
+    return helpTexts[feature] || '';
+  };
 
   const value: AIPersonalizationContextType = {
     onboardingData,
@@ -68,20 +68,20 @@ export function AIPersonalizationProvider({ children }: { children: ReactNode })
     suggestedWorkflows,
     relevantIntegrations,
     contextualHelp,
-    loading
-  }
+    loading,
+  };
 
   return (
     <AIPersonalizationContext.Provider value={value}>
       {children}
     </AIPersonalizationContext.Provider>
-  )
+  );
 }
 
 export function useAIPersonalization() {
-  const context = useContext(AIPersonalizationContext)
+  const context = useContext(AIPersonalizationContext);
   if (context === undefined) {
-    throw new Error('useAIPersonalization must be used within an AIPersonalizationProvider')
+    throw new Error('useAIPersonalization must be used within an AIPersonalizationProvider');
   }
-  return context
+  return context;
 }

@@ -1,11 +1,11 @@
-'use client'
+'use client';
 
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { Check, X, CreditCard, Bot, Brain, TrendingUp, AlertTriangle, Lightbulb, Zap, Star, DollarSign, BarChart3, Target, Clock, ArrowUp, ArrowDown, Sparkles } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { toast } from 'sonner'
-import { logger } from '../../../lib/logger'
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { AlertTriangle, ArrowDown, ArrowUp, BarChart3, Bot, Brain, Check, Clock, CreditCard, DollarSign, Lightbulb, Sparkles, Star, Target, TrendingUp, X, Zap } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { toast } from 'sonner';
+import { logger } from '../../../lib/logger';
 
 interface AiInsights {
   costOptimization: {
@@ -39,11 +39,11 @@ interface AiInsights {
 }
 
 export default function BillingPage() {
-  const [isLoading, setIsLoading] = useState(false)
-  const [aiMode, setAiMode] = useState(false)
-  const [aiInsights, setAiInsights] = useState<AiInsights | null>(null)
-  const [isAnalyzing, setIsAnalyzing] = useState(false)
-  
+  const [isLoading, setIsLoading] = useState(false);
+  const [aiMode, setAiMode] = useState(false);
+  const [aiInsights, setAiInsights] = useState<AiInsights | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
   // Mock subscription data - in real app this would come from your database
   const subscription = {
     plan: 'Professional',
@@ -51,8 +51,8 @@ export default function BillingPage() {
     currentPeriodEnd: '2024-02-15',
     amount: 79,
     currency: 'EUR',
-    interval: 'month'
-  }
+    interval: 'month',
+  };
 
   // AI-powered billing insights
   const mockAiInsights = {
@@ -61,9 +61,9 @@ export default function BillingPage() {
       recommendations: [
         'Switch to annual billing for 15% discount',
         'Optimize AI usage to reduce overage charges',
-        'Consider downgrading unused features'
+        'Consider downgrading unused features',
       ],
-      confidence: 0.87
+      confidence: 0.87,
     },
     usageAnalytics: {
       currentUsage: 78,
@@ -74,8 +74,8 @@ export default function BillingPage() {
         { month: 'Jan', usage: 65, cost: 65 },
         { month: 'Feb', usage: 72, cost: 72 },
         { month: 'Mar', usage: 78, cost: 78 },
-        { month: 'Apr', usage: 85, cost: 85 }
-      ]
+        { month: 'Apr', usage: 85, cost: 85 },
+      ],
     },
     recommendations: [
       {
@@ -83,52 +83,52 @@ export default function BillingPage() {
         title: 'Switch to Annual Billing',
         description: 'Save €142.20 per year by switching to annual billing',
         potentialSavings: 142.20,
-        priority: 'high' as const
+        priority: 'high' as const,
       },
       {
         type: 'feature_optimization',
         title: 'Optimize AI Usage',
         description: 'Reduce AI API calls by 15% to stay within limits',
         potentialSavings: 45.50,
-        priority: 'medium' as const
+        priority: 'medium' as const,
       },
       {
         type: 'plan_upgrade',
         title: 'Consider Enterprise Plan',
         description: 'Your usage patterns suggest Enterprise plan benefits',
         potentialSavings: 0,
-        priority: 'high' as const
-      }
+        priority: 'high' as const,
+      },
     ],
     riskAssessment: {
       overageRisk: 0.15,
       budgetBurnRate: 0.08,
-      upgradeProbability: 0.65
-    }
-  }
+      upgradeProbability: 0.65,
+    },
+  };
 
   useEffect(() => {
     if (aiMode) {
-      setAiInsights(mockAiInsights)
+      setAiInsights(mockAiInsights);
     }
-  }, [aiMode])
+  }, [aiMode]);
 
-  const handleAiAnalysis = async () => {
-    setIsAnalyzing(true)
+  const handleAiAnalysis = async() => {
+    setIsAnalyzing(true);
     // Simulate AI analysis
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    setIsAnalyzing(false)
-    setAiInsights(mockAiInsights)
-    toast.success('AI analysis completed! Found 3 optimization opportunities.', { duration: 3000 })
-  }
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    setIsAnalyzing(false);
+    setAiInsights(mockAiInsights);
+    toast.success('AI analysis completed! Found 3 optimization opportunities.', { duration: 3000 });
+  };
 
   const handleOptimizeCosts = () => {
-    toast.success('Applying cost optimizations...', { duration: 2000 })
-  }
+    toast.success('Applying cost optimizations...', { duration: 2000 });
+  };
 
-  const handleUpgrade = async (planName: string) => {
-    setIsLoading(true)
-    
+  const handleUpgrade = async(planName: string) => {
+    setIsLoading(true);
+
     try {
       const response = await fetch('/api/create-checkout-session', {
         method: 'POST',
@@ -138,28 +138,28 @@ export default function BillingPage() {
         body: JSON.stringify({
           priceId: `price_${planName.toLowerCase()}`,
           customerEmail: 'user@example.com', // In real app, get from auth context
-          planName: planName,
+          planName,
         }),
-      })
+      });
 
-      const { sessionId } = await response.json()
-      
+      const { sessionId } = await response.json();
+
       // Redirect to Stripe Checkout
-      const stripe = (window as any).Stripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
-      await stripe.redirectToCheckout({ sessionId })
+      const stripe = (window as any).Stripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
+      await stripe.redirectToCheckout({ sessionId });
     } catch (error) {
-      console.error('Error creating checkout session:', error)
+      console.error('Error creating checkout session:', error);
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
-  const handleCancel = async () => {
+  const handleCancel = async() => {
     if (confirm('Weet je zeker dat je je abonnement wilt opzeggen?')) {
       // In real app, call your API to cancel subscription
-      logger.info('Canceling subscription...', 'billing')
+      logger.info('Canceling subscription...', 'billing');
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -176,9 +176,9 @@ export default function BillingPage() {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setAiMode(!aiMode)}
                     className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium transition-all ${
-                      aiMode 
-                        ? 'bg-primary text-primary-foreground' 
-                        : 'bg-accent text-muted-foreground hover:bg-accent/80'
+                      aiMode ?
+                        'bg-primary text-primary-foreground' :
+                        'bg-accent text-muted-foreground hover:bg-accent/80'
                     }`}
                   >
                     <Bot className="h-4 w-4" />
@@ -186,9 +186,9 @@ export default function BillingPage() {
                   </motion.button>
                 </div>
                 <p className="text-muted-foreground">
-                  {aiMode 
-                    ? 'AI-powered cost optimization and usage analytics' 
-                    : 'Beheer je abonnement en betalingen'
+                  {aiMode ?
+                    'AI-powered cost optimization and usage analytics' :
+                    'Beheer je abonnement en betalingen'
                   }
                 </p>
               </div>
@@ -204,7 +204,7 @@ export default function BillingPage() {
                     {isAnalyzing ? (
                       <motion.div
                         animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                       >
                         <Brain className="h-4 w-4" />
                       </motion.div>
@@ -325,9 +325,9 @@ export default function BillingPage() {
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-semibold text-foreground">Huidig Abonnement</h2>
                 <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                  subscription.status === 'active' 
-                    ? 'bg-chart-2 text-chart-2' 
-                    : 'bg-red-100 text-red-800'
+                  subscription.status === 'active' ?
+                    'bg-chart-2 text-chart-2' :
+                    'bg-red-100 text-red-800'
                 }`}>
                   {subscription.status === 'active' ? 'Actief' : 'Inactief'}
                 </span>
@@ -378,7 +378,7 @@ export default function BillingPage() {
             {/* Payment Methods */}
             <div className="bg-white rounded-lg shadow-sm border border-border p-6 mt-6">
               <h2 className="text-lg font-semibold text-foreground mb-6">Betaalmethoden</h2>
-              
+
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-4 border border-border rounded-lg">
                   <div className="flex items-center">
@@ -392,7 +392,7 @@ export default function BillingPage() {
                     Standaard
                   </span>
                 </div>
-                
+
                 <button className="w-full p-4 border-2 border-dashed border-border rounded-lg text-muted-foreground hover:border-border transition-colors">
                   + Nieuwe betaalmethode toevoegen
                 </button>
@@ -408,7 +408,7 @@ export default function BillingPage() {
                   <Brain className="h-5 w-5 text-primary" />
                   <h2 className="text-lg font-semibold text-foreground">AI Recommendations</h2>
                 </div>
-                
+
                 <div className="space-y-4">
                   {aiInsights.recommendations.map((rec: AiInsights['recommendations'][0], index: number) => (
                     <motion.div
@@ -421,7 +421,7 @@ export default function BillingPage() {
                       <div className="flex items-start gap-3">
                         <div className={`p-2 rounded-lg ${
                           rec.priority === 'high' ? 'bg-chart-2/20' :
-                          rec.priority === 'medium' ? 'bg-orange-500/20' : 'bg-gray-500/20'
+                            rec.priority === 'medium' ? 'bg-orange-500/20' : 'bg-gray-500/20'
                         }`}>
                           {rec.type === 'cost_saving' && <DollarSign className="h-4 w-4 text-chart-2" />}
                           {rec.type === 'feature_optimization' && <Zap className="h-4 w-4 text-orange-500" />}
@@ -435,7 +435,7 @@ export default function BillingPage() {
                               <span className="text-xs text-muted-foreground">Priority:</span>
                               <span className={`text-xs font-medium ${
                                 rec.priority === 'high' ? 'text-chart-2' :
-                                rec.priority === 'medium' ? 'text-orange-500' : 'text-gray-500'
+                                  rec.priority === 'medium' ? 'text-orange-500' : 'text-gray-500'
                               }`}>
                                 {rec.priority}
                               </span>
@@ -444,7 +444,7 @@ export default function BillingPage() {
                               <span className="text-xs text-muted-foreground">Savings:</span>
                               <span className={`text-xs font-medium ${
                                 rec.potentialSavings > 100 ? 'text-chart-2' :
-                                rec.potentialSavings > 50 ? 'text-orange-500' : 'text-gray-500'
+                                  rec.potentialSavings > 50 ? 'text-orange-500' : 'text-gray-500'
                               }`}>
                                 €{rec.potentialSavings.toFixed(2)}
                               </span>
@@ -471,7 +471,7 @@ export default function BillingPage() {
           <div>
             <div className="bg-white rounded-lg shadow-sm border border-border p-6">
               <h2 className="text-lg font-semibold text-foreground mb-6">Beschikbare Plannen</h2>
-              
+
               <div className="space-y-4">
                 <div className="border border-border rounded-lg p-4">
                   <div className="flex items-center justify-between mb-2">
@@ -547,7 +547,7 @@ export default function BillingPage() {
             {/* Billing History */}
             <div className="bg-white rounded-lg shadow-sm border border-border p-6 mt-6">
               <h2 className="text-lg font-semibold text-foreground mb-6">Factuurgeschiedenis</h2>
-              
+
               <div className="space-y-3">
                 <div className="flex items-center justify-between py-2">
                   <div>
@@ -559,7 +559,7 @@ export default function BillingPage() {
                     <p className="text-sm text-chart-2">Betaald</p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center justify-between py-2">
                   <div>
                     <p className="font-medium text-foreground">Professional Plan</p>
@@ -570,7 +570,7 @@ export default function BillingPage() {
                     <p className="text-sm text-chart-2">Betaald</p>
                   </div>
                 </div>
-                
+
                 <button className="w-full text-center text-primary hover:text-primary font-medium py-2">
                   Alle facturen bekijken
                 </button>
@@ -580,5 +580,5 @@ export default function BillingPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,5 +1,6 @@
-"use client";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
+'use client';
+
+import { Area, AreaChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { Calendar, TrendingUp } from 'lucide-react';
 
@@ -11,13 +12,13 @@ const data = [
   { week: 'Week 5', offers: 0, accepted: 0, revenue: 0 },
   { week: 'Week 6', offers: 0, accepted: 0, revenue: 0 },
   { week: 'Week 7', offers: 0, accepted: 0, revenue: 0 },
-  { week: 'Week 8', offers: 0, accepted: 0, revenue: 0 }
+  { week: 'Week 8', offers: 0, accepted: 0, revenue: 0 },
 ];
 
 export default function OfferTimelineChart() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  
+
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('nl-NL', {
       style: 'currency',
@@ -28,12 +29,12 @@ export default function OfferTimelineChart() {
   };
 
   const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
+    if (active && payload?.length) {
       return (
         <div className={`p-3 rounded-lg shadow-lg border ${
-          isDark 
-            ? 'bg-card border-border text-foreground' 
-            : 'bg-white border-border text-muted-foreground'
+          isDark ?
+            'bg-card border-border text-foreground' :
+            'bg-white border-border text-muted-foreground'
         }`}>
           <p className="font-semibold mb-2">{label}</p>
           <div className="space-y-1">
@@ -62,9 +63,9 @@ export default function OfferTimelineChart() {
 
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
@@ -109,16 +110,16 @@ export default function OfferTimelineChart() {
                 <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0}/>
               </linearGradient>
             </defs>
-            <CartesianGrid 
-              strokeDasharray="3 3" 
-              stroke={isDark ? '#374151' : '#e5e7eb'} 
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={isDark ? '#374151' : '#e5e7eb'}
             />
-            <XAxis 
-              dataKey="week" 
+            <XAxis
+              dataKey="week"
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />
-            <YAxis 
+            <YAxis
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />

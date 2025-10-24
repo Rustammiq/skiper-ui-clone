@@ -8,7 +8,7 @@ export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
+  forbidOnly: Boolean(process.env.CI),
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
@@ -27,16 +27,16 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    
+
     /* Take screenshot on failure */
     screenshot: 'only-on-failure',
-    
+
     /* Record video on failure */
     video: 'retain-on-failure',
-    
+
     /* Global timeout for each action */
     actionTimeout: 10000,
-    
+
     /* Global timeout for navigation */
     navigationTimeout: 30000,
   },
@@ -45,12 +45,12 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { 
+      use: {
         ...devices['Desktop Chrome'],
         // Performance testing
         launchOptions: {
-          args: ['--disable-web-security', '--disable-features=VizDisplayCompositor']
-        }
+          args: ['--disable-web-security', '--disable-features=VizDisplayCompositor'],
+        },
       },
     },
 
@@ -78,11 +78,11 @@ export default defineConfig({
     {
       name: 'performance',
       testMatch: '**/performance/**/*.spec.ts',
-      use: { 
+      use: {
         ...devices['Desktop Chrome'],
         launchOptions: {
-          args: ['--enable-precise-memory-info', '--enable-memory-info']
-        }
+          args: ['--enable-precise-memory-info', '--enable-memory-info'],
+        },
       },
     },
 
@@ -90,11 +90,11 @@ export default defineConfig({
     {
       name: 'visual',
       testMatch: '**/visual/**/*.spec.ts',
-      use: { 
+      use: {
         ...devices['Desktop Chrome'],
         launchOptions: {
-          args: ['--force-device-scale-factor=1']
-        }
+          args: ['--force-device-scale-factor=1'],
+        },
       },
     },
 
@@ -102,7 +102,7 @@ export default defineConfig({
     {
       name: 'api',
       testMatch: '**/api/**/*.spec.ts',
-      use: { 
+      use: {
         baseURL: 'http://localhost:3000/api',
       },
     },

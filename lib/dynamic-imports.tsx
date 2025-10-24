@@ -23,118 +23,118 @@ const LoadingSkeleton = () => (
 // Chart components with dynamic imports
 export const Chart = dynamic(
   () => import('@/components/dashboard/Chart'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 export const LineChart = dynamic(
   () => import('recharts').then(mod => ({ default: mod.LineChart })),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 export const BarChart = dynamic(
   () => import('recharts').then(mod => ({ default: mod.BarChart })),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 export const PieChart = dynamic(
   () => import('recharts').then(mod => ({ default: mod.PieChart })),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 // Dashboard components
 export const DashboardOverview = dynamic(
   () => import('@/components/dashboard/DashboardOverview'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSpinner />
-  }
+    loading: () => <LoadingSpinner />,
+  },
 );
 
 export const InvoiceTable = dynamic(
   () => import('@/components/dashboard/InvoiceTable'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 export const ProjectCard = dynamic(
   () => import('@/components/dashboard/ProjectCard'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 // Form components
 export const InvoiceForm = dynamic(
   () => import('@/components/forms/InvoiceForm'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSpinner />
-  }
+    loading: () => <LoadingSpinner />,
+  },
 );
 
 export const ProjectForm = dynamic(
   () => import('@/components/forms/ProjectForm'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSpinner />
-  }
+    loading: () => <LoadingSpinner />,
+  },
 );
 
 // AI components
 export const AIChat = dynamic(
   () => import('@/components/ai/AIChat'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSpinner />
-  }
+    loading: () => <LoadingSpinner />,
+  },
 );
 
 export const ContentGenerator = dynamic(
   () => import('@/components/ai/ContentGenerator'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSpinner />
-  }
+    loading: () => <LoadingSpinner />,
+  },
 );
 
 // Heavy UI components
 export const DataTable = dynamic(
   () => import('@/components/ui/data-table'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 export const Calendar = dynamic(
   () => import('@/components/ui/calendar'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 export const RichTextEditor = dynamic(
   () => import('@/components/ui/rich-text-editor'),
-  { 
+  {
     ssr: false,
-    loading: () => <LoadingSkeleton />
-  }
+    loading: () => <LoadingSkeleton />,
+  },
 );
 
 // Utility function for creating dynamic imports with custom loading
@@ -143,7 +143,7 @@ export const createDynamicImport = <T extends ComponentType<any>>(
   options: {
     ssr?: boolean;
     loading?: ComponentType;
-  } = {}
+  } = {},
 ) => {
   return dynamic(importFn, {
     ssr: false,
@@ -157,7 +157,7 @@ export const preloadComponents = () => {
   // Preload critical dashboard components
   import('@/components/dashboard/DashboardOverview');
   import('@/components/dashboard/InvoiceTable');
-  
+
   // Preload common UI components
   import('@/components/ui/button');
   import('@/components/ui/input');

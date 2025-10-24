@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -9,18 +9,18 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Progress } from '@/components/ui/progress';
 import {
   Activity,
-  Database,
-  Zap,
   AlertTriangle,
   CheckCircle,
-  XCircle,
-  RefreshCw,
-  Download,
-  Upload,
   Cpu,
-  Memory,
+  Database,
+  Download,
   HardDrive,
-  Network
+  MemoryStick,
+  Network,
+  RefreshCw,
+  Upload,
+  XCircle,
+  Zap,
 } from 'lucide-react';
 import { logger } from '@/lib/logger';
 import { createClient } from '@/lib/supabase/client';
@@ -76,13 +76,13 @@ export default function DevDashboardPage() {
     return () => clearInterval(interval);
   }, []);
 
-  const loadData = async () => {
+  const loadData = async() => {
     try {
       setIsLoading(true);
       await Promise.all([
         loadSystemMetrics(),
         loadRecentLogs(),
-        checkApiStatuses()
+        checkApiStatuses(),
       ]);
       setLastRefresh(new Date());
     } catch (error) {
@@ -92,32 +92,32 @@ export default function DevDashboardPage() {
     }
   };
 
-  const loadSystemMetrics = async () => {
+  const loadSystemMetrics = async() => {
     // Simulate system metrics (in real app, this would come from a monitoring service)
     const mockMetrics: SystemMetrics = {
       memory: {
         used: Math.random() * 1000 + 500,
         total: 2048,
-        percentage: Math.random() * 30 + 40
+        percentage: Math.random() * 30 + 40,
       },
       cpu: {
-        usage: Math.random() * 20 + 10
+        usage: Math.random() * 20 + 10,
       },
       disk: {
         used: Math.random() * 50 + 30,
         total: 100,
-        percentage: Math.random() * 20 + 60
+        percentage: Math.random() * 20 + 60,
       },
       network: {
         requests: Math.floor(Math.random() * 1000) + 500,
         errors: Math.floor(Math.random() * 10),
-        avgResponseTime: Math.random() * 200 + 100
-      }
+        avgResponseTime: Math.random() * 200 + 100,
+      },
     };
     setMetrics(mockMetrics);
   };
 
-  const loadRecentLogs = async () => {
+  const loadRecentLogs = async() => {
     const supabase = createClient();
     const { data, error } = await supabase
       .from('activity_logs')
@@ -136,32 +136,32 @@ export default function DevDashboardPage() {
       level: log.level || 'info',
       message: log.description,
       context: log.entity_type,
-      userId: log.user_id
+      userId: log.user_id,
     }));
 
     setLogs(formattedLogs);
   };
 
-  const checkApiStatuses = async () => {
+  const checkApiStatuses = async() => {
     const apis: ApiStatus[] = [
       {
         name: 'Supabase',
         status: 'up',
         responseTime: Math.random() * 100 + 50,
-        lastChecked: new Date().toISOString()
+        lastChecked: new Date().toISOString(),
       },
       {
         name: 'Stripe',
         status: Math.random() > 0.1 ? 'up' : 'degraded',
         responseTime: Math.random() * 200 + 100,
-        lastChecked: new Date().toISOString()
+        lastChecked: new Date().toISOString(),
       },
       {
         name: 'AI Services',
         status: Math.random() > 0.05 ? 'up' : 'down',
         responseTime: Math.random() * 300 + 150,
-        lastChecked: new Date().toISOString()
-      }
+        lastChecked: new Date().toISOString(),
+      },
     ];
     setApiStatuses(apis);
   };
@@ -332,7 +332,7 @@ export default function DevDashboardPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <h3 className="text-lg font-semibold flex items-center gap-2">
-                    <Memory className="h-5 w-5" />
+                    <MemoryStick className="h-5 w-5" />
                     Memory
                   </h3>
                   <div className="space-y-2">

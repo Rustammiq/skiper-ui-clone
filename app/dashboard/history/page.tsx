@@ -1,115 +1,116 @@
-"use client";
-import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
-import { Search, Filter, Calendar, User, Activity, AlertTriangle, CheckCircle, Edit, Trash2, Plus, Eye } from "lucide-react";
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
+import { Activity, AlertTriangle, Calendar, CheckCircle, Edit, Eye, Filter, Plus, Search, Trash2, User } from 'lucide-react';
 
 const activities = [
   {
     id: 1,
-    user: "Sarah Johnson",
-    action: "Created new project",
-    target: "Website Redesign",
-    timestamp: "2024-01-15T10:30:00Z",
-    type: "create",
-    details: "Project created with initial requirements and timeline",
-    ipAddress: "192.168.1.100",
-    userAgent: "Chrome/120.0.0.0"
+    user: 'Sarah Johnson',
+    action: 'Created new project',
+    target: 'Website Redesign',
+    timestamp: '2024-01-15T10:30:00Z',
+    type: 'create',
+    details: 'Project created with initial requirements and timeline',
+    ipAddress: '192.168.1.100',
+    userAgent: 'Chrome/120.0.0.0',
   },
   {
     id: 2,
-    user: "Mike Chen",
-    action: "Updated project status",
-    target: "Mobile App Development",
-    timestamp: "2024-01-15T09:15:00Z",
-    type: "update",
+    user: 'Mike Chen',
+    action: 'Updated project status',
+    target: 'Mobile App Development',
+    timestamp: '2024-01-15T09:15:00Z',
+    type: 'update',
     details: "Changed status from 'In Progress' to 'Completed'",
-    ipAddress: "192.168.1.101",
-    userAgent: "Firefox/121.0.0.0"
+    ipAddress: '192.168.1.101',
+    userAgent: 'Firefox/121.0.0.0',
   },
   {
     id: 3,
-    user: "Emma Wilson",
-    action: "Uploaded document",
-    target: "Design Mockups.png",
-    timestamp: "2024-01-15T08:45:00Z",
-    type: "upload",
-    details: "Uploaded design mockups to project library",
-    ipAddress: "192.168.1.102",
-    userAgent: "Safari/17.2.0.0"
+    user: 'Emma Wilson',
+    action: 'Uploaded document',
+    target: 'Design Mockups.png',
+    timestamp: '2024-01-15T08:45:00Z',
+    type: 'upload',
+    details: 'Uploaded design mockups to project library',
+    ipAddress: '192.168.1.102',
+    userAgent: 'Safari/17.2.0.0',
   },
   {
     id: 4,
-    user: "Alex Rodriguez",
-    action: "Modified user permissions",
-    target: "Lisa Park",
-    timestamp: "2024-01-14T16:20:00Z",
-    type: "permission",
-    details: "Granted admin access to project management tools",
-    ipAddress: "192.168.1.103",
-    userAgent: "Chrome/120.0.0.0"
+    user: 'Alex Rodriguez',
+    action: 'Modified user permissions',
+    target: 'Lisa Park',
+    timestamp: '2024-01-14T16:20:00Z',
+    type: 'permission',
+    details: 'Granted admin access to project management tools',
+    ipAddress: '192.168.1.103',
+    userAgent: 'Chrome/120.0.0.0',
   },
   {
     id: 5,
-    user: "System",
-    action: "Security alert triggered",
-    target: "Failed login attempt",
-    timestamp: "2024-01-14T14:30:00Z",
-    type: "security",
-    details: "Multiple failed login attempts from unknown IP address",
-    ipAddress: "203.0.113.1",
-    userAgent: "Unknown"
+    user: 'System',
+    action: 'Security alert triggered',
+    target: 'Failed login attempt',
+    timestamp: '2024-01-14T14:30:00Z',
+    type: 'security',
+    details: 'Multiple failed login attempts from unknown IP address',
+    ipAddress: '203.0.113.1',
+    userAgent: 'Unknown',
   },
   {
     id: 6,
-    user: "Lisa Park",
-    action: "Deleted file",
-    target: "old-document.pdf",
-    timestamp: "2024-01-14T11:10:00Z",
-    type: "delete",
-    details: "Removed outdated project documentation",
-    ipAddress: "192.168.1.104",
-    userAgent: "Edge/120.0.0.0"
+    user: 'Lisa Park',
+    action: 'Deleted file',
+    target: 'old-document.pdf',
+    timestamp: '2024-01-14T11:10:00Z',
+    type: 'delete',
+    details: 'Removed outdated project documentation',
+    ipAddress: '192.168.1.104',
+    userAgent: 'Edge/120.0.0.0',
   },
   {
     id: 7,
-    user: "Sarah Johnson",
-    action: "Added team member",
-    target: "New Developer",
-    timestamp: "2024-01-13T15:45:00Z",
-    type: "add",
-    details: "Invited new developer to join the project team",
-    ipAddress: "192.168.1.100",
-    userAgent: "Chrome/120.0.0.0"
+    user: 'Sarah Johnson',
+    action: 'Added team member',
+    target: 'New Developer',
+    timestamp: '2024-01-13T15:45:00Z',
+    type: 'add',
+    details: 'Invited new developer to join the project team',
+    ipAddress: '192.168.1.100',
+    userAgent: 'Chrome/120.0.0.0',
   },
   {
     id: 8,
-    user: "Mike Chen",
-    action: "Generated report",
-    target: "Project Analytics",
-    timestamp: "2024-01-13T13:20:00Z",
-    type: "report",
-    details: "Exported project performance analytics report",
-    ipAddress: "192.168.1.101",
-    userAgent: "Firefox/121.0.0.0"
-  }
+    user: 'Mike Chen',
+    action: 'Generated report',
+    target: 'Project Analytics',
+    timestamp: '2024-01-13T13:20:00Z',
+    type: 'report',
+    details: 'Exported project performance analytics report',
+    ipAddress: '192.168.1.101',
+    userAgent: 'Firefox/121.0.0.0',
+  },
 ];
 
 const getActionIcon = (type: string) => {
   switch (type) {
-    case "create":
+    case 'create':
       return <Plus className="h-4 w-4 text-chart-2" />;
-    case "update":
+    case 'update':
       return <Edit className="h-4 w-4 text-primary" />;
-    case "upload":
+    case 'upload':
       return <Activity className="h-4 w-4 text-muted-foreground" />;
-    case "permission":
+    case 'permission':
       return <User className="h-4 w-4 text-yellow-400" />;
-    case "security":
+    case 'security':
       return <AlertTriangle className="h-4 w-4 text-red-400" />;
-    case "delete":
+    case 'delete':
       return <Trash2 className="h-4 w-4 text-red-400" />;
-    case "add":
+    case 'add':
       return <Plus className="h-4 w-4 text-chart-2" />;
-    case "report":
+    case 'report':
       return <Eye className="h-4 w-4 text-indigo-400" />;
     default:
       return <Activity className="h-4 w-4 text-muted-foreground" />;
@@ -118,23 +119,23 @@ const getActionIcon = (type: string) => {
 
 const getTypeColor = (type: string) => {
   switch (type) {
-    case "create":
-    case "add":
-      return "text-chart-2 bg-chart-2/20";
-    case "update":
-      return "text-primary bg-primary/20";
-    case "upload":
-      return "text-muted-foreground bg-background0/20";
-    case "permission":
-      return "text-yellow-400 bg-yellow-500/20";
-    case "security":
-      return "text-red-400 bg-red-500/20";
-    case "delete":
-      return "text-red-400 bg-red-500/20";
-    case "report":
-      return "text-indigo-400 bg-indigo-500/20";
+    case 'create':
+    case 'add':
+      return 'text-chart-2 bg-chart-2/20';
+    case 'update':
+      return 'text-primary bg-primary/20';
+    case 'upload':
+      return 'text-muted-foreground bg-background0/20';
+    case 'permission':
+      return 'text-yellow-400 bg-yellow-500/20';
+    case 'security':
+      return 'text-red-400 bg-red-500/20';
+    case 'delete':
+      return 'text-red-400 bg-red-500/20';
+    case 'report':
+      return 'text-indigo-400 bg-indigo-500/20';
     default:
-      return "text-muted-foreground bg-background0/20";
+      return 'text-muted-foreground bg-background0/20';
   }
 };
 
@@ -143,14 +144,14 @@ export default function HistoryPage() {
     const date = new Date(timestamp);
     const now = new Date();
     const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
-    
-    if (diffInHours < 1) return "Just now";
-    if (diffInHours < 24) return `${diffInHours}h ago`;
-    if (diffInHours < 48) return "Yesterday";
-    return date.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'numeric', 
-      day: 'numeric' 
+
+    if (diffInHours < 1) {return 'Just now';}
+    if (diffInHours < 24) {return `${diffInHours}h ago`;}
+    if (diffInHours < 48) {return 'Yesterday';}
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
     });
   };
 
@@ -196,9 +197,9 @@ export default function HistoryPage() {
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">
-            <strong>8 activities</strong> in the last 24 hours. 
-            <strong> 1 security alert</strong> detected and resolved. 
-            <strong> Most active user:</strong> Sarah Johnson with 2 actions. 
+            <strong>8 activities</strong> in the last 24 hours.
+            <strong> 1 security alert</strong> detected and resolved.
+            <strong> Most active user:</strong> Sarah Johnson with 2 actions.
             <strong> AI detected:</strong> Normal activity patterns, no anomalies.
           </p>
         </CardContent>
@@ -206,13 +207,13 @@ export default function HistoryPage() {
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 flex-wrap">
-        {["All", "Today", "This Week", "Security", "User Actions", "System"].map((filter) => (
+        {['All', 'Today', 'This Week', 'Security', 'User Actions', 'System'].map((filter) => (
           <button
             key={filter}
             className={`px-3 py-1 rounded-full text-sm transition-colors ${
-              filter === "All" 
-                ? "bg-primary text-foreground" 
-                : "bg-white/10 hover:bg-white/20 text-muted-foreground"
+              filter === 'All' ?
+                'bg-primary text-foreground' :
+                'bg-white/10 hover:bg-white/20 text-muted-foreground'
             }`}
           >
             {filter}
@@ -247,9 +248,9 @@ export default function HistoryPage() {
                         <span className="text-muted-foreground">•</span>
                         <span className="text-primary font-medium">{activity.target}</span>
                       </div>
-                      
+
                       <p className="text-muted-foreground text-sm mb-2">{activity.details}</p>
-                      
+
                       <div className="flex items-center gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
@@ -264,7 +265,7 @@ export default function HistoryPage() {
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeColor(activity.type)}`}>
                         {activity.type}
                       </span>
-                      <button 
+                      <button
                         className="p-1 hover:bg-white/10 rounded-lg transition-colors"
                         aria-label="View activity details"
                       >

@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "../../../../components/ui/card";
-import { Settings, Download, Trash2, LogOut, Activity } from "lucide-react";
-import { useAuth } from "../../../providers";
-import { useToast } from "../hooks/useToast";
-import { SystemStats, ActiveSession } from "@/types/settings";
+import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Activity, Download, LogOut, Settings, Trash2 } from 'lucide-react';
+import { useAuth } from '../../../providers';
+import { useToast } from '../hooks/useToast';
+import { ActiveSession, SystemStats } from '@/types/settings';
 
 export default function SystemSection() {
   const { user, signOut } = useAuth();
@@ -40,7 +40,7 @@ export default function SystemSection() {
     },
   ]);
 
-  const handleExportData = async () => {
+  const handleExportData = async() => {
     setExporting(true);
     const toastId = toast.loading('Data voorbereiden voor export...');
 
@@ -90,7 +90,7 @@ export default function SystemSection() {
     toast.success('Sessie succesvol uitgelogd');
   };
 
-  const handleDeleteAccount = async () => {
+  const handleDeleteAccount = async() => {
     // In real app, call API to delete account
     toast.info('Account verwijdering is momenteel niet beschikbaar. Neem contact op met support.');
     setShowDeleteModal(false);
@@ -207,7 +207,7 @@ export default function SystemSection() {
 
             <div className="p-4 bg-primary/10 border border-primary/20 rounded-lg">
               <p className="text-primary text-sm">
-                ℹ️ <strong>Privacy:</strong> Je hebt recht op een kopie van al je gegevens. 
+                ℹ️ <strong>Privacy:</strong> Je hebt recht op een kopie van al je gegevens.
                 De export bevat je profiel, instellingen en activiteit.
               </p>
             </div>
@@ -240,7 +240,7 @@ export default function SystemSection() {
 
             <div className="p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
               <p className="text-yellow-300 text-sm">
-                ⚠️ <strong>Let op:</strong> Het verwijderen van je account is permanent en kan niet ongedaan worden gemaakt. 
+                ⚠️ <strong>Let op:</strong> Het verwijderen van je account is permanent en kan niet ongedaan worden gemaakt.
                 Alle je gegevens, projecten en instellingen zullen worden verwijderd.
               </p>
             </div>

@@ -86,7 +86,7 @@ export class QuoteEmailService {
         ---
         Skiper - AI-Powered Business Solutions
         info@skiper.nl | +31 6 12345678
-      `
+      `,
     },
     {
       id: 'quote-reminder',
@@ -142,8 +142,8 @@ export class QuoteEmailService {
         
         Met vriendelijke groet,
         Het Skiper Team
-      `
-    }
+      `,
+    },
   ];
 
   async sendQuoteEmail(quote: GeneratedQuote, templateId: string = 'quote-sent', pdfBlob?: Blob): Promise<boolean> {
@@ -154,11 +154,11 @@ export class QuoteEmailService {
       }
 
       const emailData = this.prepareEmailData(quote, template);
-      
+
       logger.info('Sending quote email', 'quote-email-service', {
         quoteId: quote.id,
         customerEmail: quote.customer.email,
-        templateId
+        templateId,
       });
 
       // In a real implementation, you would call your email service API here
@@ -176,7 +176,7 @@ export class QuoteEmailService {
     const formatPrice = (price: number) => {
       return new Intl.NumberFormat('nl-NL', {
         style: 'currency',
-        currency: 'EUR'
+        currency: 'EUR',
       }).format(price);
     };
 
@@ -192,12 +192,12 @@ export class QuoteEmailService {
       '{customerEmail}': quote.customer.email || '',
       '{totalAmount}': formatPrice(quote.total),
       '{validUntil}': formatDate(quote.validUntil),
-      '{pdfUrl}': `#` // In real implementation, this would be the actual PDF URL
+      '{pdfUrl}': '#', // In real implementation, this would be the actual PDF URL
     };
 
-    let subject = template.subject;
-    let html = template.html;
-    let text = template.text;
+    let { subject } = template;
+    let { html } = template;
+    let { text } = template;
 
     // Replace placeholders
     Object.entries(replacements).forEach(([placeholder, value]) => {
@@ -214,19 +214,19 @@ export class QuoteEmailService {
       attachments: pdfBlob ? [{
         filename: `offerte-${quote.id}.pdf`,
         content: pdfBlob,
-        contentType: 'application/pdf'
-      }] : []
+        contentType: 'application/pdf',
+      }] : [],
     };
   }
 
   private async simulateEmailSending(emailData: any, pdfBlob?: Blob): Promise<void> {
     // Simulate API call delay
     await new Promise(resolve => setTimeout(resolve, 1000));
-    
+
     logger.info('Email sent successfully', 'quote-email-service', {
       to: emailData.to,
       subject: emailData.subject,
-      hasAttachment: !!pdfBlob
+      hasAttachment: Boolean(pdfBlob),
     });
   }
 
@@ -241,16 +241,16 @@ export class QuoteEmailService {
   async createCustomTemplate(template: Omit<EmailTemplate, 'id'>): Promise<EmailTemplate> {
     const newTemplate: EmailTemplate = {
       ...template,
-      id: `custom-${Date.now()}`
+      id: `custom-${Date.now()}`,
     };
-    
+
     this.templates.push(newTemplate);
-    
+
     logger.info('Custom email template created', 'quote-email-service', {
       templateId: newTemplate.id,
-      templateName: newTemplate.name
+      templateName: newTemplate.name,
     });
-    
+
     return newTemplate;
   }
 }

@@ -105,6 +105,10 @@ class PRAgent {
     }
   }
 
+  getOctokit(): Octokit | null {
+    return this.octokit;
+  }
+
   async getPRData(context: PRContext): Promise<{
     pr: any;
     files: PRFile[];
@@ -169,10 +173,10 @@ ${files.slice(0, 20).map(f => `- ${f.filename} (${f.status}): +${f.additions} -$
 
 LARGEST CHANGES:
 ${files
-  .sort((a, b) => b.changes - a.changes)
-  .slice(0, 5)
-  .map(f => `- ${f.filename}: ${f.changes} changes`)
-  .join('\n')}
+    .sort((a, b) => b.changes - a.changes)
+    .slice(0, 5)
+    .map(f => `- ${f.filename}: ${f.changes} changes`)
+    .join('\n')}
       `.trim();
 
       const userPrompt = `${systemPrompt}
@@ -194,7 +198,7 @@ Geef je analyse in het volgende JSON format:
 }`;
 
       const result = await this.model.generateContent(userPrompt);
-      const response = result.response;
+      const { response } = result;
       const text = response.text();
 
       const jsonMatch = text.match(/\{[\s\S]*\}/);
@@ -212,7 +216,6 @@ Geef je analyse in het volgende JSON format:
       });
 
       return analysis;
-
     } catch (error) {
       logger.error('PR analysis failed', 'pr-agent', error);
       throw new Error('Failed to analyze pull request');
@@ -288,7 +291,7 @@ TECHNISCHE DETAILS:
       }
 
       const reviewType = analysis.overall_score >= 80 ? 'approve' :
-                        analysis.overall_score >= 60 ? 'comment' : 'request_changes';
+        analysis.overall_score >= 60 ? 'comment' : 'request_changes';
 
       const suggestions: PRSuggestion[] = [];
 
@@ -300,7 +303,7 @@ TECHNISCHE DETAILS:
           severity: 'high',
           title: 'Security Review Required',
           description: `${analysis.security_issues} potential security issues detected`,
-          suggestion: 'Review code for security vulnerabilities and ensure proper input validation'
+          suggestion: 'Review code for security vulnerabilities and ensure proper input validation',
         });
       }
 
@@ -311,7 +314,7 @@ TECHNISCHE DETAILS:
           severity: 'medium',
           title: 'Performance Optimization',
           description: `${analysis.performance_issues} potential performance issues detected`,
-          suggestion: 'Consider optimizing loops, database queries, and memory usage'
+          suggestion: 'Consider optimizing loops, database queries, and memory usage',
         });
       }
 
@@ -332,7 +335,6 @@ TECHNISCHE DETAILS:
       });
 
       return review;
-
     } catch (error) {
       logger.error('PR review generation failed', 'pr-agent', error);
       throw new Error('Failed to generate pull request review');
@@ -368,19 +370,18 @@ Geef suggesties in het volgende JSON format:
 }]`;
 
       const result = await this.model.generateContent(userPrompt);
-      const response = result.response;
+      const { response } = result;
       const text = response.text();
 
       const jsonMatch = text.match(/\[[\s\S]*\]/);
       if (jsonMatch) {
         const suggestions: Omit<PRSuggestion, 'file'>[] = JSON.parse(jsonMatch[0]);
         return {
-          suggestions: suggestions.map(s => ({ ...s, file: file.filename }))
+          suggestions: suggestions.map(s => ({ ...s, file: file.filename })),
         };
       }
 
       return { suggestions: [] };
-
     } catch (error) {
       logger.warn(`File analysis failed for ${file.filename}`, 'pr-agent', error);
       return { suggestions: [] };
@@ -426,7 +427,6 @@ ${suggestion.code_example ? `\`\`\`\n${suggestion.code_example}\n\`\`\`` : ''}`,
         repo: context.repo,
         pr: context.pull_number,
       });
-
     } catch (error) {
       logger.error('Failed to post PR review', 'pr-agent', error);
       throw new Error('Failed to post pull request review');
@@ -467,7 +467,7 @@ Focus op wat er is toegevoegd, gewijzigd, of verwijderd.
 Wees specifiek maar beknopt.`;
 
       const result = await this.model.generateContent(userPrompt);
-      const response = result.response;
+      const { response } = result;
       const description = response.text();
 
       logger.info('PR description generated', 'pr-agent', {
@@ -477,7 +477,6 @@ Wees specifiek maar beknopt.`;
       });
 
       return description.trim();
-
     } catch (error) {
       logger.error('PR description generation failed', 'pr-agent', error);
       throw new Error('Failed to generate pull request description');
@@ -485,7 +484,7 @@ Wees specifiek maar beknopt.`;
   }
 
   isConfigured(): boolean {
-    return !!(this.octokit && this.genAI);
+    return Boolean(this.octokit && this.genAI);
   }
 
   getCapabilities(): string[] {
@@ -494,7 +493,7 @@ Wees specifiek maar beknopt.`;
       'generate_review',
       'describe_pr',
       'post_review',
-      'get_pr_data'
+      'get_pr_data',
     ];
   }
 }

@@ -32,14 +32,13 @@ export async function POST(request: NextRequest) {
         data: {
           executionId: execution.id,
           status: execution.status,
-          message: 'Rule executed successfully'
-        }
+          message: 'Rule executed successfully',
+        },
       });
     }
 
     // Otherwise, find rules that match the trigger
-    const rules = automationEngine.getRules().filter(rule => 
-      rule.enabled && rule.trigger.type === trigger
+    const rules = automationEngine.getRules().filter(rule => rule.enabled && rule.trigger.type === trigger,
     );
 
     if (rules.length === 0) {
@@ -48,8 +47,8 @@ export async function POST(request: NextRequest) {
         data: {
           message: 'No matching rules found for trigger',
           trigger,
-          rulesExecuted: 0
-        }
+          rulesExecuted: 0,
+        },
       });
     }
 
@@ -62,7 +61,7 @@ export async function POST(request: NextRequest) {
           ruleId: rule.id,
           ruleName: rule.name,
           executionId: execution.id,
-          status: execution.status
+          status: execution.status,
         });
       } catch (error) {
         logger.error(`Failed to execute rule ${rule.id}`, 'automation-webhook', error);
@@ -70,7 +69,7 @@ export async function POST(request: NextRequest) {
           ruleId: rule.id,
           ruleName: rule.name,
           status: 'failed',
-          error: error instanceof Error ? error.message : 'Unknown error'
+          error: error instanceof Error ? error.message : 'Unknown error',
         });
       }
     }
@@ -81,19 +80,18 @@ export async function POST(request: NextRequest) {
         message: 'Webhook processed successfully',
         trigger,
         rulesExecuted: executions.length,
-        executions
-      }
+        executions,
+      },
     });
-
   } catch (error) {
     logger.error('Webhook processing error', 'automation-webhook', error);
 
     return NextResponse.json(
       {
         error: 'Internal server error',
-        message: error instanceof Error ? error.message : 'Unknown error'
+        message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -102,7 +100,7 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const challenge = searchParams.get('challenge');
-  
+
   if (challenge) {
     // Webhook verification challenge
     return NextResponse.json({ challenge });
@@ -118,7 +116,7 @@ export async function GET(request: NextRequest) {
       'payment_received',
       'lead_created',
       'schedule',
-      'webhook'
-    ]
+      'webhook',
+    ],
   });
 }

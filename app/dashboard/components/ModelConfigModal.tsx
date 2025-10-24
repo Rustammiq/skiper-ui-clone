@@ -1,8 +1,9 @@
-"use client";
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
-import { X, Save, TestTube, AlertCircle, CheckCircle, Settings, Key, Globe, Zap } from "lucide-react";
-import { useTheme } from "../../../contexts/ThemeContext";
+'use client';
+
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
+import { AlertCircle, CheckCircle, Globe, Key, Save, Settings, TestTube, X, Zap } from 'lucide-react';
+import { useTheme } from '../../../contexts/ThemeContext';
 
 interface ModelConfigModalProps {
   modelId: string;
@@ -25,35 +26,35 @@ interface ModelConfig {
 export default function ModelConfigModal({ modelId, modelName, isOpen, onClose, onSave }: ModelConfigModalProps) {
   const { theme } = useTheme();
   const [config, setConfig] = useState<ModelConfig>({
-    endpoint: "http://127.0.0.1:1234/v1",
-    apiKey: "",
+    endpoint: 'http://127.0.0.1:1234/v1',
+    apiKey: '',
     temperature: 0.7,
     maxTokens: 2048,
     timeout: 30,
     retryAttempts: 3,
-    enabled: true
+    enabled: true,
   });
 
   const [isTesting, setIsTesting] = useState(false);
   const [testResult, setTestResult] = useState<string | null>(null);
 
-  if (!isOpen) return null;
+  if (!isOpen) {return null;}
 
   const handleSave = () => {
     onSave(config);
     onClose();
   };
 
-  const testConnection = async () => {
+  const testConnection = async() => {
     setIsTesting(true);
     setTestResult(null);
-    
+
     try {
       // Simulate API test
       await new Promise(resolve => setTimeout(resolve, 2000));
-      setTestResult("Connection successful! Model is responding correctly.");
+      setTestResult('Connection successful! Model is responding correctly.');
     } catch (error) {
-      setTestResult("Connection failed: " + error);
+      setTestResult(`Connection failed: ${error}`);
     } finally {
       setIsTesting(false);
     }
@@ -77,15 +78,15 @@ export default function ModelConfigModal({ modelId, modelName, isOpen, onClose, 
                 <X className="h-5 w-5 text-muted-foreground" />
               </button>
               <span className={`absolute right-0 top-full mt-1 text-xs px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 tooltip-transition modal-tooltip modal-tooltip-enhanced tooltip-pointer-events-none whitespace-nowrap ${
-                theme === "dark"
-                  ? "bg-white/10 text-foreground backdrop-blur-sm border border-white/20"
-                  : "bg-card text-foreground backdrop-blur-sm border border-border/50 shadow-lg"
+                theme === 'dark' ?
+                  'bg-white/10 text-foreground backdrop-blur-sm border border-white/20' :
+                  'bg-card text-foreground backdrop-blur-sm border border-border/50 shadow-lg'
               }`}>
                 Close modal
                 <span className={`absolute bottom-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-l-transparent border-r-transparent ${
-                  theme === "dark"
-                    ? "border-b-white/10"
-                    : "border-b-gray-900"
+                  theme === 'dark' ?
+                    'border-b-white/10' :
+                    'border-b-gray-900'
                 }`}></span>
               </span>
             </div>
@@ -95,7 +96,7 @@ export default function ModelConfigModal({ modelId, modelName, isOpen, onClose, 
           {/* Basic Configuration */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-foreground">Basic Configuration</h3>
-            
+
             <div>
               <label className="block text-sm font-medium text-muted-foreground mb-2">
                 Endpoint URL
@@ -144,7 +145,7 @@ export default function ModelConfigModal({ modelId, modelName, isOpen, onClose, 
           {/* Advanced Settings */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-foreground">Advanced Settings</h3>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
@@ -217,7 +218,7 @@ export default function ModelConfigModal({ modelId, modelName, isOpen, onClose, 
           {/* Test Connection */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-foreground">Test Connection</h3>
-            
+
             <button
               onClick={testConnection}
               disabled={isTesting}
@@ -228,22 +229,22 @@ export default function ModelConfigModal({ modelId, modelName, isOpen, onClose, 
               ) : (
                 <TestTube className="h-4 w-4" />
               )}
-              {isTesting ? "Testing..." : "Test Connection"}
+              {isTesting ? 'Testing...' : 'Test Connection'}
             </button>
 
             {testResult && (
               <div className={`p-3 rounded-lg flex items-center gap-2 ${
-                testResult.includes("successful") 
-                  ? "bg-chart-2/10 border border-green-500/20" 
-                  : "bg-red-500/10 border border-red-500/20"
+                testResult.includes('successful') ?
+                  'bg-chart-2/10 border border-green-500/20' :
+                  'bg-red-500/10 border border-red-500/20'
               }`}>
-                {testResult.includes("successful") ? (
+                {testResult.includes('successful') ? (
                   <CheckCircle className="h-4 w-4 text-chart-2" />
                 ) : (
                   <AlertCircle className="h-4 w-4 text-red-400" />
                 )}
                 <span className={`text-sm ${
-                  testResult.includes("successful") ? "text-chart-2" : "text-red-400"
+                  testResult.includes('successful') ? 'text-chart-2' : 'text-red-400'
                 }`}>
                   {testResult}
                 </span>

@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "../../../../components/ui/card";
-import { Shield, Eye, EyeOff } from "lucide-react";
-import { useStandby } from "../../../../contexts/StandbyContext";
-import { useToast } from "../hooks/useToast";
-import { authService } from "../../../../lib/auth";
-import { securitySchema, pinSchema, calculatePasswordStrength } from "../utils/validation";
-import { SecurityFormData, PinFormData } from "../../../../types/settings";
-import { INACTIVITY_TIMEOUT_OPTIONS } from "../utils/constants";
+import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Eye, EyeOff, Shield } from 'lucide-react';
+import { useStandby } from '../../../../contexts/StandbyContext';
+import { useToast } from '../hooks/useToast';
+import { authService } from '../../../../lib/auth';
+import { calculatePasswordStrength, pinSchema, securitySchema } from '../utils/validation';
+import { PinFormData, SecurityFormData } from '../../../../types/settings';
+import { INACTIVITY_TIMEOUT_OPTIONS } from '../utils/constants';
 
 export default function SecuritySection() {
   const {
@@ -17,7 +17,7 @@ export default function SecuritySection() {
     currentPin,
     setCurrentPin,
     inactivityTimeout,
-    setInactivityTimeout
+    setInactivityTimeout,
   } = useStandby();
   const toast = useToast();
 
@@ -44,7 +44,7 @@ export default function SecuritySection() {
 
   const passwordStrength = calculatePasswordStrength(passwordForm.newPassword);
 
-  const handlePasswordChange = async () => {
+  const handlePasswordChange = async() => {
     // Validate
     try {
       securitySchema.parse(passwordForm);
@@ -109,7 +109,7 @@ export default function SecuritySection() {
     }
 
     setSavingPin(true);
-    
+
     try {
       setCurrentPin(pinForm.newPin);
       setPinForm({ newPin: '', confirmPin: '' });
@@ -213,7 +213,7 @@ export default function SecuritySection() {
                   value={pinForm.newPin}
                   onChange={(e) => {
                     setPinForm(prev => ({ ...prev, newPin: e.target.value.replace(/\D/g, '') }));
-                    if (pinErrors.newPin) setPinErrors(prev => ({ ...prev, newPin: undefined }));
+                    if (pinErrors.newPin) {setPinErrors(prev => ({ ...prev, newPin: undefined }));}
                   }}
                   placeholder="Voer 4 cijfers in"
                   className={`w-full px-3 py-2 bg-white/10 border ${
@@ -235,7 +235,7 @@ export default function SecuritySection() {
                   value={pinForm.confirmPin}
                   onChange={(e) => {
                     setPinForm(prev => ({ ...prev, confirmPin: e.target.value.replace(/\D/g, '') }));
-                    if (pinErrors.confirmPin) setPinErrors(prev => ({ ...prev, confirmPin: undefined }));
+                    if (pinErrors.confirmPin) {setPinErrors(prev => ({ ...prev, confirmPin: undefined }));}
                   }}
                   placeholder="Bevestig 4 cijfers"
                   className={`w-full px-3 py-2 bg-white/10 border ${
@@ -270,11 +270,11 @@ export default function SecuritySection() {
             </label>
             <div className="relative">
               <input
-                type={showCurrentPassword ? "text" : "password"}
+                type={showCurrentPassword ? 'text' : 'password'}
                 value={passwordForm.currentPassword}
                 onChange={(e) => {
                   setPasswordForm(prev => ({ ...prev, currentPassword: e.target.value }));
-                  if (passwordErrors.currentPassword) setPasswordErrors(prev => ({ ...prev, currentPassword: undefined }));
+                  if (passwordErrors.currentPassword) {setPasswordErrors(prev => ({ ...prev, currentPassword: undefined }));}
                 }}
                 placeholder="Voer huidig wachtwoord in"
                 className={`w-full px-3 py-2 pr-10 bg-white/10 border ${
@@ -300,11 +300,11 @@ export default function SecuritySection() {
             </label>
             <div className="relative">
               <input
-                type={showNewPassword ? "text" : "password"}
+                type={showNewPassword ? 'text' : 'password'}
                 value={passwordForm.newPassword}
                 onChange={(e) => {
                   setPasswordForm(prev => ({ ...prev, newPassword: e.target.value }));
-                  if (passwordErrors.newPassword) setPasswordErrors(prev => ({ ...prev, newPassword: undefined }));
+                  if (passwordErrors.newPassword) {setPasswordErrors(prev => ({ ...prev, newPassword: undefined }));}
                 }}
                 placeholder="Voer nieuw wachtwoord in"
                 className={`w-full px-3 py-2 pr-10 bg-white/10 border ${
@@ -322,7 +322,7 @@ export default function SecuritySection() {
             {passwordErrors.newPassword && (
               <p className="mt-1 text-sm text-red-400">{passwordErrors.newPassword}</p>
             )}
-            
+
             {/* Password Strength Indicator */}
             {passwordForm.newPassword && (
               <div className="mt-2">
@@ -330,8 +330,8 @@ export default function SecuritySection() {
                   <span className="text-muted-foreground">Wachtwoord Sterkte:</span>
                   <span className={`font-medium ${
                     passwordStrength.label === 'Zwak' ? 'text-red-400' :
-                    passwordStrength.label === 'Gemiddeld' ? 'text-yellow-400' :
-                    'text-chart-2'
+                      passwordStrength.label === 'Gemiddeld' ? 'text-yellow-400' :
+                        'text-chart-2'
                   }`}>
                     {passwordStrength.label}
                   </span>
@@ -361,11 +361,11 @@ export default function SecuritySection() {
             </label>
             <div className="relative">
               <input
-                type={showConfirmPassword ? "text" : "password"}
+                type={showConfirmPassword ? 'text' : 'password'}
                 value={passwordForm.confirmPassword}
                 onChange={(e) => {
                   setPasswordForm(prev => ({ ...prev, confirmPassword: e.target.value }));
-                  if (passwordErrors.confirmPassword) setPasswordErrors(prev => ({ ...prev, confirmPassword: undefined }));
+                  if (passwordErrors.confirmPassword) {setPasswordErrors(prev => ({ ...prev, confirmPassword: undefined }));}
                 }}
                 placeholder="Bevestig nieuw wachtwoord"
                 className={`w-full px-3 py-2 pr-10 bg-white/10 border ${

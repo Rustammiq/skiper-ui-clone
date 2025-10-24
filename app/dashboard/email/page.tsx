@@ -1,24 +1,25 @@
-"use client";
-import { useState, useEffect } from 'react';
-import DashboardCard from "../components/DashboardCard";
-import { 
-  Mail, Send, Eye, MousePointer, Plus, Search, Brain, Bot, Zap, 
-  RefreshCw, MessageCircle, FileText, TrendingUp, Target
+'use client';
+
+import { useEffect, useState } from 'react';
+import DashboardCard from '../components/DashboardCard';
+import {
+  Bot, Brain, Eye, FileText, Mail, MessageCircle, MousePointer, Plus, RefreshCw,
+  Search, Send, Target, TrendingUp, Zap,
 } from 'lucide-react';
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { toast } from "sonner";
-import { quoteEmailService } from "@/lib/email/quote-email-service";
-import { customerDatabaseService } from "@/lib/database/customer-database";
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { toast } from 'sonner';
+import { quoteEmailService } from '@/lib/email/quote-email-service';
+import { customerDatabaseService } from '@/lib/database/customer-database';
 
 export default function EmailPage() {
   const [campaigns, setCampaigns] = useState<any[]>([]);
   const [customers, setCustomers] = useState<any[]>([]);
   const [templates, setTemplates] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState('overview');
 
   // Handlers
   const handleCreateCampaign = () => {
@@ -37,9 +38,9 @@ export default function EmailPage() {
       template: 'ai-generated',
       status: 'draft',
       createdAt: new Date().toISOString().split('T')[0],
-      sentAt: null
+      sentAt: null,
     };
-    
+
     setCampaigns(prev => [newCampaign, ...prev]);
     toast.success('Nieuwe AI campagne aangemaakt!');
   };
@@ -61,7 +62,7 @@ export default function EmailPage() {
       template: 'welcome',
       status: 'sent',
       createdAt: '2025-01-21',
-      sentAt: '2025-01-21'
+      sentAt: '2025-01-21',
     },
     {
       id: 'C20250002',
@@ -78,7 +79,7 @@ export default function EmailPage() {
       template: 'newsletter',
       status: 'sent',
       createdAt: '2025-01-14',
-      sentAt: '2025-01-14'
+      sentAt: '2025-01-14',
     },
     {
       id: 'C20250003',
@@ -95,7 +96,7 @@ export default function EmailPage() {
       template: null,
       status: 'sent',
       createdAt: '2025-01-07',
-      sentAt: '2025-01-07'
+      sentAt: '2025-01-07',
     },
     {
       id: 'C20250004',
@@ -112,8 +113,8 @@ export default function EmailPage() {
       template: 'reminder',
       status: 'sent',
       createdAt: '2025-01-20',
-      sentAt: '2025-01-20'
-    }
+      sentAt: '2025-01-20',
+    },
   ];
 
   const stats = {
@@ -123,17 +124,17 @@ export default function EmailPage() {
     avgOpenRate: 27.7,
     avgClickRate: 8.7,
     aiGenerated: 3,
-    avgConfidence: 92
+    avgConfidence: 92,
   };
 
   // Load data on component mount
   useEffect(() => {
-    const loadData = async () => {
+    const loadData = async() => {
       setIsLoading(true);
       try {
         const customersData = await customerDatabaseService.getCustomers();
         const templatesData = quoteEmailService.getAvailableTemplates();
-        
+
         setCustomers(customersData);
         setTemplates(templatesData);
         setCampaigns(mockCampaigns);
@@ -144,14 +145,14 @@ export default function EmailPage() {
         setIsLoading(false);
       }
     };
-    
+
     loadData();
   }, []);
 
-  const handleAIGenerateCampaign = async (campaignId: string) => {
+  const handleAIGenerateCampaign = async(campaignId: string) => {
     try {
       const campaign = campaigns.find(c => c.id === campaignId);
-      if (!campaign) return;
+      if (!campaign) {return;}
 
       // Simulate AI campaign generation
       const newCampaign = {
@@ -160,7 +161,7 @@ export default function EmailPage() {
         confidence: 0.9 + Math.random() * 0.1,
         subject: `AI Generated: ${campaign.subject}`,
         openRate: campaign.openRate + Math.random() * 10,
-        clickRate: campaign.clickRate + Math.random() * 2
+        clickRate: campaign.clickRate + Math.random() * 2,
       };
 
       setCampaigns(prev => prev.map(c => c.id === campaignId ? newCampaign : c));
@@ -171,10 +172,10 @@ export default function EmailPage() {
     }
   };
 
-  const handleSendTestEmail = async (campaignId: string) => {
+  const handleSendTestEmail = async(campaignId: string) => {
     try {
       const campaign = campaigns.find(c => c.id === campaignId);
-      if (!campaign) return;
+      if (!campaign) {return;}
 
       // Simulate sending test email
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -199,38 +200,38 @@ export default function EmailPage() {
           Beheer je email communicatie en campagnes met AI automatisering
         </p>
       </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <DashboardCard 
-          title="Verzonden" 
-          value={stats.totalSent} 
-          growth="32%" 
+        <DashboardCard
+          title="Verzonden"
+          value={stats.totalSent}
+          growth="32%"
           icon={<Send className="h-5 w-5" />}
           description="Totaal verzonden emails"
         />
-        <DashboardCard 
-          title="Open Rate" 
-          value={`${stats.avgOpenRate}%`} 
-          growth="8%" 
+        <DashboardCard
+          title="Open Rate"
+          value={`${stats.avgOpenRate}%`}
+          growth="8%"
           icon={<Eye className="h-5 w-5" />}
           description="Gemiddelde open rate"
         />
-        <DashboardCard 
-          title="AI Gegenereerd" 
-          value={stats.aiGenerated} 
-          growth="25%" 
+        <DashboardCard
+          title="AI Gegenereerd"
+          value={stats.aiGenerated}
+          growth="25%"
           icon={<Brain className="h-5 w-5" />}
           description="Door AI gegenereerd"
         />
-        <DashboardCard 
-          title="Gem. Confidence" 
-          value={`${stats.avgConfidence}%`} 
-          growth="5%" 
+        <DashboardCard
+          title="Gem. Confidence"
+          value={`${stats.avgConfidence}%`}
+          growth="5%"
           icon={<TrendingUp className="h-5 w-5" />}
           description="AI vertrouwen"
         />
       </div>
-      
+
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="overview">Overzicht</TabsTrigger>
@@ -245,9 +246,9 @@ export default function EmailPage() {
                 Recente Email Campagnes
               </h2>
               <div className="flex items-center gap-2">
-                <Button 
+                <Button
                   variant="outline"
-                  onClick={async () => {
+                  onClick={async() => {
                     setIsLoading(true);
                     try {
                       // Simulate AI analysis
@@ -269,7 +270,7 @@ export default function EmailPage() {
                   )}
                   AI Analyse
                 </Button>
-                <Button 
+                <Button
                   onClick={handleCreateCampaign}
                   className="bg-orange-600 hover:bg-orange-700 text-white"
                 >
@@ -278,7 +279,7 @@ export default function EmailPage() {
                 </Button>
               </div>
             </div>
-            
+
             <div className="space-y-3">
               {campaigns.map((campaign) => (
                 <div key={campaign.id} className="flex items-center justify-between p-3 rounded-xl transition-colors bg-accent/30 hover:bg-accent/50">
@@ -304,7 +305,7 @@ export default function EmailPage() {
                     <div className="flex items-center gap-2 mb-1">
                       <p className="text-foreground text-sm font-medium">{campaign.openRate}% open rate</p>
                       {campaign.aiGenerated && (
-                        <Badge variant={campaign.confidence > 0.8 ? "default" : "secondary"} className="text-xs">
+                        <Badge variant={campaign.confidence > 0.8 ? 'default' : 'secondary'} className="text-xs">
                           {(campaign.confidence * 100).toFixed(0)}%
                         </Badge>
                       )}

@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "../../../../components/ui/card";
-import { Bell, Save } from "lucide-react";
-import { useSettingsForm } from "../hooks/useSettingsForm";
-import { NOTIFICATION_PREFERENCES } from "../utils/constants";
-import { NotificationSettings } from "@/types/settings";
+import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Bell, Save } from 'lucide-react';
+import { useSettingsForm } from '../hooks/useSettingsForm';
+import { NOTIFICATION_PREFERENCES } from '../utils/constants';
+import { NotificationSettings } from '@/types/settings';
 
 export default function NotificationsSection() {
   const {
@@ -30,7 +30,7 @@ export default function NotificationsSection() {
     });
   };
 
-  const handleSave = async () => {
+  const handleSave = async() => {
     const success = await saveNotificationSettings(localSettings);
     if (success) {
       setHasChanges(false);

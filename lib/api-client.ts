@@ -25,7 +25,7 @@ export interface ApiClientOptions {
  */
 export async function fetchAPI<T = any>(
   route: string,
-  options: ApiClientOptions = {}
+  options: ApiClientOptions = {},
 ): Promise<ApiResponse<T>> {
   try {
     const {
@@ -33,7 +33,7 @@ export async function fetchAPI<T = any>(
       headers = {},
       body,
       cache = true,
-      timeout = 10000
+      timeout = 10000,
     } = options;
 
     const url = `/api/${route.replace(/^\/+/, '')}`;
@@ -68,12 +68,12 @@ export async function fetchAPI<T = any>(
         route,
         method,
         status: response.status,
-        error: errorText
+        error: errorText,
       });
 
       return {
         error: errorText || `HTTP ${response.status}`,
-        status: response.status
+        status: response.status,
       };
     }
 
@@ -82,12 +82,12 @@ export async function fetchAPI<T = any>(
     logger.info('API request successful', 'api-client', {
       route,
       method,
-      status: response.status
+      status: response.status,
     });
 
     return {
       data,
-      status: response.status
+      status: response.status,
     };
   } catch (error) {
     if (error instanceof Error) {
@@ -95,20 +95,20 @@ export async function fetchAPI<T = any>(
         logger.error('API request timeout', 'api-client', { route, timeout: options.timeout });
         return {
           error: 'Request timeout',
-          status: 408
+          status: 408,
         };
       }
 
       logger.error('API request error', 'api-client', error);
       return {
         error: error.message,
-        status: 500
+        status: 500,
       };
     }
 
     return {
       error: 'Unknown error',
-      status: 500
+      status: 500,
     };
   }
 }
@@ -271,7 +271,7 @@ export const externalApiClient = {
   async createPaymentIntent(amount: number, currency = 'eur') {
     return fetchAPI('/create-checkout-session', {
       method: 'POST',
-      body: { amount, currency }
+      body: { amount, currency },
     });
   },
 
@@ -279,7 +279,7 @@ export const externalApiClient = {
   async sendEmail(to: string, subject: string, html: string) {
     return fetchAPI('/email/send', {
       method: 'POST',
-      body: { to, subject, html }
+      body: { to, subject, html },
     });
   },
 
@@ -287,7 +287,7 @@ export const externalApiClient = {
   async sendWhatsApp(to: string, message: string) {
     return fetchAPI('/whatsapp/send', {
       method: 'POST',
-      body: { to, message }
+      body: { to, message },
     });
   },
 };
@@ -302,13 +302,13 @@ export const apiCache = {
     this.cache.set(key, {
       data,
       timestamp: Date.now(),
-      ttl
+      ttl,
     });
   },
 
   get(key: string) {
     const cached = this.cache.get(key);
-    if (!cached) return null;
+    if (!cached) {return null;}
 
     if (Date.now() - cached.timestamp > cached.ttl) {
       this.cache.delete(key);
@@ -320,5 +320,5 @@ export const apiCache = {
 
   clear() {
     this.cache.clear();
-  }
+  },
 };

@@ -12,14 +12,14 @@ export class SpeechRecognitionService {
     if (typeof window !== 'undefined') {
       // Check for speech recognition support with better detection
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      
+
       if (SpeechRecognition) {
         try {
           this.recognition = new SpeechRecognition();
           this.recognition.continuous = false;
           this.recognition.interimResults = true;
           this.recognition.lang = 'nl-NL';
-          
+
           // Test if the recognition object is properly initialized
           if (this.recognition && typeof this.recognition.start === 'function') {
             this.isSupported = true;
@@ -47,8 +47,8 @@ export class SpeechRecognitionService {
 
       this.recognition.onresult = (event: any) => {
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          
+          const { transcript } = event.results[i][0];
+
           if (event.results[i].isFinal) {
             finalTranscript += transcript;
           } else {

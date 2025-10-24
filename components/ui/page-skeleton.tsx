@@ -1,4 +1,4 @@
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface PageSkeletonProps {
   title?: boolean;
@@ -13,7 +13,7 @@ export function PageSkeleton({
   subtitle = true,
   stats = 4,
   content = 3,
-  table = false
+  table = false,
 }: PageSkeletonProps) {
   return (
     <div className="space-y-6">

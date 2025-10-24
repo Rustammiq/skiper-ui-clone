@@ -1,8 +1,9 @@
-"use client";
+'use client';
+
 import { useTheme } from '../../../contexts/ThemeContext';
-import { Download, FileText, FileSpreadsheet, Camera, ChevronDown } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Camera, ChevronDown, Download, FileSpreadsheet, FileText } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface ExportButtonProps {
   className?: string;
@@ -13,7 +14,7 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
-  
+
   const isDark = theme === 'dark';
 
   const exportOptions = [
@@ -22,27 +23,27 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
       label: 'Export naar CSV',
       description: 'Download data als spreadsheet',
       icon: <FileSpreadsheet className="w-4 h-4" />,
-      action: () => exportToCSV()
+      action: () => exportToCSV(),
     },
     {
       id: 'pdf',
       label: 'Export naar PDF',
       description: 'Download rapport als PDF',
       icon: <FileText className="w-4 h-4" />,
-      action: () => exportToPDF()
+      action: () => exportToPDF(),
     },
     {
       id: 'screenshot',
       label: 'Screenshot',
       description: 'Maak screenshot van dashboard',
       icon: <Camera className="w-4 h-4" />,
-      action: () => takeScreenshot()
-    }
+      action: () => takeScreenshot(),
+    },
   ];
 
-  const exportToCSV = async () => {
+  const exportToCSV = async() => {
     setIsExporting(true);
-    
+
     // Simulate CSV export
     const csvData = [
       ['Metric', 'Value', 'Growth', 'Progress'],
@@ -58,31 +59,31 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
       ['Acceptance Rate', '67%', '8%', '67%'],
       ['Open Offers', '23', '-3%', '45%'],
       ['Active Customers', '89', '15%', '89%'],
-      ['AI Generations', '45', '42%', '78%']
+      ['AI Generations', '45', '42%', '78%'],
     ];
 
     const csvContent = csvData.map(row => row.join(',')).join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
-    
+
     link.setAttribute('href', url);
     link.setAttribute('download', `quotefast-dashboard-${new Date().toISOString().split('T')[0]}.csv`);
     link.style.visibility = 'hidden';
-    
+
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
+
     setTimeout(() => {
       setIsExporting(false);
       setIsOpen(false);
     }, 1000);
   };
 
-  const exportToPDF = async () => {
+  const exportToPDF = async() => {
     setIsExporting(true);
-    
+
     // Simulate PDF export
     setTimeout(() => {
       alert('PDF export functionaliteit zou hier geïmplementeerd worden met een library zoals jsPDF of Puppeteer');
@@ -91,14 +92,14 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
     }, 1500);
   };
 
-  const takeScreenshot = async () => {
+  const takeScreenshot = async() => {
     setIsExporting(true);
-    
+
     try {
       // Use html2canvas or similar library for screenshot
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      
+
       // For demo purposes, we'll simulate the screenshot
       setTimeout(() => {
         alert('Screenshot functionaliteit zou hier geïmplementeerd worden met html2canvas');
@@ -133,16 +134,16 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
         onClick={() => setIsOpen(!isOpen)}
         disabled={isExporting}
         className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-300 backdrop-blur-xl ${
-          isDark
-            ? 'bg-white/10 border-white/20 text-foreground hover:bg-white/15 hover:border-primary/50'
-            : 'bg-card/90 border-border/60 text-muted-foreground hover:bg-white hover:border-primary/50 shadow-sm'
+          isDark ?
+            'bg-white/10 border-white/20 text-foreground hover:bg-white/15 hover:border-primary/50' :
+            'bg-card/90 border-border/60 text-muted-foreground hover:bg-white hover:border-primary/50 shadow-sm'
         } ${isExporting ? 'opacity-50 cursor-not-allowed' : ''}`}
         whileHover={{ scale: isExporting ? 1 : 1.05 }}
         whileTap={{ scale: isExporting ? 1 : 0.95 }}
       >
         <motion.div
           animate={{ rotate: isExporting ? 360 : 0 }}
-          transition={{ duration: 1, repeat: isExporting ? Infinity : 0, ease: "linear" }}
+          transition={{ duration: 1, repeat: isExporting ? Infinity : 0, ease: 'linear' }}
         >
           <Download className="w-4 h-4" />
         </motion.div>
@@ -160,19 +161,19 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
       {/* Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             className={`absolute top-full right-0 mt-2 w-64 rounded-xl border shadow-xl z-50 backdrop-blur-xl ${
-              isDark
-                ? 'bg-white/10 border-white/20'
-                : 'bg-card/90 border-border/60'
+              isDark ?
+                'bg-white/10 border-white/20' :
+                'bg-card/90 border-border/60'
             }`}
           >
             <div className="p-3">
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
@@ -191,14 +192,14 @@ export default function ExportButton({ className = '' }: ExportButtonProps) {
                   onClick={option.action}
                   disabled={isExporting}
                   className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg text-left transition-all duration-300 ${
-                    isDark
-                      ? 'text-muted-foreground hover:bg-white/10 hover:text-foreground'
-                      : 'text-muted-foreground hover:bg-card/50 hover:text-muted-foreground'
+                    isDark ?
+                      'text-muted-foreground hover:bg-white/10 hover:text-foreground' :
+                      'text-muted-foreground hover:bg-card/50 hover:text-muted-foreground'
                   } ${isExporting ? 'opacity-50 cursor-not-allowed' : ''}`}
                   whileHover={{ scale: isExporting ? 1 : 1.02, x: 4 }}
                   whileTap={{ scale: isExporting ? 1 : 0.98 }}
                 >
-                  <motion.div 
+                  <motion.div
                     className={`p-1.5 rounded-lg ${
                       isDark ? 'text-muted-foreground' : 'text-muted-foreground'
                     }`}

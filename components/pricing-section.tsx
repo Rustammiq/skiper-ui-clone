@@ -1,75 +1,88 @@
-"use client"
+'use client';
 
-import { motion } from "framer-motion"
-import { Check, Sparkles } from "lucide-react"
-import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { motion } from 'framer-motion';
+import { Check, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 const pricingPlans = [
   {
-    name: "Starter",
-    price: "Free",
-    description: "Perfect voor kleine bedrijven die willen starten",
-    features: ["Tot 100 contacten", "Basis CRM functies", "Email integratie", "Mobiele app", "Community support"],
+    name: 'Starter',
+    price: 'Gratis',
+    description: 'Perfect voor kleine bedrijven die willen starten met CRM',
+    features: [
+      'Tot 100 contacten',
+      'Basis CRM functies',
+      'Email integratie',
+      'Mobiele app',
+      'Community support',
+      'Basis rapportages',
+    ],
     popular: false,
-    cta: "Start Gratis",
+    cta: 'Start Gratis Trial',
+    trialInfo: 'Geen creditcard vereist',
   },
   {
-    name: "Professional",
-    monthlyPrice: 49,
-    annualPrice: 39,
-    description: "Voor groeiende bedrijven met geautomatiseerde verkoop",
+    name: 'Professional',
+    monthlyPrice: 39,
+    annualPrice: 29,
+    description: 'Voor groeiende bedrijven met AI-gedreven verkoop automatisering',
     features: [
-      "Tot 1000 contacten",
-      "AI-sales agents",
-      "Geautomatiseerde workflows",
-      "Customer intelligence",
-      "Alle integraties",
-      "24/7 support",
+      'Tot 1000 contacten',
+      'AI-sales agents (24/7)',
+      'Geautomatiseerde workflows',
+      'Customer intelligence',
+      'Alle integraties (200+ tools)',
+      '24/7 Nederlandse support',
+      'Geavanceerde rapportages',
+      'WhatsApp & LinkedIn automatisering',
     ],
     popular: true,
-    cta: "Start Gratis Trial",
+    cta: 'Start Gratis Trial',
+    trialInfo: 'Geen creditcard vereist',
+    savings: 'Bespaar €120/jaar',
   },
   {
-    name: "Enterprise",
-    monthlyPrice: 149,
-    annualPrice: 119,
-    description: "Voor grote organisaties met volledige automatisering",
+    name: 'Enterprise',
+    monthlyPrice: 99,
+    annualPrice: 79,
+    description: 'Voor grote organisaties met volledige AI-automatisering en custom oplossingen',
     features: [
-      "Onbeperkte contacten",
-      "Alle Professional features",
-      "Custom AI modellen",
-      "White-label oplossing",
-      "Dedicated account manager",
-      "API toegang",
+      'Onbeperkte contacten',
+      'Alle Professional features',
+      'Custom AI modellen',
+      'White-label oplossing',
+      'Dedicated account manager',
+      'API toegang',
     ],
     popular: false,
-    cta: "Contact Sales",
+    cta: 'Plan Gratis Consult',
+    trialInfo: 'Gratis setup (normaal €500)',
   },
-]
+];
 
 export function PricingSection() {
-  const [isAnnual, setIsAnnual] = useState(false)
-  const router = useRouter()
+  const [isAnnual, setIsAnnual] = useState(false);
+  const router = useRouter();
 
   const handlePlanClick = (planName: string, cta: string) => {
     switch (planName) {
-      case "Starter":
+      case 'Starter':
         // Redirect to signup page for free plan
-        router.push("/signup?plan=starter")
-        break
-      case "Professional":
+        router.push('/signup?plan=starter');
+        break;
+      case 'Professional':
         // Redirect to signup page for professional plan with trial
-        router.push("/signup?plan=professional&trial=true")
-        break
-      case "Enterprise":
+        router.push('/signup?plan=professional&trial=true');
+        break;
+      case 'Enterprise':
         // Redirect to contact/sales page
-        router.push("/contact?plan=enterprise")
-        break
+        router.push('/contact?plan=enterprise');
+        break;
       default:
-        console.log(`Clicked on ${planName}: ${cta}`)
+        console.log(`Clicked on ${planName}: ${cta}`);
     }
-  }
+  };
 
   return (
     <section className="relative py-24 px-4">
@@ -99,6 +112,8 @@ export function PricingSection() {
 
           <p className="text-lg text-white/60 max-w-2xl mx-auto mb-8">
             Start vandaag nog met geautomatiseerde CRM. Upgrade wanneer je bedrijf groeit.
+            <br />
+            <span className="text-[#e78a53] font-medium">✓ 14 dagen gratis • ✓ Geen creditcard • ✓ Nederlandse support</span>
           </p>
 
           {/* Monthly/Annual Toggle */}
@@ -112,20 +127,20 @@ export function PricingSection() {
             <button
               onClick={() => setIsAnnual(false)}
               className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                !isAnnual ? "bg-[#e78a53] text-white shadow-lg" : "text-white/60 hover:text-white/80"
+                !isAnnual ? 'bg-[#e78a53] text-white shadow-lg' : 'text-white/60 hover:text-white/80'
               }`}
             >
-              Monthly
+              Maandelijks
             </button>
             <button
               onClick={() => setIsAnnual(true)}
               className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
-                isAnnual ? "bg-[#e78a53] text-white shadow-lg" : "text-white/60 hover:text-white/80"
+                isAnnual ? 'bg-[#e78a53] text-white shadow-lg' : 'text-white/60 hover:text-white/80'
               }`}
             >
-              Annual
+              Jaarlijks
               <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2 py-0.5 rounded-full">
-                Save 20%
+                Bespaar 25%
               </span>
             </button>
           </motion.div>
@@ -142,9 +157,9 @@ export function PricingSection() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               whileHover={{ y: -5 }}
               className={`relative rounded-2xl p-8 backdrop-blur-sm border transition-all duration-300 ${
-                plan.popular
-                  ? "bg-gradient-to-b from-[#e78a53]/10 to-transparent border-[#e78a53]/30 shadow-lg shadow-[#e78a53]/10"
-                  : "bg-white/5 border-white/10 hover:border-white/20"
+                plan.popular ?
+                  'bg-gradient-to-b from-[#e78a53]/10 to-transparent border-[#e78a53]/30 shadow-lg shadow-[#e78a53]/10' :
+                  'bg-white/5 border-white/10 hover:border-white/20'
               }`}
             >
               {plan.popular && (
@@ -163,13 +178,19 @@ export function PricingSection() {
                   ) : (
                     <>
                       <span className="text-4xl font-bold text-white">
-                        ${isAnnual ? plan.annualPrice : plan.monthlyPrice}
+                        €{isAnnual ? plan.annualPrice : plan.monthlyPrice}
                       </span>
-                      <span className="text-white/60 text-lg">{isAnnual ? "/year" : "/month"}</span>
+                      <span className="text-white/60 text-lg">{isAnnual ? '/jaar' : '/maand'}</span>
                     </>
                   )}
                 </div>
                 <p className="text-white/60 text-sm">{plan.description}</p>
+                {plan.trialInfo && (
+                  <p className="text-[#e78a53] text-xs font-medium mt-2">{plan.trialInfo}</p>
+                )}
+                {plan.savings && (
+                  <p className="text-green-400 text-xs font-medium mt-1">{plan.savings}</p>
+                )}
               </div>
 
               <ul className="space-y-4 mb-8">
@@ -186,9 +207,9 @@ export function PricingSection() {
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handlePlanClick(plan.name, plan.cta)}
                 className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 ${
-                  plan.popular
-                    ? "bg-gradient-to-r from-[#e78a53] to-[#e78a53]/80 text-white shadow-lg shadow-[#e78a53]/25 hover:shadow-[#e78a53]/40"
-                    : "bg-white/10 text-white border border-white/20 hover:bg-white/20"
+                  plan.popular ?
+                    'bg-gradient-to-r from-[#e78a53] to-[#e78a53]/80 text-white shadow-lg shadow-[#e78a53]/25 hover:shadow-[#e78a53]/40' :
+                    'bg-white/10 text-white border border-white/20 hover:bg-white/20'
                 }`}
               >
                 {plan.cta}
@@ -209,13 +230,13 @@ export function PricingSection() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => router.push("/contact")}
+            onClick={() => router.push('/contact')}
             className="text-[#e78a53] hover:text-[#e78a53]/80 font-medium transition-colors"
           >
-            Contact our sales team →
+            Contact onze sales team →
           </motion.button>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

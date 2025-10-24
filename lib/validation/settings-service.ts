@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/client';
-import { NotificationSettings, AppearanceSettings, AIPersonalizationSettings } from '../../types/settings';
+import { AIPersonalizationSettings, AppearanceSettings, NotificationSettings } from '../../types/settings';
 import { logger } from '@/lib/logger';
 
 const supabase = createClient();
@@ -12,7 +12,7 @@ export interface SettingsResponse<T> {
 // Settings service voor CRUD operaties
 export const settingsService = {
   // Haal notification settings op
-  getNotificationSettings: async (userId: string): Promise<SettingsResponse<NotificationSettings>> => {
+  getNotificationSettings: async(userId: string): Promise<SettingsResponse<NotificationSettings>> => {
     try {
       const { data, error } = await supabase
         .from('user_settings')
@@ -43,9 +43,9 @@ export const settingsService = {
   },
 
   // Update notification settings
-  updateNotificationSettings: async (
+  updateNotificationSettings: async(
     userId: string,
-    settings: NotificationSettings
+    settings: NotificationSettings,
   ): Promise<SettingsResponse<boolean>> => {
     try {
       const { error } = await supabase
@@ -55,7 +55,7 @@ export const settingsService = {
           notification_settings: settings,
           updated_at: new Date().toISOString(),
         }, {
-          onConflict: 'user_id'
+          onConflict: 'user_id',
         });
 
       if (error) {
@@ -71,7 +71,7 @@ export const settingsService = {
   },
 
   // Haal appearance settings op
-  getAppearanceSettings: async (userId: string): Promise<SettingsResponse<AppearanceSettings>> => {
+  getAppearanceSettings: async(userId: string): Promise<SettingsResponse<AppearanceSettings>> => {
     try {
       const { data, error } = await supabase
         .from('user_settings')
@@ -99,9 +99,9 @@ export const settingsService = {
   },
 
   // Update appearance settings
-  updateAppearanceSettings: async (
+  updateAppearanceSettings: async(
     userId: string,
-    settings: AppearanceSettings
+    settings: AppearanceSettings,
   ): Promise<SettingsResponse<boolean>> => {
     try {
       const { error } = await supabase
@@ -111,7 +111,7 @@ export const settingsService = {
           appearance_settings: settings,
           updated_at: new Date().toISOString(),
         }, {
-          onConflict: 'user_id'
+          onConflict: 'user_id',
         });
 
       if (error) {
@@ -127,7 +127,7 @@ export const settingsService = {
   },
 
   // Haal AI personalization settings op
-  getAIPersonalizationSettings: async (userId: string): Promise<SettingsResponse<AIPersonalizationSettings>> => {
+  getAIPersonalizationSettings: async(userId: string): Promise<SettingsResponse<AIPersonalizationSettings>> => {
     try {
       const { data, error } = await supabase
         .from('user_settings')
@@ -155,9 +155,9 @@ export const settingsService = {
   },
 
   // Update AI personalization settings
-  updateAIPersonalizationSettings: async (
+  updateAIPersonalizationSettings: async(
     userId: string,
-    settings: AIPersonalizationSettings
+    settings: AIPersonalizationSettings,
   ): Promise<SettingsResponse<boolean>> => {
     try {
       const { error } = await supabase
@@ -167,7 +167,7 @@ export const settingsService = {
           ai_personalization_settings: settings,
           updated_at: new Date().toISOString(),
         }, {
-          onConflict: 'user_id'
+          onConflict: 'user_id',
         });
 
       if (error) {
@@ -184,7 +184,7 @@ export const settingsService = {
 
   // Generate API key (mock implementation)
   generateAPIKey: (): string => {
-    const prefix = 'sk-' + (Math.random() > 0.5 ? 'prod' : 'dev');
+    const prefix = `sk-${Math.random() > 0.5 ? 'prod' : 'dev'}`;
     const random = Math.random().toString(36).substring(2, 15);
     return `${prefix}-...${random.substring(0, 6)}`;
   },

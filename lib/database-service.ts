@@ -71,8 +71,8 @@ export class DatabaseService {
    */
   private isCacheValid(key: string): boolean {
     const entry = this.cache.get(key);
-    if (!entry) return false;
-    
+    if (!entry) {return false;}
+
     return Date.now() < entry.expiresAt;
   }
 
@@ -80,7 +80,7 @@ export class DatabaseService {
    * Get data from cache
    */
   private getFromCache<T>(key: string): QueryResult<T> | null {
-    if (!this.isCacheEnabled) return null;
+    if (!this.isCacheEnabled) {return null;}
 
     const entry = this.cache.get(key);
     if (!entry || !this.isCacheValid(key)) {
@@ -101,7 +101,7 @@ export class DatabaseService {
    * Store data in cache
    */
   private setCache<T>(key: string, data: T, ttl: number = this.defaultTTL, tags: string[] = []): void {
-    if (!this.isCacheEnabled) return;
+    if (!this.isCacheEnabled) {return;}
 
     const expiresAt = Date.now() + (ttl * 1000);
     this.cache.set(key, {
@@ -117,7 +117,7 @@ export class DatabaseService {
    * Invalidate cache by tags
    */
   public invalidateCacheByTags(tags: string[]): void {
-    if (!this.isCacheEnabled) return;
+    if (!this.isCacheEnabled) {return;}
 
     let invalidatedCount = 0;
     for (const [key, entry] of this.cache.entries()) {
@@ -172,10 +172,10 @@ export class DatabaseService {
       limit?: number;
       offset?: number;
       cache?: CacheConfig;
-    } = {}
+    } = {},
   ): Promise<QueryResult<T[]>> {
     const cacheKey = this.generateCacheKey(table, 'select', options);
-    
+
     // Check cache first
     const cachedResult = this.getFromCache<T[]>(cacheKey);
     if (cachedResult) {
@@ -192,12 +192,12 @@ export class DatabaseService {
             query = query.in(key, value);
           } else if (typeof value === 'object' && value !== null) {
             // Handle range queries
-            if (value.gte !== undefined) query = query.gte(key, value.gte);
-            if (value.lte !== undefined) query = query.lte(key, value.lte);
-            if (value.gt !== undefined) query = query.gt(key, value.gt);
-            if (value.lt !== undefined) query = query.lt(key, value.lt);
-            if (value.like !== undefined) query = query.like(key, value.like);
-            if (value.ilike !== undefined) query = query.ilike(key, value.ilike);
+            if (value.gte !== undefined) {query = query.gte(key, value.gte);}
+            if (value.lte !== undefined) {query = query.lte(key, value.lte);}
+            if (value.gt !== undefined) {query = query.gt(key, value.gt);}
+            if (value.lt !== undefined) {query = query.lt(key, value.lt);}
+            if (value.like !== undefined) {query = query.like(key, value.like);}
+            if (value.ilike !== undefined) {query = query.ilike(key, value.ilike);}
           } else {
             query = query.eq(key, value);
           }
@@ -206,8 +206,8 @@ export class DatabaseService {
 
       // Apply ordering
       if (options.orderBy) {
-        query = query.order(options.orderBy.column, { 
-          ascending: options.orderBy.ascending !== false 
+        query = query.order(options.orderBy.column, {
+          ascending: options.orderBy.ascending !== false,
         });
       }
 
@@ -242,13 +242,13 @@ export class DatabaseService {
           cacheKey,
           data,
           options.cache.ttl,
-          options.cache.tags || []
+          options.cache.tags || [],
         );
       }
 
       logger.debug(`Database select completed for table ${table}`, 'database', {
         rowCount: data?.length || 0,
-        cached: !!options.cache,
+        cached: Boolean(options.cache),
       });
 
       return result;
@@ -271,7 +271,7 @@ export class DatabaseService {
     options: {
       cache?: CacheConfig;
       invalidateTags?: string[];
-    } = {}
+    } = {},
   ): Promise<QueryResult<T[]>> {
     try {
       const { data: result, error } = await supabase
@@ -322,7 +322,7 @@ export class DatabaseService {
     options: {
       cache?: CacheConfig;
       invalidateTags?: string[];
-    } = {}
+    } = {},
   ): Promise<QueryResult<T[]>> {
     try {
       let query = supabase.from(table).update(data);
@@ -375,7 +375,7 @@ export class DatabaseService {
     filters: Record<string, any>,
     options: {
       invalidateTags?: string[];
-    } = {}
+    } = {},
   ): Promise<QueryResult<null>> {
     try {
       let query = supabase.from(table).delete();
@@ -428,7 +428,7 @@ export class DatabaseService {
       onConflict?: string;
       cache?: CacheConfig;
       invalidateTags?: string[];
-    } = {}
+    } = {},
   ): Promise<QueryResult<T[]>> {
     try {
       let query = supabase.from(table).upsert(data);
@@ -480,10 +480,10 @@ export class DatabaseService {
     params: any[] = [],
     options: {
       cache?: CacheConfig;
-    } = {}
+    } = {},
   ): Promise<QueryResult<T[]>> {
     const cacheKey = this.generateCacheKey('raw', 'select', { query, params });
-    
+
     // Check cache first
     const cachedResult = this.getFromCache<T[]>(cacheKey);
     if (cachedResult) {
@@ -517,13 +517,13 @@ export class DatabaseService {
           cacheKey,
           data,
           options.cache.ttl,
-          options.cache.tags || []
+          options.cache.tags || [],
         );
       }
 
       logger.debug('Database raw query completed', 'database', {
         rowCount: data?.length || 0,
-        cached: !!options.cache,
+        cached: Boolean(options.cache),
       });
 
       return result;
@@ -544,10 +544,10 @@ export class DatabaseService {
     totalEntries: number;
     memoryUsage: number;
     hitRate: number;
-  } {
+    } {
     const totalEntries = this.cache.size;
     const memoryUsage = JSON.stringify(Array.from(this.cache.values())).length;
-    
+
     return {
       totalEntries,
       memoryUsage,
@@ -565,14 +565,14 @@ export class DatabaseService {
       data?: any;
       filters?: Record<string, any>;
       options?: any;
-    }>
+    }>,
   ): Promise<QueryResult<T[]>> {
     try {
       const results: any[] = [];
-      
+
       for (const op of operations) {
         let result: QueryResult<any>;
-        
+
         switch (op.operation) {
           case 'select':
             result = await this.select(op.table, op.options);
@@ -592,7 +592,7 @@ export class DatabaseService {
           default:
             throw new Error(`Unsupported operation: ${op.operation}`);
         }
-        
+
         if (result.error) {
           return {
             data: null,
@@ -600,11 +600,11 @@ export class DatabaseService {
             fromCache: false,
           };
         }
-        
+
         results.push(result.data);
       }
 
-      logger.info(`Batch operation completed`, 'database', {
+      logger.info('Batch operation completed', 'database', {
         operationCount: operations.length,
       });
 
@@ -631,13 +631,10 @@ export const databaseService = DatabaseService.getInstance();
 export const db = {
   select: <T>(table: string, options?: any) => databaseService.select<T>(table, options),
   insert: <T>(table: string, data: T | T[], options?: any) => databaseService.insert<T>(table, data, options),
-  update: <T>(table: string, data: Partial<T>, filters: Record<string, any>, options?: any) => 
-    databaseService.update<T>(table, data, filters, options),
-  delete: (table: string, filters: Record<string, any>, options?: any) => 
-    databaseService.delete(table, filters, options),
+  update: <T>(table: string, data: Partial<T>, filters: Record<string, any>, options?: any) => databaseService.update<T>(table, data, filters, options),
+  delete: (table: string, filters: Record<string, any>, options?: any) => databaseService.delete(table, filters, options),
   upsert: <T>(table: string, data: T | T[], options?: any) => databaseService.upsert<T>(table, data, options),
-  rawQuery: <T>(query: string, params?: any[], options?: any) => 
-    databaseService.rawQuery<T>(query, params, options),
+  rawQuery: <T>(query: string, params?: any[], options?: any) => databaseService.rawQuery<T>(query, params, options),
   batch: <T>(operations: any[]) => databaseService.batch<T>(operations),
   clearCache: () => databaseService.clearCache(),
   invalidateCacheByTags: (tags: string[]) => databaseService.invalidateCacheByTags(tags),

@@ -18,14 +18,14 @@ class AuthService {
 
   // Get all users from localStorage
   private getUsers(): User[] {
-    if (typeof window === 'undefined') return [];
+    if (typeof window === 'undefined') {return [];}
     const users = localStorage.getItem(this.STORAGE_KEY);
     return users ? JSON.parse(users) : [];
   }
 
   // Save users to localStorage
   private saveUsers(users: User[]): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(users));
   }
 
@@ -38,7 +38,7 @@ class AuthService {
   async register(name: string, email: string, password: string): Promise<{ success: boolean; message: string; user?: User }> {
     try {
       const users = this.getUsers();
-      
+
       // Check if user already exists
       const existingUser = users.find(user => user.email === email);
       if (existingUser) {
@@ -61,10 +61,10 @@ class AuthService {
       // Auto-login after registration
       this.setCurrentUser(newUser);
 
-      return { 
-        success: true, 
+      return {
+        success: true,
         message: 'Account succesvol aangemaakt! Je bent nu ingelogd.',
-        user: newUser 
+        user: newUser,
       };
     } catch (error) {
       return { success: false, message: 'Er is een fout opgetreden bij het aanmaken van je account.' };
@@ -82,10 +82,10 @@ class AuthService {
       }
 
       this.setCurrentUser(user);
-      return { 
-        success: true, 
+      return {
+        success: true,
         message: 'Succesvol ingelogd!',
-        user 
+        user,
       };
     } catch (error) {
       return { success: false, message: 'Er is een fout opgetreden bij het inloggen.' };
@@ -94,20 +94,20 @@ class AuthService {
 
   // Logout user
   logout(): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
     localStorage.removeItem(this.CURRENT_USER_KEY);
   }
 
   // Get current user
   getCurrentUser(): User | null {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined') {return null;}
     const user = localStorage.getItem(this.CURRENT_USER_KEY);
     return user ? JSON.parse(user) : null;
   }
 
   // Set current user
   private setCurrentUser(user: User): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') {return;}
     localStorage.setItem(this.CURRENT_USER_KEY, JSON.stringify(user));
   }
 

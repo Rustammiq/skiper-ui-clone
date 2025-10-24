@@ -11,7 +11,7 @@ export const emailTemplates = {
         <p>Het QuoteFast team</p>
       </div>
     `,
-    text: (name: string) => `Welkom bij QuoteFast, ${name}!\n\nBedankt voor je registratie. Je kunt nu beginnen met het maken van professionele offertes en facturen.\n\nVeel succes met je bedrijf!\n\nHet QuoteFast team`
+    text: (name: string) => `Welkom bij QuoteFast, ${name}!\n\nBedankt voor je registratie. Je kunt nu beginnen met het maken van professionele offertes en facturen.\n\nVeel succes met je bedrijf!\n\nHet QuoteFast team`,
   },
 
   invoice: {
@@ -24,7 +24,7 @@ export const emailTemplates = {
         <p>Het QuoteFast team</p>
       </div>
     `,
-    text: (invoiceNumber: string, amount: number) => `Nieuwe factuur: ${invoiceNumber}\n\nBedrag: €${amount.toFixed(2)}\n\nLog in op je dashboard om de factuur te bekijken en te betalen.\n\nHet QuoteFast team`
+    text: (invoiceNumber: string, amount: number) => `Nieuwe factuur: ${invoiceNumber}\n\nBedrag: €${amount.toFixed(2)}\n\nLog in op je dashboard om de factuur te bekijken en te betalen.\n\nHet QuoteFast team`,
   },
 
   offer: {
@@ -37,6 +37,6 @@ export const emailTemplates = {
         <p>Het QuoteFast team</p>
       </div>
     `,
-    text: (offerNumber: string, amount: number) => `Nieuwe offerte: ${offerNumber}\n\nBedrag: €${amount.toFixed(2)}\n\nLog in op je dashboard om de offerte te bekijken.\n\nHet QuoteFast team`
-  }
+    text: (offerNumber: string, amount: number) => `Nieuwe offerte: ${offerNumber}\n\nBedrag: €${amount.toFixed(2)}\n\nLog in op je dashboard om de offerte te bekijken.\n\nHet QuoteFast team`,
+  },
 };

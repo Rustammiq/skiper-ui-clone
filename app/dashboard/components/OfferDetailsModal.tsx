@@ -1,6 +1,7 @@
-"use client";
+'use client';
+
 import { useTheme } from '../../../contexts/ThemeContext';
-import { X, Download, Send, Edit, Eye, FileText, User, Calendar, Euro, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { Calendar, CheckCircle, Clock, Download, Edit, Euro, Eye, FileText, Send, User, X, XCircle } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 
 interface OfferDetailsModalProps {
@@ -18,17 +19,17 @@ export default function OfferDetailsModal({
   onClose,
   onEdit,
   onSend,
-  onDownload
+  onDownload,
 }: OfferDetailsModalProps) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  if (!isOpen || !offer) return null;
+  if (!isOpen || !offer) {return null;}
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('nl-NL', {
       style: 'currency',
-      currency: 'EUR'
+      currency: 'EUR',
     }).format(amount);
   };
 
@@ -36,7 +37,7 @@ export default function OfferDetailsModal({
     return new Date(dateString).toLocaleDateString('nl-NL', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
     });
   };
 
@@ -60,16 +61,16 @@ export default function OfferDetailsModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
-      <div 
+      <div
         className="absolute inset-0 bg-background/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      
+
       {/* Modal */}
       <div className={`relative w-full max-w-4xl max-h-[90vh] overflow-hidden rounded-2xl border shadow-2xl ${
-        isDark 
-          ? 'bg-card border-border' 
-          : 'bg-white border-border'
+        isDark ?
+          'bg-card border-border' :
+          'bg-white border-border'
       }`}>
         {/* Header */}
         <div className={`flex items-center justify-between p-6 border-b ${
@@ -91,9 +92,9 @@ export default function OfferDetailsModal({
             <button
               onClick={onClose}
               className={`p-2 rounded-lg transition-colors ${
-                isDark 
-                  ? 'hover:bg-card text-muted-foreground hover:text-foreground' 
-                  : 'hover:bg-card text-muted-foreground hover:text-muted-foreground'
+                isDark ?
+                  'hover:bg-card text-muted-foreground hover:text-foreground' :
+                  'hover:bg-card text-muted-foreground hover:text-muted-foreground'
               }`}
               aria-label="Sluiten"
               title="Sluiten"
@@ -273,9 +274,9 @@ export default function OfferDetailsModal({
                   <button
                     onClick={() => onDownload?.(offer)}
                     className={`w-full flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                      isDark 
-                        ? 'bg-card hover:bg-card text-muted-foreground' 
-                        : 'bg-card hover:bg-card text-muted-foreground'
+                      isDark ?
+                        'bg-card hover:bg-card text-muted-foreground' :
+                        'bg-card hover:bg-card text-muted-foreground'
                     }`}
                   >
                     <Download className="w-4 h-4" />
@@ -293,9 +294,9 @@ export default function OfferDetailsModal({
                   <button
                     onClick={() => onEdit?.(offer)}
                     className={`w-full flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                      isDark 
-                        ? 'bg-card hover:bg-card text-muted-foreground' 
-                        : 'bg-card hover:bg-card text-muted-foreground'
+                      isDark ?
+                        'bg-card hover:bg-card text-muted-foreground' :
+                        'bg-card hover:bg-card text-muted-foreground'
                     }`}
                   >
                     <Edit className="w-4 h-4" />
@@ -303,9 +304,9 @@ export default function OfferDetailsModal({
                   </button>
                   <button
                     className={`w-full flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                      isDark 
-                        ? 'bg-card hover:bg-card text-muted-foreground' 
-                        : 'bg-card hover:bg-card text-muted-foreground'
+                      isDark ?
+                        'bg-card hover:bg-card text-muted-foreground' :
+                        'bg-card hover:bg-card text-muted-foreground'
                     }`}
                   >
                     <Eye className="w-4 h-4" />

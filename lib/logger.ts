@@ -28,12 +28,12 @@ class Logger {
 
   private log(level: LogLevel, message: string, context?: string, data?: any): void {
     const logEntry = this.formatMessage(level, message, context, data);
-    
+
     // In development, use console for immediate feedback
     if (this.isDevelopment) {
       const prefix = `[${logEntry.timestamp}] ${level.toUpperCase()}`;
       const contextStr = context ? ` [${context}]` : '';
-      
+
       switch (level) {
         case 'error':
           console.error(`${prefix}${contextStr}: ${message}`, data || '');
@@ -54,7 +54,7 @@ class Logger {
           }
       }
     }
-    
+
     // In production, you could send logs to a service like Sentry, LogRocket, etc.
     // For now, we'll just store them in memory or send to an API
     this.sendToLogService(logEntry);

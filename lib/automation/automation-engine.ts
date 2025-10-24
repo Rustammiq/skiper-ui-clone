@@ -74,7 +74,7 @@ class AutomationEngine {
         name: 'Nieuwe Lead',
         type: 'lead_created',
         conditions: [],
-        enabled: true
+        enabled: true,
       },
       actions: [
         {
@@ -83,18 +83,18 @@ class AutomationEngine {
           config: {
             template: 'welcome-lead',
             subject: 'Welkom bij Skiper!',
-            delay: 5 // 5 minuten na lead creatie
+            delay: 5, // 5 minuten na lead creatie
           },
-          delay: 5
+          delay: 5,
         },
         {
           id: 'whatsapp-intro',
           type: 'send_whatsapp',
           config: {
             template: 'lead-intro',
-            message: 'Hallo! Welkom bij Skiper. We nemen binnen 24 uur contact met je op.'
+            message: 'Hallo! Welkom bij Skiper. We nemen binnen 24 uur contact met je op.',
           },
-          delay: 30
+          delay: 30,
         },
         {
           id: 'create-followup-task',
@@ -103,14 +103,14 @@ class AutomationEngine {
             title: 'Follow-up nieuwe lead',
             description: 'Contact opnemen met nieuwe lead',
             priority: 'medium',
-            dueDate: '+1 day'
+            dueDate: '+1 day',
           },
-          delay: 1440 // 24 uur
-        }
+          delay: 1440, // 24 uur
+        },
       ],
       enabled: true,
       createdAt: new Date().toISOString(),
-      executionCount: 0
+      executionCount: 0,
     });
 
     // Invoice automatisering
@@ -123,7 +123,7 @@ class AutomationEngine {
         name: 'Betaling Ontvangen',
         type: 'payment_received',
         conditions: [],
-        enabled: true
+        enabled: true,
       },
       actions: [
         {
@@ -131,21 +131,21 @@ class AutomationEngine {
           type: 'create_invoice',
           config: {
             template: 'standard-invoice',
-            autoSend: true
-          }
+            autoSend: true,
+          },
         },
         {
           id: 'payment-confirmation',
           type: 'send_email',
           config: {
             template: 'payment-confirmation',
-            subject: 'Betaling ontvangen - Bedankt!'
-          }
-        }
+            subject: 'Betaling ontvangen - Bedankt!',
+          },
+        },
       ],
       enabled: true,
       createdAt: new Date().toISOString(),
-      executionCount: 0
+      executionCount: 0,
     });
 
     // Email response automatisering
@@ -161,10 +161,10 @@ class AutomationEngine {
           {
             field: 'sender_domain',
             operator: 'is_not_empty',
-            value: ''
-          }
+            value: '',
+          },
         ],
-        enabled: true
+        enabled: true,
       },
       actions: [
         {
@@ -173,14 +173,14 @@ class AutomationEngine {
           config: {
             useAI: true,
             template: 'ai-response',
-            maxDelay: 60 // Max 1 uur wachttijd
+            maxDelay: 60, // Max 1 uur wachttijd
           },
-          delay: 15
-        }
+          delay: 15,
+        },
       ],
       enabled: true,
       createdAt: new Date().toISOString(),
-      executionCount: 0
+      executionCount: 0,
     });
 
     // WhatsApp automatisering
@@ -193,7 +193,7 @@ class AutomationEngine {
         name: 'WhatsApp Bericht Ontvangen',
         type: 'webhook',
         conditions: [],
-        enabled: true
+        enabled: true,
       },
       actions: [
         {
@@ -202,14 +202,14 @@ class AutomationEngine {
           config: {
             useAI: true,
             template: 'whatsapp-auto-response',
-            maxDelay: 5
+            maxDelay: 5,
           },
-          delay: 2
-        }
+          delay: 2,
+        },
       ],
       enabled: true,
       createdAt: new Date().toISOString(),
-      executionCount: 0
+      executionCount: 0,
     });
   }
 
@@ -236,7 +236,7 @@ class AutomationEngine {
 
   async executeRule(ruleId: string, triggerData: Record<string, any>): Promise<AutomationExecution> {
     const rule = this.rules.get(ruleId);
-    if (!rule || !rule.enabled) {
+    if (!rule?.enabled) {
       throw new Error(`Rule ${ruleId} not found or disabled`);
     }
 
@@ -246,14 +246,14 @@ class AutomationEngine {
       status: 'pending',
       triggerData,
       startTime: new Date().toISOString(),
-      results: []
+      results: [],
     };
 
     this.executions.set(execution.id, execution);
 
     try {
       execution.status = 'running';
-      
+
       // Check trigger conditions
       if (!this.evaluateConditions(rule.trigger.conditions, triggerData)) {
         execution.status = 'completed';
@@ -269,13 +269,13 @@ class AutomationEngine {
           execution.results.push({
             actionId: action.id,
             status: 'success',
-            result
+            result,
           });
         } catch (error) {
           execution.results.push({
             actionId: action.id,
             status: 'failed',
-            error: error instanceof Error ? error.message : 'Unknown error'
+            error: error instanceof Error ? error.message : 'Unknown error',
           });
           logger.error(`Action ${action.id} failed`, 'automation', error);
         }
@@ -283,16 +283,15 @@ class AutomationEngine {
 
       execution.status = 'completed';
       execution.endTime = new Date().toISOString();
-      
+
       // Update rule execution count
       rule.executionCount++;
       rule.lastExecuted = execution.endTime;
 
-      logger.info(`Rule ${ruleId} executed successfully`, 'automation', { 
+      logger.info(`Rule ${ruleId} executed successfully`, 'automation', {
         executionId: execution.id,
-        actionsExecuted: execution.results.length 
+        actionsExecuted: execution.results.length,
       });
-
     } catch (error) {
       execution.status = 'failed';
       execution.error = error instanceof Error ? error.message : 'Unknown error';
@@ -304,11 +303,11 @@ class AutomationEngine {
   }
 
   private evaluateConditions(conditions: AutomationCondition[], data: Record<string, any>): boolean {
-    if (conditions.length === 0) return true;
+    if (conditions.length === 0) {return true;}
 
     return conditions.every(condition => {
       const fieldValue = this.getFieldValue(data, condition.field);
-      
+
       switch (condition.operator) {
         case 'equals':
           return fieldValue === condition.value;
@@ -360,65 +359,65 @@ class AutomationEngine {
 
   private async sendEmail(config: Record<string, any>, triggerData: Record<string, any>): Promise<any> {
     logger.info('Executing send_email action', 'automation', { config });
-    
+
     // Simulate email sending
     const emailData = {
       to: triggerData.email || triggerData.customer?.email,
       subject: config.subject || 'Automatische Email',
       template: config.template,
       useAI: config.useAI || false,
-      data: triggerData
+      data: triggerData,
     };
 
     // In a real implementation, this would call your email service
     return {
       messageId: `email-${Date.now()}`,
       status: 'sent',
-      ...emailData
+      ...emailData,
     };
   }
 
   private async sendWhatsApp(config: Record<string, any>, triggerData: Record<string, any>): Promise<any> {
     logger.info('Executing send_whatsapp action', 'automation', { config });
-    
+
     const whatsappData = {
       to: triggerData.phone || triggerData.customer?.phone,
       message: config.message || 'Automatisch WhatsApp bericht',
       template: config.template,
       useAI: config.useAI || false,
-      data: triggerData
+      data: triggerData,
     };
 
     // In a real implementation, this would call your WhatsApp service
     return {
       messageId: `whatsapp-${Date.now()}`,
       status: 'sent',
-      ...whatsappData
+      ...whatsappData,
     };
   }
 
   private async createTask(config: Record<string, any>, triggerData: Record<string, any>): Promise<any> {
     logger.info('Executing create_task action', 'automation', { config });
-    
+
     const taskData = {
       title: config.title || 'Automatische Taak',
       description: config.description || '',
       priority: config.priority || 'medium',
       assignee: config.assignee || 'system',
       dueDate: config.dueDate,
-      relatedTo: triggerData.customer?.id || triggerData.leadId
+      relatedTo: triggerData.customer?.id || triggerData.leadId,
     };
 
     return {
       taskId: `task-${Date.now()}`,
       status: 'created',
-      ...taskData
+      ...taskData,
     };
   }
 
   private async updateLeadScore(config: Record<string, any>, triggerData: Record<string, any>): Promise<any> {
     logger.info('Executing update_lead_score action', 'automation', { config });
-    
+
     const scoreChange = config.scoreChange || 0;
     const reason = config.reason || 'Automatische score update';
 
@@ -427,49 +426,49 @@ class AutomationEngine {
       oldScore: triggerData.currentScore || 0,
       newScore: (triggerData.currentScore || 0) + scoreChange,
       reason,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     };
   }
 
   private async createInvoice(config: Record<string, any>, triggerData: Record<string, any>): Promise<any> {
     logger.info('Executing create_invoice action', 'automation', { config });
-    
+
     const invoiceData = {
       customerId: triggerData.customerId || triggerData.customer?.id,
       amount: triggerData.amount || config.amount,
       description: config.description || 'Automatische factuur',
       template: config.template,
-      autoSend: config.autoSend || false
+      autoSend: config.autoSend || false,
     };
 
     return {
       invoiceId: `inv-${Date.now()}`,
       status: 'created',
-      ...invoiceData
+      ...invoiceData,
     };
   }
 
   private async sendNotification(config: Record<string, any>, triggerData: Record<string, any>): Promise<any> {
     logger.info('Executing send_notification action', 'automation', { config });
-    
+
     return {
       notificationId: `notif-${Date.now()}`,
       status: 'sent',
       type: config.type || 'info',
       message: config.message || 'Automatische notificatie',
-      recipients: config.recipients || ['admin']
+      recipients: config.recipients || ['admin'],
     };
   }
 
   private async callWebhook(config: Record<string, any>, triggerData: Record<string, any>): Promise<any> {
     logger.info('Executing webhook_call action', 'automation', { config });
-    
+
     // In a real implementation, this would make an HTTP request
     return {
       webhookId: `webhook-${Date.now()}`,
       status: 'called',
       url: config.url,
-      response: 'OK'
+      response: 'OK',
     };
   }
 
@@ -483,11 +482,11 @@ class AutomationEngine {
 
   // Start the automation engine
   start(): void {
-    if (this.isRunning) return;
-    
+    if (this.isRunning) {return;}
+
     this.isRunning = true;
     logger.info('Automation Engine started', 'automation');
-    
+
     // In a real implementation, this would set up listeners for various triggers
     // For now, we'll simulate periodic checks
     setInterval(() => {
@@ -501,8 +500,7 @@ class AutomationEngine {
   }
 
   private async checkScheduledRules(): Promise<void> {
-    const scheduledRules = this.getRules().filter(rule => 
-      rule.enabled && rule.trigger.type === 'schedule'
+    const scheduledRules = this.getRules().filter(rule => rule.enabled && rule.trigger.type === 'schedule',
     );
 
     for (const rule of scheduledRules) {

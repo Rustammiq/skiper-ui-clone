@@ -18,7 +18,7 @@ const createQueryClient = () => new QueryClient({
       retry: (failureCount, error) => {
         // Don't retry on 4xx errors
         if (error instanceof Error && 'status' in error) {
-          const status = (error as any).status;
+          const { status } = (error as any);
           if (status >= 400 && status < 500) {
             return false;
           }
@@ -54,27 +54,27 @@ export const queryKeys = {
     stats: ['dashboard', 'stats'] as const,
     activity: ['dashboard', 'activity'] as const,
   },
-  
+
   // Invoices
   invoices: {
     all: ['invoices'] as const,
     detail: (id: string) => ['invoices', id] as const,
     byStatus: (status: string) => ['invoices', 'status', status] as const,
   },
-  
+
   // Projects
   projects: {
     all: ['projects'] as const,
     detail: (id: string) => ['projects', id] as const,
     byStatus: (status: string) => ['projects', 'status', status] as const,
   },
-  
+
   // User
   user: {
     profile: ['user', 'profile'] as const,
     preferences: ['user', 'preferences'] as const,
   },
-  
+
   // AI
   ai: {
     chat: (sessionId: string) => ['ai', 'chat', sessionId] as const,

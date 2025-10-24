@@ -1,9 +1,9 @@
-"use client"
+'use client';
 
-import type React from "react"
-import { useEffect, useRef } from "react"
-import createGlobe from "cobe"
-import { cn } from "@/lib/utils"
+import type React from 'react';
+import { useEffect, useRef } from 'react';
+import createGlobe from 'cobe';
+import { cn } from '@/lib/utils';
 
 interface EarthProps {
   className?: string
@@ -29,30 +29,30 @@ const Earth: React.FC<EarthProps> = ({
   markerColor = [1, 0, 0],
   glowColor = [0.2745, 0.5765, 0.898],
 }) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    let width = 0
-    const onResize = () => canvasRef.current && (width = canvasRef.current.offsetWidth)
-    window.addEventListener("resize", onResize)
-    onResize()
-    let phi = 0
+    let width = 0;
+    const onResize = () => canvasRef.current && (width = canvasRef.current.offsetWidth);
+    window.addEventListener('resize', onResize);
+    onResize();
+    let phi = 0;
 
-    onResize()
+    onResize();
     const globe = createGlobe(canvasRef.current!, {
       devicePixelRatio: 2,
       width: width * 2,
       height: width * 2,
       phi: 0,
-      theta: theta,
-      dark: dark,
-      scale: scale,
-      diffuse: diffuse,
-      mapSamples: mapSamples,
-      mapBrightness: mapBrightness,
-      baseColor: baseColor,
-      markerColor: markerColor,
-      glowColor: glowColor,
+      theta,
+      dark,
+      scale,
+      diffuse,
+      mapSamples,
+      mapBrightness,
+      baseColor,
+      markerColor,
+      glowColor,
       opacity: 1,
       offset: [0, 0],
       markers: [
@@ -61,29 +61,29 @@ const Earth: React.FC<EarthProps> = ({
       onRender: (state: Record<string, any>) => {
         // Called on every animation frame.
         // `state` will be an empty object, return updated params.\
-        state.phi = phi
-        phi += 0.003
+        state.phi = phi;
+        phi += 0.003;
       },
-    })
+    });
 
     return () => {
-      globe.destroy()
-    }
-  }, [dark])
+      globe.destroy();
+    };
+  }, [dark]);
 
   return (
-    <div className={cn("z-[10] mx-auto flex w-full max-w-[350px] items-center justify-center", className)}>
+    <div className={cn('z-[10] mx-auto flex w-full max-w-[350px] items-center justify-center', className)}>
       <canvas
         ref={canvasRef}
         style={{
-          width: "100%",
-          height: "100%",
-          maxWidth: "100%",
-          aspectRatio: "1",
+          width: '100%',
+          height: '100%',
+          maxWidth: '100%',
+          aspectRatio: '1',
         }}
       />
     </div>
-  )
-}
+  );
+};
 
-export default Earth
+export default Earth;

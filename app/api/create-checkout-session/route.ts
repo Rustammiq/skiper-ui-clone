@@ -1,16 +1,16 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { stripe } from '@/lib/stripe'
+import { NextRequest, NextResponse } from 'next/server';
+import { stripe } from '@/lib/stripe';
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { invoiceId, amount, customerEmail, invoiceNumber } = body
+    const body = await request.json();
+    const { invoiceId, amount, customerEmail, invoiceNumber } = body;
 
     if (!amount || !customerEmail || !invoiceNumber) {
       return NextResponse.json(
         { error: 'Missing required fields' },
-        { status: 400 }
-      )
+        { status: 400 },
+      );
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -36,14 +36,14 @@ export async function POST(request: NextRequest) {
         invoiceId,
         invoiceNumber,
       },
-    })
+    });
 
-    return NextResponse.json({ sessionId: session.id })
+    return NextResponse.json({ sessionId: session.id });
   } catch (error) {
-    console.error('Stripe checkout error:', error)
+    console.error('Stripe checkout error:', error);
     return NextResponse.json(
       { error: 'Failed to create checkout session' },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }

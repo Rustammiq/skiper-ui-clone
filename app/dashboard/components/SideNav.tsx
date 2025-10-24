@@ -5,9 +5,9 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Home, FileText, Users, Settings, CreditCard, Code, Bot, Zap,
-  Mail, History, Library, Cpu, Briefcase, Search, Globe, Phone,
-  User, Bell, MessageSquare, Brain
+  Bell, Bot, Brain, Briefcase, Code, Cpu, CreditCard, FileText,
+  Globe, History, Home, Library, Mail, MessageSquare, Phone, Search,
+  Settings, User, Users, Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -20,7 +20,7 @@ const navGroups = [
       { title: 'Klanten', href: '/dashboard/contactpersoon', icon: <Users /> },
       { title: 'Facturen', href: '/dashboard/facturatie', icon: <FileText /> },
       { title: 'Projecten', href: '/dashboard/projects', icon: <Briefcase /> },
-    ]
+    ],
   },
   {
     title: 'Communicatie',
@@ -28,7 +28,7 @@ const navGroups = [
       { title: 'Email', href: '/dashboard/email', icon: <Mail /> },
       { title: 'WhatsApp', href: '/dashboard/whatsapp', icon: <MessageSquare /> },
       { title: 'Search', href: '/dashboard/search', icon: <Search /> },
-    ]
+    ],
   },
   {
     title: 'AI & Ontwikkeling',
@@ -38,7 +38,7 @@ const navGroups = [
       { title: 'Library', href: '/dashboard/library', icon: <Library /> },
       { title: 'Models', href: '/dashboard/models', icon: <Cpu /> },
       { title: 'Examples', href: '/dashboard/examples', icon: <Code /> },
-    ]
+    ],
   },
   {
     title: 'Beheer',
@@ -49,22 +49,22 @@ const navGroups = [
       { title: 'Team', href: '/dashboard/team', icon: <User /> },
       { title: 'Advanced', href: '/dashboard/advanced', icon: <Zap /> },
       { title: 'Omgeving', href: '/dashboard/omgeving', icon: <Globe /> },
-    ]
+    ],
   },
   {
     title: 'Account',
     items: [
       { title: 'Profile', href: '/dashboard/profile', icon: <User /> },
       { title: 'Instellingen', href: '/dashboard/settings', icon: <Settings /> },
-    ]
-  }
+    ],
+  },
 ];
 
 export default function SideNav() {
   const pathname = usePathname();
 
   return (
-        <nav className="w-64 h-full bg-sidebar text-sidebar-foreground p-4 overflow-y-auto border-r border-sidebar-border">
+    <nav className="w-64 h-full bg-sidebar text-sidebar-foreground p-4 overflow-y-auto border-r border-sidebar-border">
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-sidebar-foreground">QuoteFast</h2>
       </div>
@@ -80,12 +80,12 @@ export default function SideNav() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                        className={cn(
-                          'flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-                          pathname === item.href
-                            ? 'bg-primary text-primary-foreground'
-                            : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground'
-                        )}
+                    className={cn(
+                      'flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                      pathname === item.href ?
+                        'bg-primary text-primary-foreground' :
+                        'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground',
+                    )}
                   >
                     <span className="w-5 h-5 mr-3 flex-shrink-0">
                       {item.icon}
@@ -96,7 +96,7 @@ export default function SideNav() {
               ))}
             </ul>
             {groupIndex < navGroups.length - 1 && (
-                <div className="border-t border-sidebar-border mt-6"></div>
+              <div className="border-t border-sidebar-border mt-6"></div>
             )}
           </div>
         ))}

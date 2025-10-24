@@ -11,7 +11,7 @@ import { logger } from '@/lib/logger';
 // Initialize Supabase client for edge functions
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
+  process.env.SUPABASE_SERVICE_ROLE_KEY!,
 );
 
 // Stripe webhook handler
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
       event = stripe.webhooks.constructEvent(
         body,
         signature,
-        process.env.STRIPE_WEBHOOK_SECRET
+        process.env.STRIPE_WEBHOOK_SECRET,
       );
     } catch (err) {
       logger.error('Webhook signature verification failed', 'stripe-webhook', err);

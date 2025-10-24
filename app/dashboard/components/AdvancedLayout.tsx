@@ -1,34 +1,35 @@
-"use client";
-import React, { useState, useEffect, useRef } from "react";
-import { 
-    User,
-    Briefcase,
-    BarChart3,
-    CalendarCheck,
-    Mail,
-    Zap,
-    Download,
-    Shield,
-    Search,
-    AlertTriangle,
-    Edit3,
-    Monitor,
-    Info,
-    Home,
-    Library,
-    Folder,
-    Settings,
-    Users,
-    Clock,
-    Bell,
-    Bot,
-    FileText,
-    Receipt,
-    MessageCircle,
-    MapPin
-} from "lucide-react";
-import Link from "next/link";
-import { useTheme } from "../../../contexts/ThemeContext";
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  BarChart3,
+  Bell,
+  Bot,
+  Briefcase,
+  CalendarCheck,
+  Clock,
+  Download,
+  Edit3,
+  FileText,
+  Folder,
+  Home,
+  Info,
+  Library,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Monitor,
+  Receipt,
+  Search,
+  Settings,
+  Shield,
+  User,
+  Users,
+  Zap,
+} from 'lucide-react';
+import Link from 'next/link';
+import { useTheme } from '../../../contexts/ThemeContext';
 
 interface NavigationItem {
     title: string;
@@ -38,32 +39,32 @@ interface NavigationItem {
 }
 
 const navigationItems: Record<string, NavigationItem[]> = {
-    Career: [
-        { title: "Mission", id: "hero", icon: User },
-        { title: "Studios", id: "studios", icon: Briefcase },
-        { title: "Skills", id: "skills", icon: BarChart3 },
-        { title: "Action Plan", id: "plan", icon: CalendarCheck },
-        { title: "Contact", id: "contact", icon: Mail },
-    ],
-    SWOT: [
-        { title: "Overview", id: "swot-hero", icon: Shield },
-        { title: "Matrix", id: "swot-matrix", icon: BarChart3 },
-        { title: "Action Plan", id: "swot-action", icon: CalendarCheck },
-    ],
-    Nemesis: [
-        { title: "Intro", id: "nemesis-hero", icon: Zap },
-        { title: "Research", id: "nemesis-research", icon: Search },
-        { title: "Problems", id: "nemesis-problems-solutions", icon: AlertTriangle },
-        { title: "Sketches", id: "nemesis-sketches", icon: Edit3 },
-        { title: "Digital", id: "nemesis-digital", icon: Monitor },
-        { title: "Credits", id: "nemesis-credits", icon: Info },
-    ],
-    QuoteFast: [
-        { title: "Dashboard", id: "dashboard", icon: Home, href: "/dashboard" },
-        { title: "AI Features", id: "features", icon: Bot },
-        { title: "Performance", id: "stats", icon: BarChart3 },
-        { title: "Demo", id: "demo", icon: Monitor },
-    ]
+  Career: [
+    { title: 'Mission', id: 'hero', icon: User },
+    { title: 'Studios', id: 'studios', icon: Briefcase },
+    { title: 'Skills', id: 'skills', icon: BarChart3 },
+    { title: 'Action Plan', id: 'plan', icon: CalendarCheck },
+    { title: 'Contact', id: 'contact', icon: Mail },
+  ],
+  SWOT: [
+    { title: 'Overview', id: 'swot-hero', icon: Shield },
+    { title: 'Matrix', id: 'swot-matrix', icon: BarChart3 },
+    { title: 'Action Plan', id: 'swot-action', icon: CalendarCheck },
+  ],
+  Nemesis: [
+    { title: 'Intro', id: 'nemesis-hero', icon: Zap },
+    { title: 'Research', id: 'nemesis-research', icon: Search },
+    { title: 'Problems', id: 'nemesis-problems-solutions', icon: AlertTriangle },
+    { title: 'Sketches', id: 'nemesis-sketches', icon: Edit3 },
+    { title: 'Digital', id: 'nemesis-digital', icon: Monitor },
+    { title: 'Credits', id: 'nemesis-credits', icon: Info },
+  ],
+  QuoteFast: [
+    { title: 'Dashboard', id: 'dashboard', icon: Home, href: '/dashboard' },
+    { title: 'AI Features', id: 'features', icon: Bot },
+    { title: 'Performance', id: 'stats', icon: BarChart3 },
+    { title: 'Demo', id: 'demo', icon: Monitor },
+  ],
 };
 
 interface AdvancedLayoutProps {
@@ -74,263 +75,265 @@ interface AdvancedLayoutProps {
     enablePrint?: boolean;
 }
 
-export default function AdvancedLayout({ 
-    children, 
-    currentPageName = 'QuoteFast',
-    show3DBackground = false,
-    enableCustomCursor = true,
-    enablePrint = true
+export default function AdvancedLayout({
+  children,
+  currentPageName = 'QuoteFast',
+  show3DBackground = false,
+  enableCustomCursor = true,
+  enablePrint = true,
 }: AdvancedLayoutProps) {
-    const [activeSection, setActiveSection] = useState('dashboard');
-    const { theme } = useTheme();
-    const observer = useRef<IntersectionObserver | null>(null);
+  const [activeSection, setActiveSection] = useState('dashboard');
+  const { theme } = useTheme();
+  const observer = useRef<IntersectionObserver | null>(null);
 
-    const currentNavItems = navigationItems[currentPageName as keyof typeof navigationItems] || navigationItems.QuoteFast;
+  const currentNavItems = navigationItems[currentPageName as keyof typeof navigationItems] || navigationItems.QuoteFast;
 
-    useEffect(() => {
-        if (typeof window === 'undefined') return;
+  useEffect(() => {
+    if (typeof window === 'undefined') {return;}
 
-        observer.current = new IntersectionObserver((entries) => {
-            const visibleSection = entries.find((entry) => entry.isIntersecting)?.target;
-            if (visibleSection) {
-                setActiveSection(visibleSection.id);
-            }
-        }, { 
-            threshold: 0.3,
-            rootMargin: "-30% 0px -30% 0px"
-        });
+    observer.current = new IntersectionObserver((entries) => {
+      const visibleSection = entries.find((entry) => entry.isIntersecting)?.target;
+      if (visibleSection) {
+        setActiveSection(visibleSection.id);
+      }
+    }, {
+      threshold: 0.3,
+      rootMargin: '-30% 0px -30% 0px',
+    });
 
-        const sections = document.querySelectorAll('section[id]');
-        sections.forEach((section) => {
-            if (observer.current) {
-                observer.current.observe(section);
-            }
-        });
+    const sections = document.querySelectorAll('section[id]');
+    sections.forEach((section) => {
+      if (observer.current) {
+        observer.current.observe(section);
+      }
+    });
 
-        return () => {
-            sections.forEach((section) => {
-                if (observer.current) {
-                    observer.current.unobserve(section);
-                }
-            });
-        };
-    }, [children, currentPageName]);
-
-    useEffect(() => {
-        if (!enableCustomCursor || typeof window === 'undefined') return;
-
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        
-        if (!cursorDot || !cursorOutline) return;
-
-        let mouseX = 0, mouseY = 0;
-        let outlineX = 0, outlineY = 0;
-        let animationId: number;
-        let isCleanup = false;
-
-        const handleMouseMove = (e: MouseEvent) => {
-            if (isCleanup) return;
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            (cursorDot as HTMLElement).style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-        };
-
-        const animateOutline = () => {
-            if (isCleanup) return;
-            outlineX += (mouseX - outlineX) * 0.15;
-            outlineY += (mouseY - outlineY) * 0.15;
-            (cursorOutline as HTMLElement).style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0)`;
-            animationId = requestAnimationFrame(animateOutline);
-        };
-
-        const handleMouseEnter = () => {
-            if (!isCleanup && cursorOutline) {
-                cursorOutline.classList.add('hover');
-            }
-        };
-
-        const handleMouseLeave = () => {
-            if (!isCleanup && cursorOutline) {
-                cursorOutline.classList.remove('hover');
-            }
-        };
-
-        const addListeners = () => {
-            if (isCleanup) return;
-            const elements = document.querySelectorAll('a, button');
-            elements.forEach(el => {
-                el.addEventListener('mouseenter', handleMouseEnter, { passive: true });
-                el.addEventListener('mouseleave', handleMouseLeave, { passive: true });
-            });
-        };
-
-        const removeListeners = () => {
-            const elements = document.querySelectorAll('a, button');
-            elements.forEach(el => {
-                el.removeEventListener('mouseenter', handleMouseEnter);
-                el.removeEventListener('mouseleave', handleMouseLeave);
-            });
-        };
-
-        // Throttle mouse move events for better performance
-        let throttleTimeout: NodeJS.Timeout;
-        const throttledMouseMove = (e: MouseEvent) => {
-            if (throttleTimeout) return;
-            throttleTimeout = setTimeout(() => {
-                handleMouseMove(e);
-                throttleTimeout = null as any;
-            }, 16); // ~60fps
-        };
-
-        window.addEventListener('mousemove', throttledMouseMove, { passive: true });
-        animationId = requestAnimationFrame(animateOutline);
-        addListeners();
-
-        const mutationObserver = new MutationObserver((mutations) => {
-            if (isCleanup) return;
-            removeListeners();
-            addListeners();
-        });
-
-        mutationObserver.observe(document.body, { childList: true, subtree: true });
-
-        return () => {
-            isCleanup = true;
-            window.removeEventListener('mousemove', throttledMouseMove);
-            if (animationId) {
-                cancelAnimationFrame(animationId);
-            }
-            if (throttleTimeout) {
-                clearTimeout(throttleTimeout);
-            }
-            removeListeners();
-            mutationObserver.disconnect();
-        };
-    }, [enableCustomCursor]);
-
-    const handlePrint = () => {
-        if (typeof window !== 'undefined') {
-            window.print();
+    return () => {
+      sections.forEach((section) => {
+        if (observer.current) {
+          observer.current.unobserve(section);
         }
+      });
+    };
+  }, [children, currentPageName]);
+
+  useEffect(() => {
+    if (!enableCustomCursor || typeof window === 'undefined') {return;}
+
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-outline');
+
+    if (!cursorDot || !cursorOutline) {return;}
+
+    let mouseX = 0; let
+      mouseY = 0;
+    let outlineX = 0; let
+      outlineY = 0;
+    let animationId: number;
+    let isCleanup = false;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (isCleanup) {return;}
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      (cursorDot as HTMLElement).style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
     };
 
-    const isDarkTheme = theme === "dark";
+    const animateOutline = () => {
+      if (isCleanup) {return;}
+      outlineX += (mouseX - outlineX) * 0.15;
+      outlineY += (mouseY - outlineY) * 0.15;
+      (cursorOutline as HTMLElement).style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0)`;
+      animationId = requestAnimationFrame(animateOutline);
+    };
 
-    return (
-        <div className={`relative min-h-screen font-sans transition-colors duration-300 ${
-            enableCustomCursor ? 'custom-cursor-area' : ''
-        } ${
-            isDarkTheme 
-                ? 'bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 text-muted-foreground' 
-                : 'bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50 text-muted-foreground'
-        } print:bg-white print:text-black`}>
-            
-            {/* Custom Cursor */}
-            {enableCustomCursor && (
-                <>
-                    <div className="cursor-dot"></div>
-                    <div className="cursor-outline"></div>
-                </>
-            )}
+    const handleMouseEnter = () => {
+      if (!isCleanup && cursorOutline) {
+        cursorOutline.classList.add('hover');
+      }
+    };
 
-            {/* 3D Background - Hidden in Print */}
-            {show3DBackground && (
-                <div className="fixed inset-0 z-0 print:hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800">
-                        {/* Animated gradient overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-blue-500/10 to-blue-600/10 animate-pulse"></div>
-                        
-                        {/* Floating geometric shapes */}
-                        <div className="absolute top-20 left-20 w-32 h-32 bg-primary/20 rounded-full blur-xl animate-bounce"></div>
-                        <div className="absolute top-40 right-32 w-24 h-24 bg-primary/20 rounded-full blur-xl animate-bounce animation-delay-1000"></div>
-                        <div className="absolute bottom-32 left-1/3 w-40 h-40 bg-primary/15 rounded-full blur-xl animate-bounce animation-delay-2000"></div>
-                        <div className="absolute bottom-20 right-20 w-28 h-28 bg-primary/20 rounded-full blur-xl animate-bounce animation-delay-500"></div>
-                        
-                        {/* Grid pattern overlay */}
-                        <div className="absolute inset-0 opacity-5 grid-pattern"></div>
-                    </div>
-                </div>
-            )}
+    const handleMouseLeave = () => {
+      if (!isCleanup && cursorOutline) {
+        cursorOutline.classList.remove('hover');
+      }
+    };
 
-            {/* Sidebar - Hidden in Print */}
-            <aside className={`fixed inset-y-0 left-0 flex flex-col gap-3 sm:gap-4 py-6 px-3 items-center z-50 print:hidden backdrop-blur-xl border-r transition-all duration-300 ${
-                isDarkTheme 
-                    ? 'bg-white/10 border-white/20 hover:bg-white/12' 
-                    : 'bg-white/90 border-border/60 shadow-lg hover:bg-white/95 hover:shadow-xl'
-            }`}>
-                <Link 
-                    href={currentNavItems[0]?.href || '#'}
-                    className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md mb-4 will-change-transform ${
-                        isDarkTheme
-                            ? 'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl'
-                            : 'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
-                    }`}
-                    aria-label="Go to top"
-                >
-                    <Zap className={`w-5 h-5 transition-colors duration-300 ${
-                        isDarkTheme ? 'text-foreground hover:text-primary' : 'text-muted-foreground hover:text-primary'
-                    }`} />
-                </Link>
-                
-                {currentNavItems.map((item) => {
-                    const isActive = activeSection === item.id;
-                    const Component = item.href ? Link : 'a';
-                    const props = item.href ? { href: item.href } : { href: `#${item.id}` };
-                    
-                    return (
-                        <Component
-                            key={item.title}
-                            {...props}
-                            title={item.title}
-                            aria-label={`Go to ${item.title}`}
-                            className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md will-change-transform ${
-                                isActive 
-                                    ? isDarkTheme
-                                        ? 'bg-primary/80 text-foreground scale-105 shadow-lg border border-primary/50'
-                                        : 'bg-primary text-foreground scale-105 shadow-lg'
-                                    : isDarkTheme
-                                        ? 'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl'
-                                        : 'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
-                            }`}
-                        >
-                            <item.icon className={`w-5 h-5 transition-colors duration-300 ${
-                                isActive 
-                                    ? 'text-foreground'
-                                    : isDarkTheme 
-                                        ? 'text-foreground hover:text-primary' 
-                                        : 'text-muted-foreground hover:text-primary'
-                            }`} />
-                        </Component>
-                    );
-                })}
+    const addListeners = () => {
+      if (isCleanup) {return;}
+      const elements = document.querySelectorAll('a, button');
+      elements.forEach(el => {
+        el.addEventListener('mouseenter', handleMouseEnter, { passive: true });
+        el.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+      });
+    };
 
-                {enablePrint && (
-                    <button
-                        onClick={handlePrint}
-                        title="Print or Save as PDF"
-                        aria-label="Print or save presentation as PDF"
-                        className={`w-10 h-10 mt-auto rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md will-change-transform ${
-                            isDarkTheme
-                                ? 'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl'
-                                : 'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
-                        }`}
-                    >
-                        <Download className={`w-5 h-5 transition-colors duration-300 ${
-                            isDarkTheme ? 'text-foreground hover:text-primary' : 'text-muted-foreground hover:text-primary'
-                        }`} />
-                    </button>
-                )}
-            </aside>
-            
-            {/* Main Content */}
-            <main className={`relative z-10 flex flex-col items-center w-full px-4 custom-scrollbar overflow-y-auto min-h-screen sm:pl-20 md:pl-24 lg:pl-28 print:pl-0 print:px-8 ${
-                isDarkTheme ? 'bg-transparent' : 'bg-gradient-to-br from-slate-50/50 via-gray-50/50 to-blue-50/50'
-            }`}>
-                {children}
-            </main>
+    const removeListeners = () => {
+      const elements = document.querySelectorAll('a, button');
+      elements.forEach(el => {
+        el.removeEventListener('mouseenter', handleMouseEnter);
+        el.removeEventListener('mouseleave', handleMouseLeave);
+      });
+    };
 
-            <style jsx global>{`
+    // Throttle mouse move events for better performance
+    let throttleTimeout: NodeJS.Timeout;
+    const throttledMouseMove = (e: MouseEvent) => {
+      if (throttleTimeout) {return;}
+      throttleTimeout = setTimeout(() => {
+        handleMouseMove(e);
+        throttleTimeout = null as any;
+      }, 16); // ~60fps
+    };
+
+    window.addEventListener('mousemove', throttledMouseMove, { passive: true });
+    animationId = requestAnimationFrame(animateOutline);
+    addListeners();
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      if (isCleanup) {return;}
+      removeListeners();
+      addListeners();
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      isCleanup = true;
+      window.removeEventListener('mousemove', throttledMouseMove);
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+      }
+      if (throttleTimeout) {
+        clearTimeout(throttleTimeout);
+      }
+      removeListeners();
+      mutationObserver.disconnect();
+    };
+  }, [enableCustomCursor]);
+
+  const handlePrint = () => {
+    if (typeof window !== 'undefined') {
+      window.print();
+    }
+  };
+
+  const isDarkTheme = theme === 'dark';
+
+  return (
+    <div className={`relative min-h-screen font-sans transition-colors duration-300 ${
+      enableCustomCursor ? 'custom-cursor-area' : ''
+    } ${
+      isDarkTheme ?
+        'bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 text-muted-foreground' :
+        'bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50 text-muted-foreground'
+    } print:bg-white print:text-black`}>
+
+      {/* Custom Cursor */}
+      {enableCustomCursor && (
+        <>
+          <div className="cursor-dot"></div>
+          <div className="cursor-outline"></div>
+        </>
+      )}
+
+      {/* 3D Background - Hidden in Print */}
+      {show3DBackground && (
+        <div className="fixed inset-0 z-0 print:hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800">
+            {/* Animated gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-blue-500/10 to-blue-600/10 animate-pulse"></div>
+
+            {/* Floating geometric shapes */}
+            <div className="absolute top-20 left-20 w-32 h-32 bg-primary/20 rounded-full blur-xl animate-bounce"></div>
+            <div className="absolute top-40 right-32 w-24 h-24 bg-primary/20 rounded-full blur-xl animate-bounce animation-delay-1000"></div>
+            <div className="absolute bottom-32 left-1/3 w-40 h-40 bg-primary/15 rounded-full blur-xl animate-bounce animation-delay-2000"></div>
+            <div className="absolute bottom-20 right-20 w-28 h-28 bg-primary/20 rounded-full blur-xl animate-bounce animation-delay-500"></div>
+
+            {/* Grid pattern overlay */}
+            <div className="absolute inset-0 opacity-5 grid-pattern"></div>
+          </div>
+        </div>
+      )}
+
+      {/* Sidebar - Hidden in Print */}
+      <aside className={`fixed inset-y-0 left-0 flex flex-col gap-3 sm:gap-4 py-6 px-3 items-center z-50 print:hidden backdrop-blur-xl border-r transition-all duration-300 ${
+        isDarkTheme ?
+          'bg-white/10 border-white/20 hover:bg-white/12' :
+          'bg-white/90 border-border/60 shadow-lg hover:bg-white/95 hover:shadow-xl'
+      }`}>
+        <Link
+          href={currentNavItems[0]?.href || '#'}
+          className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md mb-4 will-change-transform ${
+            isDarkTheme ?
+              'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl' :
+              'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
+          }`}
+          aria-label="Go to top"
+        >
+          <Zap className={`w-5 h-5 transition-colors duration-300 ${
+            isDarkTheme ? 'text-foreground hover:text-primary' : 'text-muted-foreground hover:text-primary'
+          }`} />
+        </Link>
+
+        {currentNavItems.map((item) => {
+          const isActive = activeSection === item.id;
+          const Component = item.href ? Link : 'a';
+          const props = item.href ? { href: item.href } : { href: `#${item.id}` };
+
+          return (
+            <Component
+              key={item.title}
+              {...props}
+              title={item.title}
+              aria-label={`Go to ${item.title}`}
+              className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md will-change-transform ${
+                isActive ?
+                  isDarkTheme ?
+                    'bg-primary/80 text-foreground scale-105 shadow-lg border border-primary/50' :
+                    'bg-primary text-foreground scale-105 shadow-lg' :
+                  isDarkTheme ?
+                    'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl' :
+                    'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
+              }`}
+            >
+              <item.icon className={`w-5 h-5 transition-colors duration-300 ${
+                isActive ?
+                  'text-foreground' :
+                  isDarkTheme ?
+                    'text-foreground hover:text-primary' :
+                    'text-muted-foreground hover:text-primary'
+              }`} />
+            </Component>
+          );
+        })}
+
+        {enablePrint && (
+          <button
+            onClick={handlePrint}
+            title="Print or Save as PDF"
+            aria-label="Print or save presentation as PDF"
+            className={`w-10 h-10 mt-auto rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 backdrop-blur-md will-change-transform ${
+              isDarkTheme ?
+                'bg-card/60 hover:bg-card/70 border border-border/40 hover:border-border/60 shadow-lg hover:shadow-xl' :
+                'bg-card/80 hover:bg-card/90 shadow-sm border border-border/50'
+            }`}
+          >
+            <Download className={`w-5 h-5 transition-colors duration-300 ${
+              isDarkTheme ? 'text-foreground hover:text-primary' : 'text-muted-foreground hover:text-primary'
+            }`} />
+          </button>
+        )}
+      </aside>
+
+      {/* Main Content */}
+      <main className={`relative z-10 flex flex-col items-center w-full px-4 custom-scrollbar overflow-y-auto min-h-screen sm:pl-20 md:pl-24 lg:pl-28 print:pl-0 print:px-8 ${
+        isDarkTheme ? 'bg-transparent' : 'bg-gradient-to-br from-slate-50/50 via-gray-50/50 to-blue-50/50'
+      }`}>
+        {children}
+      </main>
+
+      <style jsx global>{`
                 html {
                     scroll-behavior: smooth;
                     scroll-padding-top: 2rem;
@@ -609,6 +612,6 @@ export default function AdvancedLayout({
                     }
                 }
             `}</style>
-        </div>
-    );
+    </div>
+  );
 }

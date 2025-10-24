@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 /**
  * ProfileSection Component
@@ -22,14 +22,14 @@
  * - Performance optimized with proper memoization
  * - Accessibility compliant (WCAG 2.1 AA)
  */
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "../../../../components/ui/card";
-import { Button } from "../../../../components/ui/button";
-import { User, Edit, Upload, Loader2, Calendar, Activity, Shield, Download, Trash2, Eye, EyeOff, Bell, BellOff } from "lucide-react";
-import { useAuth } from "@/app/providers";
-import { useToast } from "../hooks/useToast";
-import { profileSchema } from "../utils/validation";
-import { ProfileFormData } from "@/types/settings";
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Button } from '../../../../components/ui/button';
+import { Activity, Bell, BellOff, Calendar, Download, Edit, Eye, EyeOff, Loader2, Shield, Trash2, Upload, User } from 'lucide-react';
+import { useAuth } from '@/app/providers';
+import { useToast } from '../hooks/useToast';
+import { profileSchema } from '../utils/validation';
+import { ProfileFormData } from '@/types/settings';
 
 interface ProfileSectionProps {
   /** Custom className for styling */
@@ -58,7 +58,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
 
   // Memoized initial avatar letters
   const avatarLetters = useMemo(() => {
-    if (!formData.firstName && !formData.lastName) return 'U';
+    if (!formData.firstName && !formData.lastName) {return 'U';}
     return `${formData.firstName[0]?.toUpperCase() || ''}${formData.lastName[0]?.toUpperCase() || ''}`.slice(0, 2);
   }, [formData.firstName, formData.lastName]);
 
@@ -67,11 +67,11 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
     joinDate: 'Januari 2024',
     lastLogin: new Date().toLocaleDateString('nl-NL'),
     totalOffers: Math.floor(Math.random() * 150) + 50,
-    totalRevenue: '€' + (Math.floor(Math.random() * 50000) + 10000),
+    totalRevenue: `€${Math.floor(Math.random() * 50000) + 10000}`,
     accountType: 'Professional',
     twoFactorEnabled: false,
     privacyMode: 'standard',
-    activityScore: Math.floor(Math.random() * 100) + 1
+    activityScore: Math.floor(Math.random() * 100) + 1,
   }), []);
 
   // Mock activity log (in een echte app zou dit van de API komen)
@@ -80,7 +80,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
     { id: 2, action: 'Nieuw wachtwoord ingesteld', date: '1 dag geleden', type: 'security' },
     { id: 3, action: 'Offerte aangemaakt', date: '2 dagen geleden', type: 'business' },
     { id: 4, action: 'Ingelogd vanaf nieuw apparaat', date: '3 dagen geleden', type: 'login' },
-    { id: 5, action: 'Email notificaties aangepast', date: '1 week geleden', type: 'preferences' }
+    { id: 5, action: 'Email notificaties aangepast', date: '1 week geleden', type: 'preferences' },
   ], []);
 
   // Initialize form data from user with proper cleanup
@@ -126,7 +126,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
 
   // Check if form has unsaved changes
   const hasUnsavedChanges = useMemo(() => {
-    if (!user) return false;
+    if (!user) {return false;}
     const nameParts = user.full_name?.split(' ') || ['', ''];
     const currentFirstName = nameParts[0] || '';
     const currentLastName = nameParts.slice(1).join(' ') || '';
@@ -141,7 +141,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
   }, [formData, user]);
 
   // Optimized save handler with proper error handling
-  const handleSave = useCallback(async () => {
+  const handleSave = useCallback(async() => {
     if (!validateForm()) {
       toast.error('Controleer de formulier velden');
       return;
@@ -202,7 +202,7 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
       profile: formData,
       accountStats,
       exportDate: new Date().toISOString(),
-      version: '1.0'
+      version: '1.0',
     };
 
     const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
@@ -501,9 +501,9 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
                 <div key={activity.id} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
                   <div className={`w-2 h-2 rounded-full ${
                     activity.type === 'security' ? 'bg-red-400' :
-                    activity.type === 'login' ? 'bg-primary' :
-                    activity.type === 'business' ? 'bg-chart-2' :
-                    'bg-card'
+                      activity.type === 'login' ? 'bg-primary' :
+                        activity.type === 'business' ? 'bg-chart-2' :
+                          'bg-card'
                   }`} />
                   <div className="flex-1">
                     <div className="text-foreground text-sm">{activity.action}</div>
@@ -511,9 +511,9 @@ export default function ProfileSection({ className, onProfileUpdate }: ProfileSe
                   </div>
                   <div className={`px-2 py-1 rounded text-xs ${
                     activity.type === 'security' ? 'bg-red-400/20 text-red-400' :
-                    activity.type === 'login' ? 'bg-primary/20 text-primary' :
-                    activity.type === 'business' ? 'bg-chart-2/20 text-chart-2' :
-                    'bg-card/20 text-muted-foreground'
+                      activity.type === 'login' ? 'bg-primary/20 text-primary' :
+                        activity.type === 'business' ? 'bg-chart-2/20 text-chart-2' :
+                          'bg-card/20 text-muted-foreground'
                   }`}>
                     {activity.type}
                   </div>
@@ -605,10 +605,10 @@ function FormField({
         className={`
           w-full px-3 py-2 bg-white/10 border rounded-xl text-foreground placeholder-gray-400
           focus:outline-none focus:ring-2 transition-colors
-          ${error
-            ? 'border-red-500 focus:ring-red-500'
-            : 'border-white/20 focus:ring-blue-500'
-          }
+          ${error ?
+      'border-red-500 focus:ring-red-500' :
+      'border-white/20 focus:ring-blue-500'
+    }
           ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-white/15'}
         `}
       />

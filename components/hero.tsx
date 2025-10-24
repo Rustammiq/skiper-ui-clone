@@ -1,89 +1,89 @@
-"use client"
+'use client';
 
-import { PixelCard } from "../ui/pixelcards"
-import { geist } from "@/lib/fonts"
-import { cn } from "@/lib/utils"
-import { CloudLightning, MoveRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import HomeBadge from "../ui/home-badge"
-import { Beam } from "../ui/gridbeam"
-import { Sparkles } from "lucide-react"
-import { useEffect, useState } from "react"
-import { CardHoverEffect } from "../ui/pulse-card"
-import { motion } from "framer-motion"
-import Link from "next/link"
+import { PixelCard } from '../ui/pixelcards';
+import { geist } from '@/lib/fonts';
+import { cn } from '@/lib/utils';
+import { CloudLightning, MoveRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import HomeBadge from '../ui/home-badge';
+import { Beam } from '../ui/gridbeam';
+import { Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CardHoverEffect } from '../ui/pulse-card';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 const PIXEL_SCRIPT_URL =
-  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/pixel-RKkUKH2OXWk9adKbDnozmndkwseTQh.js"
+  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/pixel-RKkUKH2OXWk9adKbDnozmndkwseTQh.js';
 
 export default function Hero() {
-  const [isScriptLoaded, setIsScriptLoaded] = useState(false)
+  const [isScriptLoaded, setIsScriptLoaded] = useState(false);
 
   useEffect(() => {
     // Use Intersection Observer to load the script only when the component is in view
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          import("@/lib/load-script").then(({ loadScript }) => {
+          import('@/lib/load-script').then(({ loadScript }) => {
             loadScript(PIXEL_SCRIPT_URL)
               .then(() => {
-                setIsScriptLoaded(true)
+                setIsScriptLoaded(true);
               })
               .catch((error) => {
-                console.error("Error loading pixel script:", error)
-              })
-          })
-          observer.disconnect()
+                console.error('Error loading pixel script:', error);
+              });
+          });
+          observer.disconnect();
         }
       },
       { threshold: 0.1 },
-    )
+    );
 
-    const heroElement = document.getElementById("hero-section")
+    const heroElement = document.getElementById('hero-section');
     if (heroElement) {
-      observer.observe(heroElement)
+      observer.observe(heroElement);
     }
 
     return () => {
-      observer.disconnect()
-    }
-  }, [])
+      observer.disconnect();
+    };
+  }, []);
 
   const cards = [
     {
-      title: "V0 Compatible",
-      description: "Edit and customize visually, instantly.",
+      title: 'V0 Compatible',
+      description: 'Edit and customize visually, instantly.',
       icon: <CloudLightning className="h-full w-full" />,
-      variant: "rose",
+      variant: 'rose',
       showGridLines: true,
     },
     {
-      title: "Animated Out of Box",
-      description: "No setup and  smooth UI interactions.",
+      title: 'Animated Out of Box',
+      description: 'No setup and  smooth UI interactions.',
       icon: <Sparkles className="h-full w-full" />,
-      variant: "rose",
+      variant: 'rose',
       showGridLines: true,
     },
-  ] as const
+  ] as const;
 
   const cardConfigurations = [
     {
-      color: "rose",
-      icon: "Blocks",
-      label: "Command",
-      canvasProps: { gap: 3, speed: 80, colors: "#fff, #fda4af, #e11d48" },
+      color: 'rose',
+      icon: 'Blocks',
+      label: 'Command',
+      canvasProps: { gap: 3, speed: 80, colors: '#fff, #fda4af, #e11d48' },
       number: 100,
-      desc: "Components available",
+      desc: 'Components available',
     },
     {
-      color: "rose",
-      icon: "f",
-      label: "Dropper",
-      canvasProps: { gap: 3, speed: 80, colors: "#fff, #fda4af, #e11d48" },
+      color: 'rose',
+      icon: 'f',
+      label: 'Dropper',
+      canvasProps: { gap: 3, speed: 80, colors: '#fff, #fda4af, #e11d48' },
       number: 15,
-      desc: "Categories available",
+      desc: 'Categories available',
     },
-  ]
+  ];
 
   return (
     <div id="hero-section" className="bg-background relative min-h-screen w-full overflow-x-hidden py-32 md:px-6">
@@ -132,7 +132,7 @@ export default function Hero() {
           <Beam />
           <motion.h1
             className={cn(
-              "from-foreground/60 via-foreground to-foreground/60 dark:from-muted-foreground/55 dark:via-foreground dark:to-muted-foreground/55 max-w-5xl bg-gradient-to-r bg-clip-text text-center text-4xl font-semibold tracking-tighter text-transparent sm:text-5xl xl:text-6xl/none",
+              'from-foreground/60 via-foreground to-foreground/60 dark:from-muted-foreground/55 dark:via-foreground dark:to-muted-foreground/55 max-w-5xl bg-gradient-to-r bg-clip-text text-center text-4xl font-semibold tracking-tighter text-transparent sm:text-5xl xl:text-6xl/none',
               geist.className,
             )}
             initial={{ opacity: 0, y: 50 }}
@@ -172,7 +172,7 @@ export default function Hero() {
             </Button>
           </Link>
           <Link prefetch={false} href="/about">
-            <Button variant={"secondary"}>
+            <Button variant={'secondary'}>
               About <MoveRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
@@ -284,7 +284,7 @@ export default function Hero() {
                   icon={card.icon}
                   variant={card.variant}
                   glowEffect={true}
-                  size={"lg"}
+                  size={'lg'}
                   showGridLines={card.showGridLines}
                 />
               </motion.div>
@@ -293,5 +293,5 @@ export default function Hero() {
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -6,10 +6,10 @@ export class QuotePDFGenerator {
   async generatePDF(quote: GeneratedQuote): Promise<Blob> {
     // In a real implementation, you would use a library like jsPDF or Puppeteer
     // For now, we'll create a simple HTML representation that can be printed as PDF
-    
+
     const html = this.generateHTML(quote);
     const blob = new Blob([html], { type: 'text/html' });
-    
+
     return blob;
   }
 
@@ -17,7 +17,7 @@ export class QuotePDFGenerator {
     const formatPrice = (price: number) => {
       return new Intl.NumberFormat('nl-NL', {
         style: 'currency',
-        currency: 'EUR'
+        currency: 'EUR',
       }).format(price);
     };
 
@@ -223,23 +223,23 @@ export class QuotePDFGenerator {
   async downloadPDF(quote: GeneratedQuote, filename?: string): Promise<void> {
     const blob = await this.generatePDF(quote);
     const url = URL.createObjectURL(blob);
-    
+
     const link = document.createElement('a');
     link.href = url;
     link.download = filename || `offerte-${quote.id}.html`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
+
     URL.revokeObjectURL(url);
   }
 
   async openPDFInNewTab(quote: GeneratedQuote): Promise<void> {
     const blob = await this.generatePDF(quote);
     const url = URL.createObjectURL(blob);
-    
+
     window.open(url, '_blank');
-    
+
     // Clean up after a delay
     setTimeout(() => {
       URL.revokeObjectURL(url);

@@ -9,7 +9,7 @@ export type EmailProvider = 'resend' | 'sendgrid' | 'aws-ses' | 'mock';
 // Enhanced email result type
 export type EmailResult = {
   success: true;
-  data: { 
+  data: {
     id: string;
     provider: EmailProvider;
     timestamp: string;
@@ -97,11 +97,11 @@ export class EmailService {
 
       // Initialize provider-specific settings
       await this.initializeProvider();
-      
+
       this.isInitialized = true;
       logger.info('Email service initialized successfully', 'email', {
         provider: this.config.provider,
-        fromEmail: this.config.fromEmail
+        fromEmail: this.config.fromEmail,
       });
     } catch (error) {
       logger.error('Failed to initialize email service', 'email', error);
@@ -144,13 +144,13 @@ export class EmailService {
       const template = this.generateWelcomeTemplate(params);
       return await this.sendEmail({
         to: params.email,
-        ...template
+        ...template,
       });
     } catch (error) {
       logger.error('Failed to send welcome email', 'email', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }
@@ -167,13 +167,13 @@ export class EmailService {
       const template = this.generateInvoiceTemplate(params);
       return await this.sendEmail({
         to: params.email,
-        ...template
+        ...template,
       });
     } catch (error) {
       logger.error('Failed to send invoice email', 'email', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }
@@ -190,13 +190,13 @@ export class EmailService {
       const template = this.generateOfferTemplate(params);
       return await this.sendEmail({
         to: params.email,
-        ...template
+        ...template,
       });
     } catch (error) {
       logger.error('Failed to send offer email', 'email', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }
@@ -213,13 +213,13 @@ export class EmailService {
       const template = this.generatePasswordResetTemplate(params);
       return await this.sendEmail({
         to: params.email,
-        ...template
+        ...template,
       });
     } catch (error) {
       logger.error('Failed to send password reset email', 'email', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }
@@ -264,24 +264,24 @@ export class EmailService {
           to: emailData.to,
           subject: emailData.subject,
           provider: this.config.provider,
-          messageId: result.messageId
+          messageId: result.messageId,
         });
       }
 
       return result;
     } catch (error) {
       logger.error('Email sending failed', 'email', error);
-      
+
       // Try fallback provider if available
       if (this.config.fallbackProvider && this.config.provider !== this.config.fallbackProvider) {
         logger.info('Attempting fallback email provider', 'email', {
           original: this.config.provider,
-          fallback: this.config.fallbackProvider
+          fallback: this.config.fallbackProvider,
         });
-        
+
         const originalProvider = this.config.provider;
         this.config.provider = this.config.fallbackProvider;
-        
+
         try {
           const fallbackResult = await this.sendEmail(emailData);
           this.config.provider = originalProvider; // Restore original
@@ -294,7 +294,7 @@ export class EmailService {
 
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }
@@ -306,7 +306,7 @@ export class EmailService {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${this.config.apiKey}`,
+        Authorization: `Bearer ${this.config.apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -330,9 +330,9 @@ export class EmailService {
       data: {
         id: data.id,
         provider: 'resend',
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       },
-      messageId: data.id
+      messageId: data.id,
     };
   }
 
@@ -343,7 +343,7 @@ export class EmailService {
     const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${this.config.apiKey}`,
+        Authorization: `Bearer ${this.config.apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -354,7 +354,7 @@ export class EmailService {
         from: { email: emailData.from },
         content: [
           { type: 'text/plain', value: emailData.text },
-          { type: 'text/html', value: emailData.html }
+          { type: 'text/html', value: emailData.html },
         ],
         reply_to: emailData.replyTo ? { email: emailData.replyTo } : undefined,
       }),
@@ -372,9 +372,9 @@ export class EmailService {
       data: {
         id: messageId,
         provider: 'sendgrid',
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       },
-      messageId
+      messageId,
     };
   }
 
@@ -385,15 +385,15 @@ export class EmailService {
     // This would require AWS SDK implementation
     // For now, return a mock response
     logger.info('AWS SES implementation placeholder', 'email');
-    
+
     return {
       success: true,
       data: {
         id: `aws_ses_${Date.now()}`,
         provider: 'aws-ses',
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       },
-      messageId: `aws_ses_${Date.now()}`
+      messageId: `aws_ses_${Date.now()}`,
     };
   }
 
@@ -403,10 +403,10 @@ export class EmailService {
   private async sendViaMock(emailData: any): Promise<EmailResult> {
     // Simulate API call delay
     await new Promise(resolve => setTimeout(resolve, 100));
-    
+
     logger.info('Mock email sent', 'email', {
       to: emailData.to,
-      subject: emailData.subject
+      subject: emailData.subject,
     });
 
     return {
@@ -414,9 +414,9 @@ export class EmailService {
       data: {
         id: `mock_${Date.now()}`,
         provider: 'mock',
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       },
-      messageId: `mock_${Date.now()}`
+      messageId: `mock_${Date.now()}`,
     };
   }
 
@@ -440,7 +440,7 @@ export class EmailService {
    */
   private generateWelcomeTemplate(params: WelcomeEmailParams): EmailTemplate {
     const onboardingUrl = params.onboardingUrl || `${process.env.NEXT_PUBLIC_APP_URL}/dashboard`;
-    
+
     return {
       subject: `Welkom bij QuoteFast, ${params.name}! 🎉`,
       from: `${this.config.fromName} <${this.config.fromEmail}>`,
@@ -506,7 +506,7 @@ export class EmailService {
         
         Met vriendelijke groet,
         Het QuoteFast Team
-      `
+      `,
     };
   }
 
@@ -562,7 +562,7 @@ export class EmailService {
         Download factuur: ${params.downloadUrl}
         
         Voor vragen over deze factuur, neem contact op met ${params.companyName}
-      `
+      `,
     };
   }
 
@@ -618,7 +618,7 @@ export class EmailService {
         Bekijk offerte: ${params.downloadUrl}
         
         Voor vragen over deze offerte, neem contact op met ${params.companyName}
-      `
+      `,
     };
   }
 
@@ -685,7 +685,7 @@ export class EmailService {
         
         Met vriendelijke groet,
         Het QuoteFast Team
-      `
+      `,
     };
   }
 }
@@ -697,7 +697,7 @@ const defaultEmailService = new EmailService({
   fromEmail: process.env.EMAIL_FROM || 'noreply@quotefast.nl',
   fromName: process.env.EMAIL_FROM_NAME || 'QuoteFast',
   replyToEmail: process.env.EMAIL_REPLY_TO,
-  fallbackProvider: 'mock'
+  fallbackProvider: 'mock',
 });
 
 // Legacy email utilities for backward compatibility
@@ -714,7 +714,7 @@ export const emailUtils = {
       amount: 0,
       dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
       downloadUrl: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/invoices/${invoiceId}`,
-      companyName: 'QuoteFast'
+      companyName: 'QuoteFast',
     });
   },
 
@@ -726,9 +726,9 @@ export const emailUtils = {
       amount: 0,
       validUntil: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
       downloadUrl: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/offers/${offerId}`,
-      companyName: 'QuoteFast'
+      companyName: 'QuoteFast',
     });
-  }
+  },
 };
 
 // Export the service class and default instance

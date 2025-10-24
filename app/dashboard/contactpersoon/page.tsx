@@ -1,34 +1,34 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import DashboardCard from "../components/DashboardCard";
-import { toast } from "sonner";
-import { 
-  Users, 
-  Mail, 
-  Phone, 
-  Building, 
-  Plus,
-  Search,
-  Filter,
-  MoreVertical,
-  Brain,
-  RefreshCw,
-  Eye,
-  Edit,
-  Trash2,
-  Star,
-  TrendingUp,
-  CheckCircle,
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import DashboardCard from '../components/DashboardCard';
+import { toast } from 'sonner';
+import {
   AlertCircle,
-  UserPlus,
+  Brain,
+  Building,
+  CheckCircle,
+  Edit,
+  Eye,
+  Filter,
+  Mail,
+  MoreVertical,
+  Phone,
+  Plus,
+  RefreshCw,
+  Search,
+  Star,
+  Trash2,
+  TrendingUp,
   UserCheck,
-  UserX
+  UserPlus,
+  Users,
+  UserX,
 } from 'lucide-react';
 
 interface Contact {
@@ -51,83 +51,83 @@ interface Contact {
 }
 
 export default function ContactpersoonPage() {
-  const [activeTab, setActiveTab] = useState("overview");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState('overview');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedContact, setSelectedContact] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [contacts, setContacts] = useState<Contact[]>([
     {
-      id: "1",
-      name: "Jan de Vries",
-      email: "jan@acme.com",
-      phone: "+31612345678",
-      company: "Acme Corporation",
-      position: "CEO",
-      status: "vip",
-      lastContact: "2024-01-15",
+      id: '1',
+      name: 'Jan de Vries',
+      email: 'jan@acme.com',
+      phone: '+31612345678',
+      company: 'Acme Corporation',
+      position: 'CEO',
+      status: 'vip',
+      lastContact: '2024-01-15',
       aiInsights: {
         engagementScore: 0.92,
-        preferredContact: "email",
-        nextAction: "Follow-up offerte bespreking",
-        confidence: 0.88
+        preferredContact: 'email',
+        nextAction: 'Follow-up offerte bespreking',
+        confidence: 0.88,
       },
-      tags: ["vip", "ceo", "hot-lead"],
-      createdAt: "2024-01-10"
+      tags: ['vip', 'ceo', 'hot-lead'],
+      createdAt: '2024-01-10',
     },
     {
-      id: "2",
-      name: "Lisa Jansen",
-      email: "lisa@techstart.nl",
-      phone: "+31687654321",
-      company: "TechStart B.V.",
-      position: "CTO",
-      status: "customer",
-      lastContact: "2024-01-12",
+      id: '2',
+      name: 'Lisa Jansen',
+      email: 'lisa@techstart.nl',
+      phone: '+31687654321',
+      company: 'TechStart B.V.',
+      position: 'CTO',
+      status: 'customer',
+      lastContact: '2024-01-12',
       aiInsights: {
         engagementScore: 0.78,
-        preferredContact: "whatsapp",
-        nextAction: "Technische demo plannen",
-        confidence: 0.85
+        preferredContact: 'whatsapp',
+        nextAction: 'Technische demo plannen',
+        confidence: 0.85,
       },
-      tags: ["customer", "technical", "demo"],
-      createdAt: "2024-01-05"
+      tags: ['customer', 'technical', 'demo'],
+      createdAt: '2024-01-05',
     },
     {
-      id: "3",
-      name: "Piet Bakker",
-      email: "piet@innovatetech.com",
-      phone: "+31611111111",
-      company: "InnovateTech",
-      position: "Project Manager",
-      status: "prospect",
-      lastContact: "2024-01-08",
+      id: '3',
+      name: 'Piet Bakker',
+      email: 'piet@innovatetech.com',
+      phone: '+31611111111',
+      company: 'InnovateTech',
+      position: 'Project Manager',
+      status: 'prospect',
+      lastContact: '2024-01-08',
       aiInsights: {
         engagementScore: 0.65,
-        preferredContact: "phone",
-        nextAction: "Offerte opvolgen",
-        confidence: 0.72
+        preferredContact: 'phone',
+        nextAction: 'Offerte opvolgen',
+        confidence: 0.72,
       },
-      tags: ["prospect", "project-manager", "follow-up"],
-      createdAt: "2024-01-03"
+      tags: ['prospect', 'project-manager', 'follow-up'],
+      createdAt: '2024-01-03',
     },
     {
-      id: "4",
-      name: "Maria van der Berg",
-      email: "maria@startup.io",
-      phone: "+31622222222",
-      company: "Startup.io",
-      position: "Founder",
-      status: "active",
-      lastContact: "2024-01-14",
+      id: '4',
+      name: 'Maria van der Berg',
+      email: 'maria@startup.io',
+      phone: '+31622222222',
+      company: 'Startup.io',
+      position: 'Founder',
+      status: 'active',
+      lastContact: '2024-01-14',
       aiInsights: {
         engagementScore: 0.82,
-        preferredContact: "email",
-        nextAction: "Contract ondertekenen",
-        confidence: 0.91
+        preferredContact: 'email',
+        nextAction: 'Contract ondertekenen',
+        confidence: 0.91,
       },
-      tags: ["founder", "startup", "contract"],
-      createdAt: "2024-01-07"
-    }
+      tags: ['founder', 'startup', 'contract'],
+      createdAt: '2024-01-07',
+    },
   ]);
 
   const handleAIGenerateInsights = (contactId: string) => {
@@ -171,33 +171,33 @@ export default function ContactpersoonPage() {
           Beheer je contactpersonen en klantgegevens met AI inzichten
         </p>
       </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <DashboardCard 
-          title="Totaal Contacten" 
-          value={156} 
-          growth="12%" 
-          icon={<Users className="h-5 w-5" />} 
+        <DashboardCard
+          title="Totaal Contacten"
+          value={156}
+          growth="12%"
+          icon={<Users className="h-5 w-5" />}
         />
-        <DashboardCard 
-          title="Nieuwe Deze Maand" 
-          value={23} 
-          growth="8%" 
-          icon={<UserPlus className="h-5 w-5" />} 
+        <DashboardCard
+          title="Nieuwe Deze Maand"
+          value={23}
+          growth="8%"
+          icon={<UserPlus className="h-5 w-5" />}
         />
-        <DashboardCard 
-          title="Actieve Contacten" 
-          value={89} 
-          icon={<UserCheck className="h-5 w-5" />} 
+        <DashboardCard
+          title="Actieve Contacten"
+          value={89}
+          icon={<UserCheck className="h-5 w-5" />}
         />
-        <DashboardCard 
-          title="AI Inzichten" 
-          value="94%" 
-          growth="3%" 
-          icon={<Brain className="h-5 w-5" />} 
+        <DashboardCard
+          title="AI Inzichten"
+          value="94%"
+          growth="3%"
+          icon={<Brain className="h-5 w-5" />}
         />
       </div>
-      
+
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="overview">Overzicht</TabsTrigger>
@@ -213,9 +213,9 @@ export default function ContactpersoonPage() {
                 Recent Toegevoegde Contacten
               </h2>
               <div className="flex items-center gap-2">
-                <Button 
+                <Button
                   variant="outline"
-                  onClick={async () => {
+                  onClick={async() => {
                     setIsLoading(true);
                     try {
                       // Simulate AI analysis
@@ -237,7 +237,7 @@ export default function ContactpersoonPage() {
                   )}
                   AI Analyse
                 </Button>
-                <Button 
+                <Button
                   onClick={() => {
                     const newContact = {
                       id: `contact-${Date.now()}`,
@@ -252,10 +252,10 @@ export default function ContactpersoonPage() {
                         engagementScore: 0.75,
                         preferredContact: 'email' as const,
                         nextAction: 'Follow-up email',
-                        confidence: 0.85
+                        confidence: 0.85,
                       },
                       tags: ['nieuw', 'ai'],
-                      createdAt: new Date().toISOString().split('T')[0]
+                      createdAt: new Date().toISOString().split('T')[0],
                     };
                     setContacts((prev: Contact[]) => [newContact, ...prev]);
                     toast.success('Nieuw contact aangemaakt!');
@@ -267,7 +267,7 @@ export default function ContactpersoonPage() {
                 </Button>
               </div>
             </div>
-            
+
             <div className="space-y-3">
               {contacts.slice(0, 3).map((contact) => (
                 <div key={contact.id} className="flex items-center justify-between p-3 rounded-xl transition-colors bg-accent/30 hover:bg-accent/50">
@@ -296,7 +296,7 @@ export default function ContactpersoonPage() {
                       <p className="text-foreground/60 text-sm">{contact.company} - {contact.position}</p>
                       {contact.aiInsights && (
                         <p className="text-foreground/50 text-xs">
-                          Engagement: {(contact.aiInsights.engagementScore * 100).toFixed(0)}% | 
+                          Engagement: {(contact.aiInsights.engagementScore * 100).toFixed(0)}% |
                           Volgende: {contact.aiInsights.nextAction}
                         </p>
                       )}

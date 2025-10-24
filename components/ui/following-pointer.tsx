@@ -1,8 +1,8 @@
-"use client"
+'use client';
 
-import React, { useEffect, useState } from "react"
-import { motion, AnimatePresence, useMotionValue } from "framer-motion"
-import { cn } from "@/lib/utils"
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 export const FollowerPointerCard = ({
   children,
@@ -13,56 +13,56 @@ export const FollowerPointerCard = ({
   className?: string
   title?: string | React.ReactNode
 }) => {
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const ref = React.useRef<HTMLDivElement>(null)
-  const [rect, setRect] = useState<DOMRect | null>(null)
-  const [isInside, setIsInside] = useState<boolean>(false)
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [rect, setRect] = useState<DOMRect | null>(null);
+  const [isInside, setIsInside] = useState<boolean>(false);
 
   useEffect(() => {
-    console.log("[v0] FollowerPointerCard mounted")
+    console.log('[v0] FollowerPointerCard mounted');
     return () => {
-      console.log("[v0] FollowerPointerCard unmounted")
-    }
-  }, [])
+      console.log('[v0] FollowerPointerCard unmounted');
+    };
+  }, []);
 
   useEffect(() => {
-    console.log("[v0] isInside changed:", isInside)
-  }, [isInside])
+    console.log('[v0] isInside changed:', isInside);
+  }, [isInside]);
 
   useEffect(() => {
     const updateRect = () => {
       if (ref.current) {
-        setRect(ref.current.getBoundingClientRect())
+        setRect(ref.current.getBoundingClientRect());
       }
-    }
+    };
 
-    updateRect()
+    updateRect();
 
-    const handleResize = () => updateRect()
-    const handleScroll = () => updateRect()
+    const handleResize = () => updateRect();
+    const handleScroll = () => updateRect();
 
-    window.addEventListener("resize", handleResize)
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('scroll', handleScroll);
 
     return () => {
-      window.removeEventListener("resize", handleResize)
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    x.set(e.clientX)
-    y.set(e.clientY)
-  }
+    x.set(e.clientX);
+    y.set(e.clientY);
+  };
 
   const handleMouseLeave = () => {
-    setIsInside(false)
-  }
+    setIsInside(false);
+  };
 
   const handleMouseEnter = () => {
-    setIsInside(true)
-  }
+    setIsInside(true);
+  };
 
   return (
     <div
@@ -70,16 +70,16 @@ export const FollowerPointerCard = ({
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       style={{
-        cursor: "none",
+        cursor: 'none',
       }}
       ref={ref}
-      className={cn("relative", className)}
+      className={cn('relative', className)}
     >
       <AnimatePresence>{isInside && <FollowPointer x={x} y={y} title={title} />}</AnimatePresence>
       {children}
     </div>
-  )
-}
+  );
+};
 
 export const FollowPointer = ({
   x,
@@ -96,8 +96,8 @@ export const FollowPointer = ({
       style={{
         top: y,
         left: x,
-        transform: "translate(-50%, -50%)",
-        pointerEvents: "none",
+        transform: 'translate(-50%, -50%)',
+        pointerEvents: 'none',
       }}
       initial={{
         scale: 0,
@@ -112,7 +112,7 @@ export const FollowPointer = ({
         opacity: 0,
       }}
       transition={{
-        type: "spring",
+        type: 'spring',
         stiffness: 150,
         damping: 15,
         mass: 0.1,
@@ -133,7 +133,7 @@ export const FollowPointer = ({
         </svg>
         <motion.div
           style={{
-            backgroundColor: "#e78a53", // Fixed orange color
+            backgroundColor: '#e78a53', // Fixed orange color
           }}
           initial={{
             scale: 0.5,
@@ -149,9 +149,9 @@ export const FollowPointer = ({
           }}
           className="ml-2 min-w-max rounded-full px-2 py-1 text-xs whitespace-nowrap text-white shadow-lg border border-white/20 pointer-events-none"
         >
-          {title || `Dynamic Layout`}
+          {title || 'Dynamic Layout'}
         </motion.div>
       </div>
     </motion.div>
-  )
-}
+  );
+};

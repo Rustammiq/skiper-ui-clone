@@ -1,6 +1,7 @@
-"use client";
+'use client';
+
 import { memo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { FileText, TrendingUp } from 'lucide-react';
 import { CustomTooltip } from './ChartUtils';
@@ -18,13 +19,13 @@ const data = [
   { month: 'Sep', sent: 142, accepted: 98, pending: 32, rejected: 12 },
   { month: 'Oct', sent: 118, accepted: 82, pending: 28, rejected: 8 },
   { month: 'Nov', sent: 156, accepted: 108, pending: 35, rejected: 13 },
-  { month: 'Dec', sent: 178, accepted: 125, pending: 38, rejected: 15 }
+  { month: 'Dec', sent: 178, accepted: 125, pending: 38, rejected: 15 },
 ];
 
-const SENT_COLOR = "#10b981";
-const ACCEPTED_COLOR = "#3b82f6";
-const PENDING_COLOR = "#f59e0b";
-const REJECTED_COLOR = "#ef4444";
+const SENT_COLOR = '#10b981';
+const ACCEPTED_COLOR = '#3b82f6';
+const PENDING_COLOR = '#f59e0b';
+const REJECTED_COLOR = '#ef4444';
 
 function OffersChart() {
   const { theme } = useTheme();
@@ -40,9 +41,9 @@ function OffersChart() {
 
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
@@ -73,16 +74,16 @@ function OffersChart() {
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-            <CartesianGrid 
-              strokeDasharray="3 3" 
-              stroke={isDark ? '#374151' : '#e5e7eb'} 
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={isDark ? '#374151' : '#e5e7eb'}
             />
-            <XAxis 
-              dataKey="month" 
+            <XAxis
+              dataKey="month"
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />
-            <YAxis 
+            <YAxis
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />

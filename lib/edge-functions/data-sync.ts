@@ -11,7 +11,7 @@ import { SecurityUtils } from '@/lib/security';
 // Initialize Supabase client for edge functions
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
+  process.env.SUPABASE_SERVICE_ROLE_KEY!,
 );
 
 // Data Sync Edge Function

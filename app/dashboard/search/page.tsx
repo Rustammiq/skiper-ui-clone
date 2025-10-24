@@ -1,11 +1,12 @@
-"use client";
-import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
-import { Search, FileText, Users, Euro, Clock, Filter, SortAsc, Bot, Sparkles, TrendingUp, MessageSquare, Lightbulb, Zap, Star, ArrowRight } from "lucide-react";
-import { useState, useEffect, useMemo, useCallback, Suspense } from "react";
-import { useTheme } from "../../../contexts/ThemeContext";
-import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { toast } from "sonner";
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
+import { ArrowRight, Bot, Clock, Euro, FileText, Filter, Lightbulb, MessageSquare, Search, SortAsc, Sparkles, Star, TrendingUp, Users, Zap } from 'lucide-react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { useTheme } from '../../../contexts/ThemeContext';
+import { useSearchParams } from 'next/navigation';
+import { AnimatePresence, motion } from 'framer-motion';
+import { toast } from 'sonner';
 
 function SearchPageContent() {
   return (
@@ -40,7 +41,7 @@ function SearchPageInner() {
       aiScore: 0.95,
       aiInsights: ['Hoge conversie kans', 'Klant heeft budget', 'Urgente deadline'],
       tags: ['webdesign', 'redesign', 'acme-corp'],
-      related: ['John Smith', 'E-commerce Platform']
+      related: ['John Smith', 'E-commerce Platform'],
     },
     {
       id: 2,
@@ -53,7 +54,7 @@ function SearchPageInner() {
       aiScore: 0.88,
       aiInsights: ['Actieve klant', 'Hoge waarde', 'Goede betalingsgeschiedenis'],
       tags: ['contactpersoon', 'acme-corp', 'hoog-waarde'],
-      related: ['Website Redesign Offerte', 'Factuur #2024-001']
+      related: ['Website Redesign Offerte', 'Factuur #2024-001'],
     },
     {
       id: 3,
@@ -66,7 +67,7 @@ function SearchPageInner() {
       aiScore: 0.92,
       aiInsights: ['Op tijd betaald', 'Geen problemen', 'Standaard betaling'],
       tags: ['betaald', 'website', 'development'],
-      related: ['John Smith', 'E-commerce Platform']
+      related: ['John Smith', 'E-commerce Platform'],
     },
     {
       id: 4,
@@ -79,8 +80,8 @@ function SearchPageInner() {
       aiScore: 0.85,
       aiInsights: ['Complex project', 'Goede voortgang', 'Risico op vertraging'],
       tags: ['e-commerce', 'development', 'in-progress'],
-      related: ['John Smith', 'Website Redesign Offerte']
-    }
+      related: ['John Smith', 'Website Redesign Offerte'],
+    },
   ], []);
 
   // AI-powered search suggestions
@@ -90,7 +91,7 @@ function SearchPageInner() {
     'Projecten met risico op vertraging',
     'Facturen die bijna vervallen',
     'Nieuwe leads uit de omgeving',
-    'Optimalisatie kansen voor bestaande projecten'
+    'Optimalisatie kansen voor bestaande projecten',
   ], []);
 
   // Add to recent searches with useCallback to prevent infinite loops
@@ -109,33 +110,30 @@ function SearchPageInner() {
       // Simulate AI-powered search
       setTimeout(() => {
         let filtered = mockResults;
-        
+
         if (searchMode === 'ai') {
           // AI-powered semantic search
-          filtered = mockResults.filter(item => 
-            item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          filtered = mockResults.filter(item => item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
             item.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase())) ||
-            item.aiInsights.some(insight => insight.toLowerCase().includes(searchQuery.toLowerCase()))
+            item.aiInsights.some(insight => insight.toLowerCase().includes(searchQuery.toLowerCase())),
           ).sort((a, b) => b.aiScore - a.aiScore);
-          
+
           // Generate AI suggestions based on search
-          const suggestions = aiSearchSuggestions.filter(suggestion => 
-            suggestion.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            searchQuery.toLowerCase().includes(suggestion.toLowerCase().split(' ')[0])
+          const suggestions = aiSearchSuggestions.filter(suggestion => suggestion.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            searchQuery.toLowerCase().includes(suggestion.toLowerCase().split(' ')[0]),
           ).slice(0, 3);
           setAiSuggestions(suggestions);
         } else {
           // Standard search
-          filtered = mockResults.filter(item => 
-            item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.description.toLowerCase().includes(searchQuery.toLowerCase())
+          filtered = mockResults.filter(item => item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            item.description.toLowerCase().includes(searchQuery.toLowerCase()),
           );
         }
-        
+
         setSearchResults(filtered);
         setIsLoading(false);
-        
+
         // Add to recent searches
         addToRecentSearches(searchQuery);
       }, searchMode === 'ai' ? 800 : 300);
@@ -180,9 +178,9 @@ function SearchPageInner() {
           <button
             onClick={() => setSearchMode(searchMode === 'ai' ? 'standard' : 'ai')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-              searchMode === 'ai' 
-                ? 'bg-primary text-white' 
-                : 'bg-white/10 text-secondary-white hover:bg-white/20'
+              searchMode === 'ai' ?
+                'bg-primary text-white' :
+                'bg-white/10 text-secondary-white hover:bg-white/20'
             }`}
           >
             <Bot className="h-4 w-4" />
@@ -194,14 +192,14 @@ function SearchPageInner() {
       </div>
 
       {/* AI Search Input */}
-      <Card className={`${theme === "dark" ? "bg-white/10 border-white/20" : "bg-white border-border"} backdrop-blur-md`}>
+      <Card className={`${theme === 'dark' ? 'bg-white/10 border-white/20' : 'bg-white border-border'} backdrop-blur-md`}>
         <CardContent className="p-6">
           <div className="space-y-4">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-secondary-white" />
               <input
                 type="text"
-                placeholder={searchMode === 'ai' ? "AI: Zoek met natuurlijke taal..." : "Zoek in offertes, klanten, facturen..."}
+                placeholder={searchMode === 'ai' ? 'AI: Zoek met natuurlijke taal...' : 'Zoek in offertes, klanten, facturen...'}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 rounded-lg border border-white/20 bg-white/10 text-foreground placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -287,7 +285,7 @@ function SearchPageInner() {
               </div>
             )}
           </div>
-          
+
           {searchResults.length > 0 ? (
             <div className="grid gap-4">
               {searchResults.map((result, index) => (
@@ -297,7 +295,7 @@ function SearchPageInner() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <Card className={`${theme === "dark" ? "bg-white/10 border-white/20" : "bg-white border-border"} backdrop-blur-md hover:bg-white/15 transition-all cursor-pointer group`}>
+                  <Card className={`${theme === 'dark' ? 'bg-white/10 border-white/20' : 'bg-white border-border'} backdrop-blur-md hover:bg-white/15 transition-all cursor-pointer group`}>
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between">
                         <div className="flex items-start gap-4 flex-1">
@@ -317,7 +315,7 @@ function SearchPageInner() {
                             <p className="text-secondary-white mb-3">
                               {result.description}
                             </p>
-                            
+
                             {/* AI Insights */}
                             {searchMode === 'ai' && result.aiInsights && (
                               <div className="mb-3">
@@ -387,7 +385,7 @@ function SearchPageInner() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <button 
+                          <button
                             className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                             aria-label="Bekijk details"
                             title="Bekijk details"
@@ -402,16 +400,16 @@ function SearchPageInner() {
               ))}
             </div>
           ) : (
-            <Card className={`${theme === "dark" ? "bg-white/10 border-white/20" : "bg-white border-border"} backdrop-blur-md`}>
+            <Card className={`${theme === 'dark' ? 'bg-white/10 border-white/20' : 'bg-white border-border'} backdrop-blur-md`}>
               <CardContent className="p-12 text-center">
                 <Search className="h-12 w-12 text-secondary-white mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-primary-white mb-2">
                   Geen resultaten gevonden
                 </h3>
                 <p className="text-secondary-white mb-4">
-                  {searchMode === 'ai' 
-                    ? 'Probeer een andere beschrijving of gebruik meer specifieke termen.'
-                    : 'Probeer andere zoektermen of controleer de spelling.'
+                  {searchMode === 'ai' ?
+                    'Probeer een andere beschrijving of gebruik meer specifieke termen.' :
+                    'Probeer andere zoektermen of controleer de spelling.'
                   }
                 </p>
                 {searchMode === 'ai' && (
@@ -438,7 +436,7 @@ function SearchPageInner() {
         <div className="space-y-6">
           {/* AI Search Suggestions */}
           {searchMode === 'ai' && (
-            <Card className={`${theme === "dark" ? "bg-gradient-to-r from-primary/20 to-blue-500/20 border-primary/30" : "bg-gradient-to-r from-primary/10 to-blue-500/10 border-primary/20"} backdrop-blur-md`}>
+            <Card className={`${theme === 'dark' ? 'bg-gradient-to-r from-primary/20 to-blue-500/20 border-primary/30' : 'bg-gradient-to-r from-primary/10 to-blue-500/10 border-primary/20'} backdrop-blur-md`}>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <Bot className="h-6 w-6 text-primary" />
@@ -463,16 +461,16 @@ function SearchPageInner() {
           )}
 
           {/* Default State */}
-          <Card className={`${theme === "dark" ? "bg-white/10 border-white/20" : "bg-white border-border"} backdrop-blur-md`}>
+          <Card className={`${theme === 'dark' ? 'bg-white/10 border-white/20' : 'bg-white border-border'} backdrop-blur-md`}>
             <CardContent className="p-12 text-center">
               <Search className="h-12 w-12 text-secondary-white mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-primary-white mb-2">
                 {searchMode === 'ai' ? 'AI Zoeken' : 'Zoek in je dashboard'}
               </h3>
               <p className="text-secondary-white">
-                {searchMode === 'ai' 
-                  ? 'Gebruik natuurlijke taal om te zoeken in je data met AI-powered semantische zoekfunctie.'
-                  : 'Voer een zoekterm in om te zoeken in offertes, klanten, facturen en projecten.'
+                {searchMode === 'ai' ?
+                  'Gebruik natuurlijke taal om te zoeken in je data met AI-powered semantische zoekfunctie.' :
+                  'Voer een zoekterm in om te zoeken in offertes, klanten, facturen en projecten.'
                 }
               </p>
             </CardContent>
@@ -495,6 +493,6 @@ export default function SearchPage() {
     }>
       <SearchPageContent />
     </Suspense>
-  )
+  );
 }
 

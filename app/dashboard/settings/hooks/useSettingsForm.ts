@@ -1,17 +1,17 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/app/providers';
 import { useToast } from './useToast';
 import { settingsService } from '../../../../lib/validation';
-import { NotificationSettings, AppearanceSettings, AIPersonalizationSettings } from '../../../../types/settings';
+import { AIPersonalizationSettings, AppearanceSettings, NotificationSettings } from '../../../../types/settings';
 
 export const useSettingsForm = () => {
   const { user } = useAuth();
   const toast = useToast();
-  
+
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  
+
   // Notification settings state
   const [notificationSettings, setNotificationSettings] = useState<NotificationSettings>({
     emailNotifications: true,
@@ -36,11 +36,11 @@ export const useSettingsForm = () => {
     predictiveAnalytics: false,
   });
 
-  const loadAllSettings = useCallback(async () => {
-    if (!user) return;
-    
+  const loadAllSettings = useCallback(async() => {
+    if (!user) {return;}
+
     setLoading(true);
-    
+
     try {
       // Load notification settings
       const notifResponse = await settingsService.getNotificationSettings(user.id);
@@ -75,21 +75,21 @@ export const useSettingsForm = () => {
   }, [user, loadAllSettings]);
 
   // Save notification settings
-  const saveNotificationSettings = useCallback(async (settings: NotificationSettings) => {
-    if (!user) return false;
-    
+  const saveNotificationSettings = useCallback(async(settings: NotificationSettings) => {
+    if (!user) {return false;}
+
     setSaving(true);
     const toastId = toast.loading('Notificatie instellingen opslaan...');
-    
+
     try {
       const { data, error } = await settingsService.updateNotificationSettings(user.id, settings);
-      
+
       if (error) {
         toast.dismiss(toastId);
         toast.error(`Fout bij opslaan: ${error}`);
         return false;
       }
-      
+
       setNotificationSettings(settings);
       setHasUnsavedChanges(false);
       toast.dismiss(toastId);
@@ -105,21 +105,21 @@ export const useSettingsForm = () => {
   }, [user, toast]);
 
   // Save appearance settings
-  const saveAppearanceSettings = useCallback(async (settings: AppearanceSettings) => {
-    if (!user) return false;
-    
+  const saveAppearanceSettings = useCallback(async(settings: AppearanceSettings) => {
+    if (!user) {return false;}
+
     setSaving(true);
     const toastId = toast.loading('Uiterlijk instellingen opslaan...');
-    
+
     try {
       const { data, error } = await settingsService.updateAppearanceSettings(user.id, settings);
-      
+
       if (error) {
         toast.dismiss(toastId);
         toast.error(`Fout bij opslaan: ${error}`);
         return false;
       }
-      
+
       setAppearanceSettings(settings);
       setHasUnsavedChanges(false);
       toast.dismiss(toastId);
@@ -135,21 +135,21 @@ export const useSettingsForm = () => {
   }, [user, toast]);
 
   // Save AI personalization settings
-  const saveAISettings = useCallback(async (settings: AIPersonalizationSettings) => {
-    if (!user) return false;
-    
+  const saveAISettings = useCallback(async(settings: AIPersonalizationSettings) => {
+    if (!user) {return false;}
+
     setSaving(true);
     const toastId = toast.loading('AI instellingen opslaan...');
-    
+
     try {
       const { data, error } = await settingsService.updateAIPersonalizationSettings(user.id, settings);
-      
+
       if (error) {
         toast.dismiss(toastId);
         toast.error(`Fout bij opslaan: ${error}`);
         return false;
       }
-      
+
       setAISettings(settings);
       setHasUnsavedChanges(false);
       toast.dismiss(toastId);

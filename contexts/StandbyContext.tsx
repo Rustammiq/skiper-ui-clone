@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
+import React, { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 interface StandbyContextType {
   isLocked: boolean;
@@ -37,7 +37,7 @@ export const StandbyProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const resetTimer = useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
+    if (timerRef.current) {clearTimeout(timerRef.current);}
     if (isStandbyEnabled) {
       timerRef.current = setTimeout(lockApp, inactivityTimeout);
     }
@@ -45,7 +45,7 @@ export const StandbyProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const isClient = typeof window !== 'undefined';
-    if (!isClient || isInitializedRef.current) return;
+    if (!isClient || isInitializedRef.current) {return;}
 
     isInitializedRef.current = true;
 
@@ -63,7 +63,7 @@ export const StandbyProvider = ({ children }: { children: ReactNode }) => {
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      if (timerRef.current) {clearTimeout(timerRef.current);}
       events.forEach(event => window.removeEventListener(event, handleActivity));
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
@@ -73,11 +73,9 @@ export const StandbyProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (isStandbyEnabled) {
       resetTimer();
-    } else {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
+    } else if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
   }, [isStandbyEnabled, inactivityTimeout, resetTimer]);
 
@@ -91,17 +89,17 @@ export const StandbyProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <StandbyContext.Provider value={{ 
-      isLocked, 
-      lockApp, 
-      unlockApp, 
+    <StandbyContext.Provider value={{
+      isLocked,
+      lockApp,
+      unlockApp,
       resetTimer,
       isStandbyEnabled,
       setStandbyEnabled: setIsStandbyEnabled,
       currentPin,
       setCurrentPin,
       inactivityTimeout,
-      setInactivityTimeout
+      setInactivityTimeout,
     }}>
       {children}
     </StandbyContext.Provider>

@@ -1,6 +1,7 @@
-"use client";
+'use client';
+
 import { memo } from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { Target, TrendingUp } from 'lucide-react';
 import { CustomTooltip } from './ChartUtils';
@@ -14,13 +15,13 @@ const data = [
   { week: 'Week 5', visitors: 1580, leads: 245, offers: 65, sales: 22 },
   { week: 'Week 6', visitors: 1650, leads: 260, offers: 72, sales: 25 },
   { week: 'Week 7', visitors: 1720, leads: 275, offers: 78, sales: 28 },
-  { week: 'Week 8', visitors: 1890, leads: 295, offers: 85, sales: 32 }
+  { week: 'Week 8', visitors: 1890, leads: 295, offers: 85, sales: 32 },
 ];
 
-const VISITORS_COLOR = "#8b5cf6";
-const LEADS_COLOR = "#3b82f6";
-const OFFERS_COLOR = "#10b981";
-const SALES_COLOR = "#f97316";
+const VISITORS_COLOR = '#8b5cf6';
+const LEADS_COLOR = '#3b82f6';
+const OFFERS_COLOR = '#10b981';
+const SALES_COLOR = '#f97316';
 
 function ConversionChart() {
   const { theme } = useTheme();
@@ -34,9 +35,9 @@ function ConversionChart() {
 
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
@@ -85,16 +86,16 @@ function ConversionChart() {
                 <stop offset="95%" stopColor={SALES_COLOR} stopOpacity={0}/>
               </linearGradient>
             </defs>
-            <CartesianGrid 
-              strokeDasharray="3 3" 
-              stroke={isDark ? '#374151' : '#e5e7eb'} 
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={isDark ? '#374151' : '#e5e7eb'}
             />
-            <XAxis 
-              dataKey="week" 
+            <XAxis
+              dataKey="week"
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />
-            <YAxis 
+            <YAxis
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />

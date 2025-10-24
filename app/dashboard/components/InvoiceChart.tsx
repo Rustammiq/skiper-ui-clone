@@ -1,7 +1,8 @@
-"use client";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+'use client';
+
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTheme } from '../../../contexts/ThemeContext';
-import { TrendingUp, DollarSign } from 'lucide-react';
+import { DollarSign, TrendingUp } from 'lucide-react';
 
 const data = [
   { month: 'Jan', revenue: 12450, invoices: 8 },
@@ -11,13 +12,13 @@ const data = [
   { month: 'May', revenue: 18750, invoices: 11 },
   { month: 'Jun', revenue: 25600, invoices: 18 },
   { month: 'Jul', revenue: 28900, invoices: 20 },
-  { month: 'Aug', revenue: 31200, invoices: 22 }
+  { month: 'Aug', revenue: 31200, invoices: 22 },
 ];
 
 export default function InvoiceChart() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  
+
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('nl-NL', {
       style: 'currency',
@@ -28,12 +29,12 @@ export default function InvoiceChart() {
   };
 
   const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
+    if (active && payload?.length) {
       return (
         <div className={`p-3 rounded-lg shadow-lg border ${
-          isDark 
-            ? 'bg-card border-border text-foreground' 
-            : 'bg-white border-border text-muted-foreground'
+          isDark ?
+            'bg-card border-border text-foreground' :
+            'bg-white border-border text-muted-foreground'
         }`}>
           <p className="font-semibold mb-2">{label}</p>
           <div className="space-y-1">
@@ -62,9 +63,9 @@ export default function InvoiceChart() {
 
   return (
     <div className={`chart-container rounded-xl p-6 border transition-all duration-300 hover:shadow-lg ${
-      isDark 
-        ? 'bg-card/50 border-border/30 hover:border-border/50' 
-        : 'bg-white border-border hover:border-border'
+      isDark ?
+        'bg-card/50 border-border/30 hover:border-border/50' :
+        'bg-white border-border hover:border-border'
     }`}>
       {/* Chart Header */}
       <div className="flex items-center justify-between mb-6">
@@ -95,39 +96,39 @@ export default function InvoiceChart() {
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-            <CartesianGrid 
-              strokeDasharray="3 3" 
-              stroke={isDark ? '#374151' : '#e5e7eb'} 
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={isDark ? '#374151' : '#e5e7eb'}
             />
-            <XAxis 
-              dataKey="month" 
+            <XAxis
+              dataKey="month"
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />
-            <YAxis 
+            <YAxis
               yAxisId="left"
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
               tickFormatter={(value) => `€${(value / 1000).toFixed(0)}k`}
             />
-            <YAxis 
+            <YAxis
               yAxisId="right"
               orientation="right"
               stroke={isDark ? '#9ca3af' : '#6b7280'}
               fontSize={12}
             />
             <Tooltip content={<CustomTooltip />} />
-            <Bar 
+            <Bar
               yAxisId="left"
-              dataKey="revenue" 
-              fill="#3b82f6" 
+              dataKey="revenue"
+              fill="#3b82f6"
               radius={[4, 4, 0, 0]}
               name="Revenue"
             />
-            <Bar 
+            <Bar
               yAxisId="right"
-              dataKey="invoices" 
-              fill="#10b981" 
+              dataKey="invoices"
+              fill="#10b981"
               radius={[4, 4, 0, 0]}
               name="Facturen"
             />

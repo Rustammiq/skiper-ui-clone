@@ -1,6 +1,7 @@
-"use client";
+'use client';
+
 import { useTheme } from '../../../contexts/ThemeContext';
-import { X, Download, Send, Edit, Eye, FileText, User, Calendar, Euro, CheckCircle, XCircle, Clock, Trash2 } from 'lucide-react';
+import { Calendar, CheckCircle, Clock, Download, Edit, Euro, Eye, FileText, Send, Trash2, User, X, XCircle } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 
 interface InvoiceDetailsModalProps {
@@ -20,15 +21,15 @@ export default function InvoiceDetailsModal({
   onEdit,
   onSend,
   onDownload,
-  onDelete
+  onDelete,
 }: InvoiceDetailsModalProps) {
   const { theme } = useTheme();
-  
-  if (!isOpen || !invoice) return null;
 
-  const cardClass = theme === 'dark'
-    ? 'bg-card border-border text-foreground'
-    : 'bg-white border-border text-black';
+  if (!isOpen || !invoice) {return null;}
+
+  const cardClass = theme === 'dark' ?
+    'bg-card border-border text-foreground' :
+    'bg-white border-border text-black';
 
   const statusColor = (status: string) => {
     switch (status) {
@@ -72,7 +73,7 @@ export default function InvoiceDetailsModal({
 
             <p className="text-muted-foreground text-sm mb-1">Klant</p>
             <p className="text-lg flex items-center gap-2 mb-4">
-              <User className="w-5 h-5 text-muted-foreground" /> 
+              <User className="w-5 h-5 text-muted-foreground" />
               {invoice.customers?.name || invoice.client}
             </p>
             {invoice.customers?.email && (
@@ -81,10 +82,10 @@ export default function InvoiceDetailsModal({
 
             <p className="text-muted-foreground text-sm mb-1">Totaalbedrag</p>
             <p className="text-2xl font-bold flex items-center gap-2 text-chart-2">
-              <Euro className="w-6 h-6" /> 
-              {new Intl.NumberFormat('nl-NL', { 
-                style: 'currency', 
-                currency: 'EUR' 
+              <Euro className="w-6 h-6" />
+              {new Intl.NumberFormat('nl-NL', {
+                style: 'currency',
+                currency: 'EUR',
               }).format(invoice.total)}
             </p>
           </div>
@@ -98,7 +99,7 @@ export default function InvoiceDetailsModal({
 
             <p className="text-muted-foreground text-sm mb-1">Aangemaakt op</p>
             <p className="text-lg flex items-center gap-2 mb-4">
-              <Calendar className="w-5 h-5 text-muted-foreground" /> 
+              <Calendar className="w-5 h-5 text-muted-foreground" />
               {new Date(invoice.created_at || invoice.createdDate).toLocaleDateString('nl-NL')}
             </p>
 
@@ -106,7 +107,7 @@ export default function InvoiceDetailsModal({
               <>
                 <p className="text-muted-foreground text-sm mb-1">Vervaldatum</p>
                 <p className="text-lg flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-muted-foreground" /> 
+                  <Clock className="w-5 h-5 text-muted-foreground" />
                   {new Date(invoice.due_date || invoice.dueDate).toLocaleDateString('nl-NL')}
                 </p>
               </>
@@ -157,15 +158,15 @@ export default function InvoiceDetailsModal({
                       </td>
                       <td className="text-center py-3 px-4">{item.quantity}</td>
                       <td className="text-right py-3 px-4">
-                        {new Intl.NumberFormat('nl-NL', { 
-                          style: 'currency', 
-                          currency: 'EUR' 
+                        {new Intl.NumberFormat('nl-NL', {
+                          style: 'currency',
+                          currency: 'EUR',
                         }).format(item.price)}
                       </td>
                       <td className="text-right py-3 px-4 font-medium">
-                        {new Intl.NumberFormat('nl-NL', { 
-                          style: 'currency', 
-                          currency: 'EUR' 
+                        {new Intl.NumberFormat('nl-NL', {
+                          style: 'currency',
+                          currency: 'EUR',
                         }).format(item.total)}
                       </td>
                     </tr>
@@ -179,9 +180,9 @@ export default function InvoiceDetailsModal({
                       Totaal:
                     </td>
                     <td className="text-right py-3 px-4 font-bold text-lg">
-                      {new Intl.NumberFormat('nl-NL', { 
-                        style: 'currency', 
-                        currency: 'EUR' 
+                      {new Intl.NumberFormat('nl-NL', {
+                        style: 'currency',
+                        currency: 'EUR',
                       }).format(invoice.total)}
                     </td>
                   </tr>
@@ -225,7 +226,7 @@ export default function InvoiceDetailsModal({
               Bewerken
             </button>
           )}
-          
+
           {onSend && invoice.status !== 'sent' && invoice.status !== 'paid' && (
             <button
               onClick={() => onSend(invoice)}
@@ -235,7 +236,7 @@ export default function InvoiceDetailsModal({
               Verzenden
             </button>
           )}
-          
+
           {onDownload && (
             <button
               onClick={() => onDownload(invoice)}
@@ -245,7 +246,7 @@ export default function InvoiceDetailsModal({
               Downloaden
             </button>
           )}
-          
+
           {onDelete && (
             <button
               onClick={onDelete}
@@ -255,7 +256,7 @@ export default function InvoiceDetailsModal({
               Verwijderen
             </button>
           )}
-          
+
           <button
             onClick={onClose}
             className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-card hover:bg-card text-foreground"

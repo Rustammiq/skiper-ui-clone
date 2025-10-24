@@ -75,7 +75,7 @@ class AICodeReviewer {
   private constructor() {
     this.repository = process.env.GITHUB_REPOSITORY_NAME || 'skiper-ui-clone';
     this.owner = process.env.GITHUB_REPOSITORY_OWNER || 'innovars_lab';
-    
+
     const token = process.env.GITHUB_TOKEN;
     if (token) {
       this.octokit = new Octokit({ auth: token });
@@ -201,7 +201,7 @@ Format your response as JSON with the following structure:
       // Parse AI response
       try {
         const analysis = JSON.parse(response.content);
-        
+
         // Process comments
         if (analysis.comments) {
           for (const comment of analysis.comments) {
@@ -246,7 +246,7 @@ Format your response as JSON with the following structure:
         qualityScore = analysis.qualityScore || 100;
       } catch (parseError) {
         logger.error('Failed to parse AI analysis response', 'ai-reviewer', parseError);
-        
+
         // Fallback: create a general comment
         comments.push({
           path: filename,
@@ -256,10 +256,9 @@ Format your response as JSON with the following structure:
           severity: 'low',
         });
       }
-
     } catch (error) {
       logger.error(`Failed to analyze file ${filename}`, 'ai-reviewer', error);
-      
+
       comments.push({
         path: filename,
         line: 1,
@@ -277,7 +276,7 @@ Format your response as JSON with the following structure:
     allComments: ReviewComment[],
     allSecurityIssues: SecurityIssue[],
     allPerformanceIssues: PerformanceIssue[],
-    averageQualityScore: number
+    averageQualityScore: number,
   ): Promise<string> {
     try {
       const summaryPrompt = `Generate a comprehensive code review summary for pull request #${prData.number}:
@@ -319,7 +318,7 @@ Keep it concise but comprehensive.`;
   private generateSuggestions(
     allComments: ReviewComment[],
     allSecurityIssues: SecurityIssue[],
-    allPerformanceIssues: PerformanceIssue[]
+    allPerformanceIssues: PerformanceIssue[],
   ): string[] {
     const suggestions: string[] = [];
 
@@ -374,14 +373,14 @@ Keep it concise but comprehensive.`;
 
       // Analyze each file
       for (const file of prData.files) {
-        if (file.status === 'removed') continue;
+        if (file.status === 'removed') {continue;}
 
         // For now, we'll analyze based on patch content
         // In a real implementation, you'd fetch the full file content
         const fileContent = file.patch || '// File content not available for analysis';
-        
+
         const analysis = await this.analyzeCodeFile(file.filename, fileContent, file.patch);
-        
+
         allComments.push(...analysis.comments);
         allSecurityIssues.push(...analysis.securityIssues);
         allPerformanceIssues.push(...analysis.performanceIssues);
@@ -389,9 +388,9 @@ Keep it concise but comprehensive.`;
       }
 
       // Calculate average quality score
-      const averageQualityScore = qualityScores.length > 0 
-        ? Math.round(qualityScores.reduce((sum, score) => sum + score, 0) / qualityScores.length)
-        : 100;
+      const averageQualityScore = qualityScores.length > 0 ?
+        Math.round(qualityScores.reduce((sum, score) => sum + score, 0) / qualityScores.length) :
+        100;
 
       // Generate summary and suggestions
       const summary = await this.generateReviewSummary(
@@ -399,13 +398,13 @@ Keep it concise but comprehensive.`;
         allComments,
         allSecurityIssues,
         allPerformanceIssues,
-        averageQualityScore
+        averageQualityScore,
       );
 
       const suggestions = this.generateSuggestions(
         allComments,
         allSecurityIssues,
-        allPerformanceIssues
+        allPerformanceIssues,
       );
 
       // Determine review status
@@ -463,15 +462,15 @@ ${review.summary}
 - **Performance Issues**: ${review.performanceIssues.length}
 
 ### 🔒 Security Issues
-${review.securityIssues.length > 0 
-  ? review.securityIssues.map(issue => `- **${issue.severity.toUpperCase()}**: ${issue.description}`).join('\n')
-  : 'No security issues found ✅'
+${review.securityIssues.length > 0 ?
+    review.securityIssues.map(issue => `- **${issue.severity.toUpperCase()}**: ${issue.description}`).join('\n') :
+    'No security issues found ✅'
 }
 
 ### ⚡ Performance Issues
-${review.performanceIssues.length > 0 
-  ? review.performanceIssues.map(issue => `- **${issue.impact.toUpperCase()}**: ${issue.description}`).join('\n')
-  : 'No performance issues found ✅'
+${review.performanceIssues.length > 0 ?
+    review.performanceIssues.map(issue => `- **${issue.impact.toUpperCase()}**: ${issue.description}`).join('\n') :
+    'No performance issues found ✅'
 }
 
 ### 💡 Suggestions

@@ -1,21 +1,22 @@
-"use client";
-import { useState, useEffect } from 'react';
-import DashboardCard from "../components/DashboardCard";
-import InvoiceForm from "../components/InvoiceForm";
-import InvoiceDetailsModal from "../components/InvoiceDetailsModal";
-import { 
-  FileText, Euro, CheckCircle, Clock, AlertTriangle, Send, Plus, Search, 
-  Brain, MessageCircle, Download, RefreshCw, Zap, TrendingUp, Bot, Edit, Eye, Trash2
+'use client';
+
+import { useEffect, useState } from 'react';
+import DashboardCard from '../components/DashboardCard';
+import InvoiceForm from '../components/InvoiceForm';
+import InvoiceDetailsModal from '../components/InvoiceDetailsModal';
+import {
+  AlertTriangle, Bot, Brain, CheckCircle, Clock, Download, Edit, Euro,
+  Eye, FileText, MessageCircle, Plus, RefreshCw, Search, Send, Trash2, TrendingUp, Zap,
 } from 'lucide-react';
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { InvoicePageSkeleton } from "@/components/ui/page-skeleton";
-import { toast } from "sonner";
-import { quoteEmailService } from "@/lib/email/quote-email-service";
-import { whatsappService } from "@/lib/whatsapp/whatsapp-service";
-import { customerDatabaseService } from "@/lib/database/customer-database";
-import { Invoice, InvoiceItem } from "@/types/database";
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { InvoicePageSkeleton } from '@/components/ui/page-skeleton';
+import { toast } from 'sonner';
+import { quoteEmailService } from '@/lib/email/quote-email-service';
+import { whatsappService } from '@/lib/whatsapp/whatsapp-service';
+import { customerDatabaseService } from '@/lib/database/customer-database';
+import { Invoice, InvoiceItem } from '@/types/database';
 
 export default function FacturatiePage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -28,7 +29,7 @@ export default function FacturatiePage() {
   const [editingInvoice, setEditingInvoice] = useState<Invoice | null>(null);
 
   // Load data from API
-  const loadInvoices = async () => {
+  const loadInvoices = async() => {
     setIsLoading(true);
     try {
       const response = await fetch('/api/invoices');
@@ -46,7 +47,7 @@ export default function FacturatiePage() {
     }
   };
 
-  const loadCustomers = async () => {
+  const loadCustomers = async() => {
     try {
       const customersData = await customerDatabaseService.getCustomers();
       setCustomers(customersData);
@@ -71,16 +72,15 @@ export default function FacturatiePage() {
     paidAmount: invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0),
     pendingAmount: invoices.filter(i => ['pending', 'overdue'].includes(i.status)).reduce((sum, i) => sum + i.amount, 0),
     aiGenerated: invoices.filter(i => i.ai_generated).length,
-    avgConfidence: invoices.filter(i => i.ai_generated && i.confidence).length > 0 
-      ? Math.round(invoices.filter(i => i.ai_generated && i.confidence).reduce((sum, i) => sum + (i.confidence || 0), 0) / invoices.filter(i => i.ai_generated && i.confidence).length * 100)
-      : 0
+    avgConfidence: invoices.filter(i => i.ai_generated && i.confidence).length > 0 ?
+      Math.round(invoices.filter(i => i.ai_generated && i.confidence).reduce((sum, i) => sum + (i.confidence || 0), 0) / invoices.filter(i => i.ai_generated && i.confidence).length * 100) :
+      0,
   };
 
   // Filter invoices based on search term
-  const filteredInvoices = invoices.filter(invoice => 
-    invoice.invoice_number.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  const filteredInvoices = invoices.filter(invoice => invoice.invoice_number.toLowerCase().includes(searchTerm.toLowerCase()) ||
     invoice.customer?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    invoice.title?.toLowerCase().includes(searchTerm.toLowerCase())
+    invoice.title?.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   // Consistent number formatting to prevent hydration errors
@@ -89,11 +89,11 @@ export default function FacturatiePage() {
   };
 
   // Invoice form handlers
-  const handleSaveInvoice = async (invoiceData: any) => {
+  const handleSaveInvoice = async(invoiceData: any) => {
     try {
       const url = editingInvoice ? `/api/invoices/${editingInvoice.id}` : '/api/invoices';
       const method = editingInvoice ? 'PUT' : 'POST';
-      
+
       const response = await fetch(url, {
         method,
         headers: {
@@ -126,9 +126,9 @@ export default function FacturatiePage() {
     setIsDetailsOpen(true);
   };
 
-  const handleDeleteInvoice = async (invoice: Invoice) => {
-    if (!confirm('Weet je zeker dat je deze factuur wilt verwijderen?')) return;
-    
+  const handleDeleteInvoice = async(invoice: Invoice) => {
+    if (!confirm('Weet je zeker dat je deze factuur wilt verwijderen?')) {return;}
+
     try {
       const response = await fetch(`/api/invoices/${invoice.id}`, {
         method: 'DELETE',
@@ -149,10 +149,10 @@ export default function FacturatiePage() {
   };
 
   // AI Actions
-  const handleSendReminder = async (invoice: Invoice) => {
+  const handleSendReminder = async(invoice: Invoice) => {
     try {
       const customer = customers.find(c => c.id === invoice.customer_id);
-      if (!customer) return;
+      if (!customer) {return;}
 
       if (invoice.status === 'overdue') {
         // Send overdue reminder
@@ -171,7 +171,7 @@ export default function FacturatiePage() {
     }
   };
 
-  const handleSendInvoice = async (invoice: Invoice) => {
+  const handleSendInvoice = async(invoice: Invoice) => {
     try {
       const customer = customers.find(c => c.id === invoice.customer_id);
       if (!customer?.email) {
@@ -188,7 +188,7 @@ export default function FacturatiePage() {
           name: customer.name,
           email: customer.email,
           phone: customer.phone || '',
-          company: customer.company || ''
+          company: customer.company || '',
         },
         items: (invoice.items || []).map(item => ({
           id: Math.random().toString(36).substr(2, 9),
@@ -196,7 +196,7 @@ export default function FacturatiePage() {
           quantity: item.quantity,
           unitPrice: item.price,
           totalPrice: item.total,
-          category: 'service'
+          category: 'service',
         })),
         subtotal: invoice.subtotal || (invoice.amount / 1.21),
         vatRate: invoice.vat_rate || 0.21,
@@ -205,7 +205,7 @@ export default function FacturatiePage() {
         validUntil: invoice.due_date,
         terms: ['Betaling binnen 14 dagen na factuur', 'Bij late betaling worden rentekosten in rekening gebracht'],
         generatedAt: invoice.created_at,
-        confidence: invoice.confidence || 0.8
+        confidence: invoice.confidence || 0.8,
       };
 
       const success = await quoteEmailService.sendQuoteEmail(invoiceData, 'quote-sent');
@@ -220,13 +220,13 @@ export default function FacturatiePage() {
     }
   };
 
-  const handleAIGenerateInvoice = async (invoiceId: string) => {
+  const handleAIGenerateInvoice = async(invoiceId: string) => {
     try {
       const invoice = invoices.find(i => i.id === invoiceId);
-      if (!invoice) return;
+      if (!invoice) {return;}
 
       const customer = customers.find(c => c.id === invoice.customer_id);
-      if (!customer) return;
+      if (!customer) {return;}
 
       // Simulate AI invoice generation
       const updatedInvoice = {
@@ -235,8 +235,8 @@ export default function FacturatiePage() {
         confidence: 0.9 + Math.random() * 0.1,
         items: [
           { name: 'AI gegenereerd item 1', description: 'Beschrijving van AI item 1', quantity: 1, price: invoice.amount * 0.4, total: invoice.amount * 0.4 },
-          { name: 'AI gegenereerd item 2', description: 'Beschrijving van AI item 2', quantity: 1, price: invoice.amount * 0.6, total: invoice.amount * 0.6 }
-        ]
+          { name: 'AI gegenereerd item 2', description: 'Beschrijving van AI item 2', quantity: 1, price: invoice.amount * 0.6, total: invoice.amount * 0.6 },
+        ],
       };
 
       const response = await fetch(`/api/invoices/${invoiceId}`, {
@@ -346,9 +346,9 @@ export default function FacturatiePage() {
             />
           </div>
 
-          <Button 
+          <Button
             variant="outline"
-            onClick={async () => {
+            onClick={async() => {
               setIsLoading(true);
               try {
                 // Simulate AI analysis
@@ -371,8 +371,8 @@ export default function FacturatiePage() {
             <span className="hidden sm:inline">AI Analyse</span>
             <span className="sm:hidden">AI</span>
           </Button>
-          
-          <Button 
+
+          <Button
             onClick={() => {
               setEditingInvoice(null);
               setIsFormOpen(true);
@@ -450,7 +450,7 @@ export default function FacturatiePage() {
             Facturen Lijst ({filteredInvoices.length})
           </h3>
         </div>
-        
+
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-accent/80">
@@ -503,7 +503,7 @@ export default function FacturatiePage() {
                     <div className="space-y-1">
                       {invoice.ai_generated && (
                         <div className="flex items-center gap-2">
-                          <Badge variant={invoice.confidence && invoice.confidence > 0.8 ? "default" : "secondary"} className="text-xs">
+                          <Badge variant={invoice.confidence && invoice.confidence > 0.8 ? 'default' : 'secondary'} className="text-xs">
                             {invoice.confidence ? `${(invoice.confidence * 100).toFixed(0)}% confidence` : 'AI Generated'}
                           </Badge>
                         </div>

@@ -1,8 +1,9 @@
-"use client";
-import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card";
-import { Bot, Settings, Play, TestTube, Zap, Brain, Code, Shield, CheckCircle, AlertCircle, Clock } from "lucide-react";
-import { useState } from "react";
-import ModelConfigModal from "../components/ModelConfigModal";
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
+import { AlertCircle, Bot, Brain, CheckCircle, Clock, Code, Play, Settings, Shield, TestTube, Zap } from 'lucide-react';
+import { useState } from 'react';
+import ModelConfigModal from '../components/ModelConfigModal';
 import { logger } from '../../../utils/helpers/logger';
 import { geminiService } from '../../../lib/ai';
 
@@ -20,7 +21,7 @@ interface Model {
 
 export default function ModelsPage() {
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
-  const [testPrompt, setTestPrompt] = useState("Write a simple React component that displays a counter");
+  const [testPrompt, setTestPrompt] = useState('Write a simple React component that displays a counter');
   const [testResult, setTestResult] = useState<string | null>(null);
   const [isTesting, setIsTesting] = useState(false);
   const [configModalOpen, setConfigModalOpen] = useState(false);
@@ -28,60 +29,60 @@ export default function ModelsPage() {
 
   const models: Model[] = [
     {
-      id: "mistral-magistral",
-      name: "Mistral Magistral-Small-2509",
-      provider: "Mistral AI",
-      endpoint: "http://127.0.0.1:1234/v1",
-      status: "active",
-      capabilities: ["Code Generation", "Debugging", "Real-time Assistance", "Multi-language Support"],
-      description: "Efficient model for real-time code assistance and debugging. Great balance between speed and quality.",
-      lastUsed: "2 minutes ago",
-      responseTime: 1.2
+      id: 'mistral-magistral',
+      name: 'Mistral Magistral-Small-2509',
+      provider: 'Mistral AI',
+      endpoint: 'http://127.0.0.1:1234/v1',
+      status: 'active',
+      capabilities: ['Code Generation', 'Debugging', 'Real-time Assistance', 'Multi-language Support'],
+      description: 'Efficient model for real-time code assistance and debugging. Great balance between speed and quality.',
+      lastUsed: '2 minutes ago',
+      responseTime: 1.2,
     },
     {
-      id: "qwen2.5-coder-7b-instruct-mlx",
-      name: "Qwen2.5-14B-Instruct",
-      provider: "Alibaba Cloud",
-      endpoint: "http://127.0.0.1:1234/v1",
-      status: "active",
-      capabilities: ["Complex Analysis", "Code Refactoring", "Architecture Design", "Large Codebases"],
-      description: "Powerful model for complex code analysis and refactoring. Excellent for understanding large codebases.",
-      lastUsed: "5 minutes ago",
-      responseTime: 2.8
+      id: 'qwen2.5-coder-7b-instruct-mlx',
+      name: 'Qwen2.5-14B-Instruct',
+      provider: 'Alibaba Cloud',
+      endpoint: 'http://127.0.0.1:1234/v1',
+      status: 'active',
+      capabilities: ['Complex Analysis', 'Code Refactoring', 'Architecture Design', 'Large Codebases'],
+      description: 'Powerful model for complex code analysis and refactoring. Excellent for understanding large codebases.',
+      lastUsed: '5 minutes ago',
+      responseTime: 2.8,
     },
     {
-      id: "qwen/qwen3-vl-4b",
-      name: "Qwen3-4B-Thinking-2507",
-      provider: "Alibaba Cloud",
-      endpoint: "http://127.0.0.1:1234/v1",
-      status: "active",
-      capabilities: ["Advanced Reasoning", "Step-by-step Thinking", "Problem Solving", "Code Analysis"],
-      description: "Advanced reasoning model with step-by-step thinking capabilities. Excellent for complex problem solving and detailed code analysis.",
-      lastUsed: "1 minute ago",
-      responseTime: 2.1
+      id: 'qwen/qwen3-vl-4b',
+      name: 'Qwen3-4B-Thinking-2507',
+      provider: 'Alibaba Cloud',
+      endpoint: 'http://127.0.0.1:1234/v1',
+      status: 'active',
+      capabilities: ['Advanced Reasoning', 'Step-by-step Thinking', 'Problem Solving', 'Code Analysis'],
+      description: 'Advanced reasoning model with step-by-step thinking capabilities. Excellent for complex problem solving and detailed code analysis.',
+      lastUsed: '1 minute ago',
+      responseTime: 2.1,
     },
     {
-      id: "deepseek-coder-33b",
-      name: "DeepSeek-Coder-33B-Instruct",
-      provider: "DeepSeek",
-      endpoint: "http://127.0.0.1:1234/v1",
-      status: "active",
-      capabilities: ["Code Generation", "Code Completion", "Bug Fixing", "Code Review", "Multi-language Support"],
-      description: "Large-scale coding model specialized in code generation, completion, and debugging. Excellent for complex programming tasks and code optimization.",
-      lastUsed: "30 seconds ago",
-      responseTime: 3.2
+      id: 'deepseek-coder-33b',
+      name: 'DeepSeek-Coder-33B-Instruct',
+      provider: 'DeepSeek',
+      endpoint: 'http://127.0.0.1:1234/v1',
+      status: 'active',
+      capabilities: ['Code Generation', 'Code Completion', 'Bug Fixing', 'Code Review', 'Multi-language Support'],
+      description: 'Large-scale coding model specialized in code generation, completion, and debugging. Excellent for complex programming tasks and code optimization.',
+      lastUsed: '30 seconds ago',
+      responseTime: 3.2,
     },
     {
-      id: "gemini-pro",
-      name: "Google Gemini 2.0 Flash",
-      provider: "Google",
-      endpoint: "https://generativelanguage.googleapis.com/v1beta",
-      status: geminiService.isConfigured() ? "active" : "inactive",
-      capabilities: ["Code Generation", "Code Refactoring", "Debugging", "Code Explanation", "Performance Optimization", "Test Generation"],
-      description: "Advanced AI model for comprehensive code assistance, debugging, and optimization. Powered by Gemini 2.0 Flash.",
-      lastUsed: geminiService.isConfigured() ? "Just now" : "Not configured",
-      responseTime: geminiService.isConfigured() ? 2.1 : 3.5
-    }
+      id: 'gemini-pro',
+      name: 'Google Gemini 2.0 Flash',
+      provider: 'Google',
+      endpoint: 'https://generativelanguage.googleapis.com/v1beta',
+      status: geminiService.isConfigured() ? 'active' : 'inactive',
+      capabilities: ['Code Generation', 'Code Refactoring', 'Debugging', 'Code Explanation', 'Performance Optimization', 'Test Generation'],
+      description: 'Advanced AI model for comprehensive code assistance, debugging, and optimization. Powered by Gemini 2.0 Flash.',
+      lastUsed: geminiService.isConfigured() ? 'Just now' : 'Not configured',
+      responseTime: geminiService.isConfigured() ? 2.1 : 3.5,
+    },
   ];
 
   const getStatusIcon = (status: string) => {
@@ -100,17 +101,17 @@ export default function ModelsPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return "bg-chart-2/10 border-green-500/20 text-chart-2";
+        return 'bg-chart-2/10 border-green-500/20 text-chart-2';
       case 'testing':
-        return "bg-yellow-500/10 border-yellow-500/20 text-yellow-400";
+        return 'bg-yellow-500/10 border-yellow-500/20 text-yellow-400';
       case 'inactive':
-        return "bg-red-500/10 border-red-500/20 text-red-400";
+        return 'bg-red-500/10 border-red-500/20 text-red-400';
       default:
-        return "bg-background0/10 border-border/20 text-muted-foreground";
+        return 'bg-background0/10 border-border/20 text-muted-foreground';
     }
   };
 
-  const testModel = async (modelId: string) => {
+  const testModel = async(modelId: string) => {
     setIsTesting(true);
     setTestResult(null);
 
@@ -123,7 +124,7 @@ export default function ModelsPage() {
           prompt: testPrompt,
           language: 'javascript',
           temperature: 0.3,
-          maxTokens: 1000
+          maxTokens: 1000,
         });
       } else {
         // Use mock response for other models or when Gemini is not configured
@@ -156,7 +157,7 @@ export default Counter;`;
 
       setTestResult(response);
     } catch (error) {
-      setTestResult("Error testing model: " + (error instanceof Error ? error.message : String(error)));
+      setTestResult(`Error testing model: ${error instanceof Error ? error.message : String(error)}`);
     } finally {
       setIsTesting(false);
     }
@@ -168,7 +169,7 @@ export default Counter;`;
   };
 
   const handleSaveConfig = (config: any) => {
-    logger.info("Saving config for model", 'models', { configModelId, config });
+    logger.info('Saving config for model', 'models', { configModelId, config });
     // Here you would save the configuration to your backend
     setConfigModalOpen(false);
     setConfigModelId(null);
@@ -319,7 +320,7 @@ export default Counter;`;
                 ) : (
                   <Play className="h-4 w-4" />
                 )}
-                {isTesting ? "Testing..." : "Run Test"}
+                {isTesting ? 'Testing...' : 'Run Test'}
               </button>
               <button
                 onClick={() => setTestResult(null)}
@@ -368,7 +369,7 @@ export default Counter;`;
       {configModalOpen && configModelId && (
         <ModelConfigModal
           modelId={configModelId}
-          modelName={models.find(m => m.id === configModelId)?.name || ""}
+          modelName={models.find(m => m.id === configModelId)?.name || ''}
           isOpen={configModalOpen}
           onClose={() => {
             setConfigModalOpen(false);

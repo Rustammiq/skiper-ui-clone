@@ -40,19 +40,19 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
       '100 quotes & invoices',
       '25 projects',
       '1,000 AI requests/month',
-      'Basic support'
+      'Basic support',
     ],
     limits: {
       customers: 50,
       quotes: 100,
       invoices: 100,
       projects: 25,
-      aiRequests: 1000
+      aiRequests: 1000,
     },
     stripePriceIds: {
       monthly: '',
-      yearly: ''
-    }
+      yearly: '',
+    },
   },
   {
     id: 'starter',
@@ -65,19 +65,19 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
       '100 projects',
       '10,000 AI requests/month',
       'Email support',
-      'Advanced analytics'
+      'Advanced analytics',
     ],
     limits: {
       customers: 500,
       quotes: -1, // unlimited
       invoices: -1,
       projects: 100,
-      aiRequests: 10000
+      aiRequests: 10000,
     },
     stripePriceIds: {
       monthly: process.env.STRIPE_STARTER_MONTHLY_PRICE_ID || '',
-      yearly: process.env.STRIPE_STARTER_YEARLY_PRICE_ID || ''
-    }
+      yearly: process.env.STRIPE_STARTER_YEARLY_PRICE_ID || '',
+    },
   },
   {
     id: 'professional',
@@ -91,19 +91,19 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
       '50,000 AI requests/month',
       'Priority support',
       'Custom integrations',
-      'Advanced reporting'
+      'Advanced reporting',
     ],
     limits: {
       customers: -1,
       quotes: -1,
       invoices: -1,
       projects: -1,
-      aiRequests: 50000
+      aiRequests: 50000,
     },
     stripePriceIds: {
       monthly: process.env.STRIPE_PROFESSIONAL_MONTHLY_PRICE_ID || '',
-      yearly: process.env.STRIPE_PROFESSIONAL_YEARLY_PRICE_ID || ''
-    }
+      yearly: process.env.STRIPE_PROFESSIONAL_YEARLY_PRICE_ID || '',
+    },
   },
   {
     id: 'enterprise',
@@ -116,20 +116,20 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
       'Dedicated support',
       'Custom SLA',
       'On-premise deployment option',
-      'Advanced security features'
+      'Advanced security features',
     ],
     limits: {
       customers: -1,
       quotes: -1,
       invoices: -1,
       projects: -1,
-      aiRequests: -1
+      aiRequests: -1,
     },
     stripePriceIds: {
       monthly: process.env.STRIPE_ENTERPRISE_MONTHLY_PRICE_ID || '',
-      yearly: process.env.STRIPE_ENTERPRISE_YEARLY_PRICE_ID || ''
-    }
-  }
+      yearly: process.env.STRIPE_ENTERPRISE_YEARLY_PRICE_ID || '',
+    },
+  },
 ];
 
 export class SubscriptionService {
@@ -140,7 +140,7 @@ export class SubscriptionService {
     userId: string,
     planId: string,
     billingCycle: 'monthly' | 'yearly' = 'monthly',
-    paymentMethodId?: string
+    paymentMethodId?: string,
   ) {
     try {
       const plan = SUBSCRIPTION_PLANS.find(p => p.id === planId);
@@ -169,7 +169,7 @@ export class SubscriptionService {
         customer = await stripe.customers.create({
           email: userData.email,
           name: userData.name,
-          metadata: { userId }
+          metadata: { userId },
         });
       }
 
@@ -185,8 +185,8 @@ export class SubscriptionService {
         metadata: {
           userId,
           planId,
-          billingCycle
-        }
+          billingCycle,
+        },
       };
 
       if (paymentMethodId) {
@@ -208,19 +208,19 @@ export class SubscriptionService {
           current_period_start: new Date(subscription.current_period_start * 1000),
           current_period_end: new Date(subscription.current_period_end * 1000),
           usage_limits: plan.limits,
-          updated_at: new Date()
+          updated_at: new Date(),
         });
 
       logger.info('Subscription created', 'subscription-service', {
         userId,
         planId,
-        subscriptionId: subscription.id
+        subscriptionId: subscription.id,
       });
 
       return {
         subscription,
         plan,
-        customer
+        customer,
       };
     } catch (error) {
       logger.error('Failed to create subscription', 'subscription-service', { error, userId, planId });
@@ -234,7 +234,7 @@ export class SubscriptionService {
   static async updateSubscription(
     userId: string,
     newPlanId: string,
-    newBillingCycle?: 'monthly' | 'yearly'
+    newBillingCycle?: 'monthly' | 'yearly',
   ) {
     try {
       const currentSub = await this.getUserSubscription(userId);
@@ -255,13 +255,13 @@ export class SubscriptionService {
       await stripe.subscriptions.update(subscription.id, {
         items: [{
           id: subscription.items.data[0].id,
-          price: newPriceId
+          price: newPriceId,
         }],
         metadata: {
           userId,
           planId: newPlanId,
-          billingCycle
-        }
+          billingCycle,
+        },
       });
 
       // Update database
@@ -271,14 +271,14 @@ export class SubscriptionService {
           plan_name: newPlanId,
           plan_type: billingCycle,
           usage_limits: newPlan.limits,
-          updated_at: new Date()
+          updated_at: new Date(),
         })
         .eq('user_id', userId);
 
       logger.info('Subscription updated', 'subscription-service', {
         userId,
         oldPlan: currentSub.plan_name,
-        newPlan: newPlanId
+        newPlan: newPlanId,
       });
 
       return { subscription, plan: newPlan };
@@ -299,7 +299,7 @@ export class SubscriptionService {
       }
 
       await stripe.subscriptions.update(currentSub.stripe_subscription_id, {
-        cancel_at_period_end: cancelAtPeriodEnd
+        cancel_at_period_end: cancelAtPeriodEnd,
       });
 
       // Update database
@@ -307,14 +307,14 @@ export class SubscriptionService {
         .from('subscriptions')
         .update({
           cancel_at_period_end: cancelAtPeriodEnd,
-          updated_at: new Date()
+          updated_at: new Date(),
         })
         .eq('user_id', userId);
 
       logger.info('Subscription cancelled', 'subscription-service', {
         userId,
         cancelAtPeriodEnd,
-        subscriptionId: currentSub.stripe_subscription_id
+        subscriptionId: currentSub.stripe_subscription_id,
       });
 
       return { success: true };
@@ -360,16 +360,16 @@ export class SubscriptionService {
       const limits = subscription?.usage_limits || SUBSCRIPTION_PLANS[0].limits;
       const limit = limits[resourceType];
 
-      if (limit === -1) return true; // Unlimited
+      if (limit === -1) {return true;} // Unlimited
 
       // Check current usage via database function
       const { data, error } = await supabaseAdmin
         .rpc('check_subscription_limits', {
           user_uuid: userId,
-          resource_type: resourceType
+          resource_type: resourceType,
         });
 
-      if (error) throw error;
+      if (error) {throw error;}
 
       return data as boolean;
     } catch (error) {
@@ -384,7 +384,7 @@ export class SubscriptionService {
   static getAvailablePlans() {
     return SUBSCRIPTION_PLANS.map(plan => ({
       ...plan,
-      stripePriceIds: undefined // Don't expose to frontend
+      stripePriceIds: undefined, // Don't expose to frontend
     }));
   }
 
@@ -423,7 +423,7 @@ export class SubscriptionService {
   }
 
   private static async handleSubscriptionChange(subscription: any) {
-    const userId = subscription.metadata.userId;
+    const { userId } = subscription.metadata;
 
     await supabaseAdmin
       .from('subscriptions')
@@ -432,31 +432,31 @@ export class SubscriptionService {
         current_period_start: new Date(subscription.current_period_start * 1000),
         current_period_end: new Date(subscription.current_period_end * 1000),
         cancel_at_period_end: subscription.cancel_at_period_end,
-        updated_at: new Date()
+        updated_at: new Date(),
       })
       .eq('stripe_subscription_id', subscription.id);
 
     logger.info('Subscription updated via webhook', 'subscription-service', {
       userId,
       subscriptionId: subscription.id,
-      status: subscription.status
+      status: subscription.status,
     });
   }
 
   private static async handleSubscriptionCancellation(subscription: any) {
-    const userId = subscription.metadata.userId;
+    const { userId } = subscription.metadata;
 
     await supabaseAdmin
       .from('subscriptions')
       .update({
         status: 'canceled',
-        updated_at: new Date()
+        updated_at: new Date(),
       })
       .eq('stripe_subscription_id', subscription.id);
 
     logger.info('Subscription cancelled via webhook', 'subscription-service', {
       userId,
-      subscriptionId: subscription.id
+      subscriptionId: subscription.id,
     });
   }
 
@@ -464,7 +464,7 @@ export class SubscriptionService {
     // Handle successful payments (could trigger usage resets, etc.)
     logger.info('Payment succeeded', 'subscription-service', {
       invoiceId: invoice.id,
-      customerId: invoice.customer
+      customerId: invoice.customer,
     });
   }
 
@@ -472,7 +472,7 @@ export class SubscriptionService {
     // Handle failed payments (could downgrade plans, send notifications, etc.)
     logger.error('Payment failed', 'subscription-service', {
       invoiceId: invoice.id,
-      customerId: invoice.customer
+      customerId: invoice.customer,
     });
   }
 }

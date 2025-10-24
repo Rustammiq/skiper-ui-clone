@@ -1,12 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('Login Page', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     // Ga naar de login pagina
     await page.goto('/login');
   });
 
-  test('should load login page correctly', async ({ page }) => {
+  test('should load login page correctly', async({ page }) => {
     // Controleer of de pagina correct geladen is
     await expect(page).toHaveTitle(/QuoteFast|Login/);
 
@@ -17,7 +17,7 @@ test.describe('Login Page', () => {
     await expect(page.locator('button[type="submit"]')).toContainText('Sign in');
   });
 
-  test('should show error for empty fields', async ({ page }) => {
+  test('should show error for empty fields', async({ page }) => {
     // Klik op de login knop zonder velden in te vullen
     await page.locator('button[type="submit"]').click();
 
@@ -26,7 +26,7 @@ test.describe('Login Page', () => {
     await expect(page.locator('text=Wachtwoord is verplicht')).toBeVisible();
   });
 
-  test('should show error for invalid credentials', async ({ page }) => {
+  test('should show error for invalid credentials', async({ page }) => {
     // Vul ongeldige inloggegevens in
     await page.locator('input[id="email"]').fill('invalid@email.com');
     await page.locator('input[id="password"]').fill('wrongpassword');
@@ -38,7 +38,7 @@ test.describe('Login Page', () => {
     await expect(page.locator('text=Ongeldige inloggegevens')).toBeVisible();
   });
 
-  test('should successfully login with valid credentials', async ({ page }) => {
+  test('should successfully login with valid credentials', async({ page }) => {
     // Vul geldige inloggegevens in (gebruik de mock gebruiker)
     await page.locator('input[id="email"]').fill('test@quotefast.nl');
     await page.locator('input[id="password"]').fill('password123'); // Mock wachtwoord
@@ -54,7 +54,7 @@ test.describe('Login Page', () => {
     await expect(page.locator('text=Welkom terug')).toBeVisible();
   });
 
-  test('should navigate to signup page', async ({ page }) => {
+  test('should navigate to signup page', async({ page }) => {
     // Klik op de "Sign up" link
     await page.locator('text=Sign up').click();
 
@@ -63,7 +63,7 @@ test.describe('Login Page', () => {
     await expect(page.locator('h1')).toContainText('Create account');
   });
 
-  test('should toggle remember me checkbox', async ({ page }) => {
+  test('should toggle remember me checkbox', async({ page }) => {
     // Controleer of de checkbox aanvankelijk niet aangevinkt is
     const checkbox = page.locator('input[type="checkbox"]');
     await expect(checkbox).not.toBeChecked();
@@ -77,11 +77,11 @@ test.describe('Login Page', () => {
 });
 
 test.describe('Login Form Validation', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     await page.goto('/login');
   });
 
-  test('should validate email format', async ({ page }) => {
+  test('should validate email format', async({ page }) => {
     // Vul een ongeldig email adres in
     await page.locator('input[id="email"]').fill('invalid-email');
     await page.locator('input[id="password"]').fill('password123');
@@ -93,7 +93,7 @@ test.describe('Login Form Validation', () => {
     await expect(page.locator('h1')).toContainText('Welcome back');
   });
 
-  test('should handle back to home navigation', async ({ page }) => {
+  test('should handle back to home navigation', async({ page }) => {
     // Klik op de "Back to Home" link
     await page.locator('text=Back to Home').click();
 

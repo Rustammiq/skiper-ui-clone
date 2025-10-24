@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     let triggerData = {
       timestamp: new Date().toISOString(),
       source: 'demo',
-      ...customerData
+      ...customerData,
     };
 
     let ruleId = '';
@@ -29,8 +29,8 @@ export async function POST(request: NextRequest) {
             name: customerData?.name || 'Demo Lead',
             email: customerData?.email || 'demo@example.com',
             company: customerData?.company || 'Demo Company',
-            industry: customerData?.industry || 'Technology'
-          }
+            industry: customerData?.industry || 'Technology',
+          },
         };
         message = 'Lead follow-up automatisering getriggerd';
         break;
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
           customerId: customerData?.customerId || 'demo-customer',
           amount: customerData?.amount || 1500,
           currency: 'EUR',
-          paymentMethod: 'credit_card'
+          paymentMethod: 'credit_card',
         };
         message = 'Factuur automatisering getriggerd';
         break;
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
           sender: customerData?.sender || 'customer@example.com',
           subject: customerData?.subject || 'Vraag over jullie diensten',
           content: customerData?.content || 'Hallo, ik heb een vraag over jullie CRM systeem.',
-          sender_domain: 'example.com'
+          sender_domain: 'example.com',
         };
         message = 'Email response automatisering getriggerd';
         break;
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
           ...triggerData,
           phone: customerData?.phone || '+31612345678',
           message: customerData?.message || 'Hallo, ik ben geïnteresseerd in jullie diensten.',
-          sender: customerData?.sender || 'Demo User'
+          sender: customerData?.sender || 'Demo User',
         };
         message = 'WhatsApp automatisering getriggerd';
         break;
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
       default:
         return NextResponse.json(
           { error: 'Invalid trigger type. Supported types: lead, payment, email, whatsapp' },
-          { status: 400 }
+          { status: 400 },
         );
     }
 
@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
     logger.info('Demo automation triggered', 'demo-automation', {
       triggerType,
       ruleId,
-      executionId: execution.id
+      executionId: execution.id,
     });
 
     return NextResponse.json({
@@ -95,19 +95,18 @@ export async function POST(request: NextRequest) {
         executionId: execution.id,
         status: execution.status,
         triggerData,
-        results: execution.results
-      }
+        results: execution.results,
+      },
     });
-
   } catch (error) {
     logger.error('Demo automation trigger failed', 'demo-automation', error);
 
     return NextResponse.json(
       {
         error: 'Internal server error',
-        message: error instanceof Error ? error.message : 'Unknown error'
+        message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -120,23 +119,23 @@ export async function GET() {
       {
         type: 'lead',
         description: 'Trigger lead follow-up automation',
-        example: { triggerType: 'lead', customerData: { name: 'John Doe', email: 'john@example.com' } }
+        example: { triggerType: 'lead', customerData: { name: 'John Doe', email: 'john@example.com' } },
       },
       {
         type: 'payment',
         description: 'Trigger invoice automation',
-        example: { triggerType: 'payment', customerData: { customerId: 'cust-123', amount: 1500 } }
+        example: { triggerType: 'payment', customerData: { customerId: 'cust-123', amount: 1500 } },
       },
       {
         type: 'email',
         description: 'Trigger email response automation',
-        example: { triggerType: 'email', customerData: { sender: 'customer@example.com', subject: 'Question' } }
+        example: { triggerType: 'email', customerData: { sender: 'customer@example.com', subject: 'Question' } },
       },
       {
         type: 'whatsapp',
         description: 'Trigger WhatsApp automation',
-        example: { triggerType: 'whatsapp', customerData: { phone: '+31612345678', message: 'Hello' } }
-      }
-    ]
+        example: { triggerType: 'whatsapp', customerData: { phone: '+31612345678', message: 'Hello' } },
+      },
+    ],
   });
 }

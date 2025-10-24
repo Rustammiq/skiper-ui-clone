@@ -1,8 +1,8 @@
 import {
-  optimizeImage,
   debounce,
-  throttle,
   getMemoryUsage,
+  optimizeImage,
+  throttle,
 } from '@/lib/analytics/performance-optimizer';
 
 describe('performance-optimizer', () => {

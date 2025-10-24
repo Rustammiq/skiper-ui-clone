@@ -1,7 +1,7 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('Home Page', () => {
-  test('should load home page correctly', async ({ page }) => {
+  test('should load home page correctly', async({ page }) => {
     // Ga naar de home pagina
     await page.goto('/');
 
@@ -16,7 +16,7 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=Sign Up')).toBeVisible();
   });
 
-  test('should navigate to login page from header', async ({ page }) => {
+  test('should navigate to login page from header', async({ page }) => {
     await page.goto('/');
 
     // Klik op "Log In" in de header
@@ -27,7 +27,7 @@ test.describe('Home Page', () => {
     await expect(page.locator('h1')).toContainText('Welcome back');
   });
 
-  test('should navigate to signup page from header', async ({ page }) => {
+  test('should navigate to signup page from header', async({ page }) => {
     await page.goto('/');
 
     // Klik op "Sign Up" in de header
@@ -38,7 +38,7 @@ test.describe('Home Page', () => {
     await expect(page.locator('h1')).toContainText('Create account');
   });
 
-  test('should navigate to features section', async ({ page }) => {
+  test('should navigate to features section', async({ page }) => {
     await page.goto('/');
 
     // Klik op "Features" in de navigatie
@@ -48,7 +48,7 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=Smart Components')).toBeInViewport();
   });
 
-  test('should navigate to pricing section', async ({ page }) => {
+  test('should navigate to pricing section', async({ page }) => {
     await page.goto('/');
 
     // Klik op "Pricing" in de navigatie
@@ -58,7 +58,7 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=Choose your plan')).toBeInViewport();
   });
 
-  test('should navigate to testimonials section', async ({ page }) => {
+  test('should navigate to testimonials section', async({ page }) => {
     await page.goto('/');
 
     // Klik op "Testimonials" in de navigatie
@@ -68,7 +68,7 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=What our users say')).toBeInViewport();
   });
 
-  test('should navigate to FAQ section', async ({ page }) => {
+  test('should navigate to FAQ section', async({ page }) => {
     await page.goto('/');
 
     // Klik op "FAQ" in de navigatie (als deze bestaat)
@@ -78,7 +78,7 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=FAQ')).toBeInViewport();
   });
 
-  test('should have working mobile menu', async ({ page }) => {
+  test('should have working mobile menu', async({ page }) => {
     // Stel de viewport in op mobiele grootte
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/');
@@ -97,14 +97,14 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=Sign Up')).toBeVisible();
   });
 
-  test('should show user banner when logged in', async ({ page }) => {
+  test('should show user banner when logged in', async({ page }) => {
     // Simuleer ingelogde gebruiker door localStorage te zetten
     await page.addInitScript(() => {
       localStorage.setItem('user', JSON.stringify({
         id: 'demo_user_1',
         email: 'test@quotefast.nl',
         name: 'Demo Gebruiker',
-        company: 'QuoteFast Demo'
+        company: 'QuoteFast Demo',
       }));
     });
 
@@ -117,14 +117,14 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=Uitloggen')).toBeVisible();
   });
 
-  test('should logout from user banner', async ({ page }) => {
+  test('should logout from user banner', async({ page }) => {
     // Simuleer ingelogde gebruiker
     await page.addInitScript(() => {
       localStorage.setItem('user', JSON.stringify({
         id: 'demo_user_1',
         email: 'test@quotefast.nl',
         name: 'Demo Gebruiker',
-        company: 'QuoteFast Demo'
+        company: 'QuoteFast Demo',
       }));
     });
 
@@ -137,14 +137,14 @@ test.describe('Home Page', () => {
     await expect(page.locator('text=Welkom terug')).not.toBeVisible();
   });
 
-  test('should navigate to dashboard from user banner', async ({ page }) => {
+  test('should navigate to dashboard from user banner', async({ page }) => {
     // Simuleer ingelogde gebruiker
     await page.addInitScript(() => {
       localStorage.setItem('user', JSON.stringify({
         id: 'demo_user_1',
         email: 'test@quotefast.nl',
         name: 'Demo Gebruiker',
-        company: 'QuoteFast Demo'
+        company: 'QuoteFast Demo',
       }));
     });
 
@@ -160,36 +160,36 @@ test.describe('Home Page', () => {
 });
 
 test.describe('Home Page Sections', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async({ page }) => {
     await page.goto('/');
   });
 
-  test('should display hero section correctly', async ({ page }) => {
+  test('should display hero section correctly', async({ page }) => {
     // Controleer of de hero sectie belangrijke elementen bevat
     await expect(page.locator('h1')).toContainText('feature-tour-2');
     await expect(page.locator('text=Perfect for getting started')).toBeVisible();
   });
 
-  test('should display features section', async ({ page }) => {
+  test('should display features section', async({ page }) => {
     // Controleer of de features sectie zichtbaar is
     await expect(page.locator('text=Smart Components')).toBeVisible();
     await expect(page.locator('text=Intelligent components')).toBeVisible();
   });
 
-  test('should display pricing section', async ({ page }) => {
+  test('should display pricing section', async({ page }) => {
     // Controleer of de pricing sectie zichtbaar is
     await expect(page.locator('text=Choose your plan')).toBeVisible();
     await expect(page.locator('text=Starter')).toBeVisible();
     await expect(page.locator('text=Pro')).toBeVisible();
   });
 
-  test('should display testimonials section', async ({ page }) => {
+  test('should display testimonials section', async({ page }) => {
     // Controleer of de testimonials sectie zichtbaar is
     await expect(page.locator('text=What our users say')).toBeVisible();
     await expect(page.locator('text=v0 has completely changed')).toBeVisible();
   });
 
-  test('should display FAQ section', async ({ page }) => {
+  test('should display FAQ section', async({ page }) => {
     // Controleer of de FAQ sectie zichtbaar is
     // FAQ sectie lijkt niet aanwezig te zijn in de huidige pagina
     await expect(page.locator('text=FAQ')).toBeVisible();

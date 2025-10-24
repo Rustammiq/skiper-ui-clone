@@ -106,7 +106,7 @@ export async function getUserProfile(userId?: string): Promise<SessionUser | nul
 
     if (!userId) {
       const user = await getUser();
-      if (!user) return null;
+      if (!user) {return null;}
       userId = user.id;
     }
 
