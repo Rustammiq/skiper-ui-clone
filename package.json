@@ -105,7 +105,7 @@
     "input-otp": "1.4.1",
     "js-cookie": "^3.0.5",
     "jspdf": "^3.0.3",
-    "lucide-react": "^0.454.0",
+    "lucide-react": "^0.548.0",
     "motion": "^12.23.24",
     "next": "16.0.0",
     "next-auth": "^4.24.11",
